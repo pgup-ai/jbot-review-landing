@@ -130,7 +130,7 @@
           "name": "Does Token Pass keep my code?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vercel says no. Token Pass requests have zero data retention and aren't used for training. That doesn't cover a standard key that falls back to another host, unless your team has turned on zero data retention for the whole gateway."
+            "text": "Vercel says no. Token Pass requests have zero data retention and aren't used for training. That doesn't cover a standard key that falls back to another host. To cover that, turn on two separate team settings, Zero Data Retention and Disallow Prompt Training. The training setting doesn't apply to requests that use your own provider keys."
           }
         }
       ]
@@ -314,7 +314,7 @@
 </details>
 <details class="faq-item">
   <summary>Does Token Pass keep my code?<span class="faq-mark" aria-hidden="true">+</span></summary>
-  <div class="faq-a"><p>Vercel says no. Token Pass requests have zero data retention and aren't used for training. That doesn't cover a standard key that falls back to another host, unless your team has turned on zero data retention for the whole gateway.</p></div>
+  <div class="faq-a"><p>Vercel says no. Token Pass requests have zero data retention and aren't used for training. That doesn't cover a standard key that falls back to another host. To cover that, turn on two separate team settings, Zero Data Retention and Disallow Prompt Training. The training setting doesn't apply to requests that use your own provider keys.</p></div>
 </details>
 
 </article></main>

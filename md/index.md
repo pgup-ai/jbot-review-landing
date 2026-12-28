@@ -127,7 +127,7 @@ How it works
 
 ## One file of setup. Zero servers to run.
 
-A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. By default, your code goes only to the model you bring.
+A Docker container action. GitHub runs it on your runner, reviews your checkout, and posts back. Most backends only read the code. Cline and Mistral Vibe can also run shell commands that change it, and several CLI backends are for [trusted pull requests only](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security). By default, your code goes only to the model you bring.
 
 01
 

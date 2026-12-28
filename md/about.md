@@ -10,7 +10,7 @@ PGUP AI is a small independent software project based in Canada. It publishes it
 
 ## Why it exists
 
-Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on **your** runner, reading your checkout read-only. By default, the only place your code goes is the model provider whose key you configured, under your own account and its retention terms. One opt-in setting, the `jev` preset, also sends diffs and code excerpts to TypeSafe. See [where your code goes](https://www.pgupai.com/privacy).
+Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on **your** runner. Most backends only read your checkout. Cline and Mistral Vibe can also run shell commands that change it, and several CLI backends are for [trusted pull requests only](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security). By default, the only place your code goes is the model provider whose key you configured, under your own account and its retention terms. One opt-in setting, the `jev` preset, also sends diffs and code excerpts to TypeSafe. See [where your code goes](https://www.pgupai.com/privacy).
 
 That has a practical consequence for cost. The action adds no charge of its own — you pay your model provider, or nothing at all if you use a provider's free model route or reuse a coding-agent subscription you already hold, plus your normal CI minutes.
 
