@@ -22,7 +22,7 @@ Published October 8, 2026 · updated December 27, 2026 after the free route ende
 - [Eight production pull requests](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#production)
 - [Step 5 Preview vs DeepSeek, MiMo, GLM and other models](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#compare)
 - [Why the large pull requests failed](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#large-prs)
-- [What the results say](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#when)
+- [What the results said](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#when)
 - [What this test can’t tell you](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#limits)
 - [FAQ](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#faq)
 
@@ -56,7 +56,7 @@ Scroll horizontally to see every column.
 | G | 20 | 3 | Failed at 29.5 min | No review (3 in key) |
 | H | 32 | 4 | Failed at 28.1 min | No review (10 in key) |
 
-J-Bot splits a diff into budgeted review pages. In these runs it posted only when every page finished. The [raw numbers (JSON)](https://www.pgupai.com/assets/data/step-5-preview-benchmark-20261008.json) include the DeepSeek reference runs and the cross-model comparison.
+J-Bot splits a diff into budgeted review pages. When we ran these tests, it posted only if every page finished. It [now posts the pages that did](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#large-prs). The [raw numbers (JSON)](https://www.pgupai.com/assets/data/step-5-preview-benchmark-20261008.json) include the DeepSeek reference runs and the cross-model comparison.
 
 Scroll horizontally to see the whole chart.
 
@@ -92,14 +92,16 @@ Step 5 Preview matched the best results in this group, DeepSeek V4.1 Flash and M
 
 Each failure came from a single review page. On G, 20 files over three pages, one page returned an empty response, and its retry used up the rest of the budget. On H, 32 files over four pages, one page ended with a partial result.
 
-J-Bot won’t present a partial review as a complete one. When we ran this, a page that failed after its retry failed the whole run, and nothing posted. Since then J-Bot posts the pages that finished, lists the ones that didn’t, and fails the job by default. That rule protects you from a review that looks complete and isn’t. With a slow model, one stuck page still leaves part of the change unreviewed. This result decides how to use Step 5. A model that handles 13 files and stalls at 20 can’t be the default for a repository that opens large pull requests.
+J-Bot won’t present a partial review as a complete one. When we ran this, a page that failed after its retry failed the whole run, and nothing posted. Since then J-Bot posts the pages that finished, lists the ones that didn’t, and fails the job by default. That rule protects you from a review that looks complete and isn’t. With a slow model, one stuck page still leaves part of the change unreviewed. A model that handles 13 files and stalls at 20 couldn’t be the default for a repository that opens large pull requests.
 
-## What the results say about when to use it
+## What the results said about when to use it
 
-- **Fine on small and medium pull requests.** Up to about 13 files it finished every review. On the two pull requests we ran across models, it found as many known issues as DeepSeek V4.1 Flash and MiMo V2.6 Flash, at no cost.
-- **Not for large pull requests.** Both of ours failed. If you try it on changes that size anyway, raise `time-budget-minutes` to 45 or more. We have not yet rerun G and H with a longer budget.
-- **Not as a default in a model pool.** A pool picks a model per pull request, so Step 5 would eventually draw a large change and fail it. Keep it as an explicit choice for repositories whose pull requests stay small.
-- **Not when review speed matters.** Only three pull requests have a DeepSeek V4.1 Flash time, all from older J-Bot code. Step 5 was 1.9 times slower on #286 and on A, and faster on B. For faster free reviews, see the [free model comparison](https://www.pgupai.com/guides/free-ai-models-code-review).
+These are our October conclusions. The free route has ended, so they aren’t advice for today.
+
+- **It was fine on small and medium pull requests.** Up to about 13 files it finished every review. On the two pull requests we ran across models, it found as many known issues as DeepSeek V4.1 Flash and MiMo V2.6 Flash, at no cost.
+- **It wasn’t for large pull requests.** Both of ours failed. We never reran G and H with a longer time budget.
+- **It wasn’t a default for a model pool.** A pool picks a model per pull request, so Step 5 would eventually have drawn a large change and failed it.
+- **It wasn’t the pick when review speed mattered.** Only three pull requests have a DeepSeek V4.1 Flash time, all from older J-Bot code. Step 5 was 1.9 times slower on #286 and on A, and faster on B. For faster free reviews, see the [free model comparison](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 ## What this test can’t tell you
 

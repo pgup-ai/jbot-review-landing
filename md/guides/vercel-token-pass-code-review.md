@@ -72,11 +72,11 @@ Save the key as a repository secret named `AI_GATEWAY_API_KEY`, then change the 
 `.github/workflows/jbot-review.yml · review step`
 
 ```yaml
-- uses: pgup-ai/jbot-review-action@v0
-  with:
-    model: vercel/deepseek/deepseek-v4.1-flash-1214
-    ai-gateway-api-key: ${{ secrets.AI_GATEWAY_API_KEY }}
-    github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: pgup-ai/jbot-review-action@v0
+        with:
+          model: vercel/deepseek/deepseek-v4.1-flash-1214
+          ai-gateway-api-key: ${{ secrets.AI_GATEWAY_API_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 These were Vercel's prices and limits on December 27, 2026:

@@ -214,7 +214,7 @@
 
   <h2 id="setup">Kilo setup in three steps</h2>
   <ol>
-    <li><b>Save your Kilo login.</b> Run <code>kilo auth login</code>, then save the login file as the repository secret <code>KILO_AUTH_CONTENT</code>. The <a href="/guides/kilo-code-review-github-actions">Kilo guide</a> covers the details.</li>
+    <li><b>Save your Kilo login.</b> Run <code>kilo auth login</code>, then save the login file as the repository secret <code>KILO_AUTH_CONTENT</code>. The <a href="/guides/kilo-code-review-github-actions">Kilo guide</a> covers the details. Use it only on repositories whose pull request authors you trust.</li>
     <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>.</li>
     <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session tries to disprove each finding before it posts.</li>
   </ol>
@@ -261,6 +261,7 @@
   <ul>
     <li><b>Your runner stays in control.</b> The review session runs headless on your GitHub Actions runner with read-only repository access.</li>
     <li><b>The route determines the destination.</b> Each provider uses its corresponding account or authenticated CLI backend. J-Bot does not proxy the diff through a hosted reviewer service.</li>
+    <li><b>Trusted pull requests only.</b> Kilo runs in its own read-only mode, but it inherits the job’s environment, including the GitHub token and your Kilo login. Pull requests from branches in your repository get those secrets, so don’t use this setup if you don’t trust everyone who can push.</li>
     <li><b>Fork PRs cannot read the key.</b> GitHub does not pass repository secrets to <code>pull_request</code> workflows from forks.</li>
     <li><b>Findings are verified.</b> A separate session tries to disprove each finding before J-Bot posts it.</li>
   </ul>

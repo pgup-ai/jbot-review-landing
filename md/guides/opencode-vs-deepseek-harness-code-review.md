@@ -81,7 +81,7 @@ An automated security review then found the gap. dsh's sandbox modes control fil
 
 We didn't confirm this end to end. The model refused our first probe as credential harvesting, and our own tooling blocked the second as data exfiltration. From jbot's side we couldn't restrict reads or block the network. Filtering shell commands wouldn't help either, because a `run_code` program can read files directly. opencode avoids the problem because jbot lets its sessions run only a short list of shell commands.
 
-We documented the risk and made it easy to opt out. Repositories that review pull requests from people they don't trust should stay on opencode, which is the default again.
+We documented the risk and made it easy to opt out. Repositories that review pull requests from people they don't trust should stay on opencode, which is the default again. If your workflow still sets `sdk-engine: dsh`, remove it or change it to `sdk-engine: opencode`.
 
 ## What we shipped
 

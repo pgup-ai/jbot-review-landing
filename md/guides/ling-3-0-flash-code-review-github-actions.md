@@ -10,7 +10,7 @@ Published July 23, 2026 · updated December 27, 2026 after the free routes ended
 
 ## Kilo setup in three steps
 
-1. **Save your Kilo login.** Run `kilo auth login`, then save the login file as the repository secret `KILO_AUTH_CONTENT`. The [Kilo guide](https://www.pgupai.com/guides/kilo-code-review-github-actions) covers the details.
+1. **Save your Kilo login.** Run `kilo auth login`, then save the login file as the repository secret `KILO_AUTH_CONTENT`. The [Kilo guide](https://www.pgupai.com/guides/kilo-code-review-github-actions) covers the details. Use it only on repositories whose pull request authors you trust.
 2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`.
 3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session tries to disprove each finding before it posts.
 
@@ -56,6 +56,7 @@ jobs:
 
 - **Your runner stays in control.** The review session runs headless on your GitHub Actions runner with read-only repository access.
 - **The route determines the destination.** Each provider uses its corresponding account or authenticated CLI backend. J-Bot does not proxy the diff through a hosted reviewer service.
+- **Trusted pull requests only.** Kilo runs in its own read-only mode, but it inherits the job’s environment, including the GitHub token and your Kilo login. Pull requests from branches in your repository get those secrets, so don’t use this setup if you don’t trust everyone who can push.
 - **Fork PRs cannot read the key.** GitHub does not pass repository secrets to `pull_request` workflows from forks.
 - **Findings are verified.** A separate session tries to disprove each finding before J-Bot posts it.
 

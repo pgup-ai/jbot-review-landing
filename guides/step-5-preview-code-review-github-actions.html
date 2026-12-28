@@ -341,7 +341,7 @@
     <p>OpenCode Zen no longer lists <code>step-5-preview-free</code>. The later Step 5 model costs $1.00 per million input tokens and $2.70 per million output on OpenCode Go and OpenRouter. We haven’t tested it. For a model that is $0 today, see <a href="/guides/free-ai-models-code-review">which free model to use</a>.</p>
   </div>
 
-  <nav class="contents" aria-label="Article contents"><b>In this guide</b><ul><li><a href="#public-pr">Step 5 Preview vs DeepSeek V4.1 Flash on a public pull request</a></li><li><a href="#production">Eight production pull requests</a></li><li><a href="#compare">Step 5 Preview vs DeepSeek, MiMo, GLM and other models</a></li><li><a href="#large-prs">Why the large pull requests failed</a></li><li><a href="#when">What the results say</a></li><li><a href="#limits">What this test can’t tell you</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+  <nav class="contents" aria-label="Article contents"><b>In this guide</b><ul><li><a href="#public-pr">Step 5 Preview vs DeepSeek V4.1 Flash on a public pull request</a></li><li><a href="#production">Eight production pull requests</a></li><li><a href="#compare">Step 5 Preview vs DeepSeek, MiMo, GLM and other models</a></li><li><a href="#large-prs">Why the large pull requests failed</a></li><li><a href="#when">What the results said</a></li><li><a href="#limits">What this test can’t tell you</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
 
   <h2 id="public-pr">Step 5 Preview vs DeepSeek V4.1 Flash on a public pull request</h2>
   <p>We started with <a href="https://github.com/pgup-ai/jbot-review/pull/286" target="_blank" rel="noopener noreferrer">pull request #286</a> in J-Bot Review’s own repository: 9 files on one review page. We ran it at low effort with verification off, the settings we had used for DeepSeek V4.1 Flash on the same change a day earlier. That DeepSeek run used an older J-Bot build (<code>e824bd4</code>, against <code>0906459</code> for Step 5).</p>
@@ -351,7 +351,7 @@
   <h2 id="production">Step 5 Preview benchmark on eight production pull requests</h2>
   <p>Next we ran eight pull requests from a private TypeScript monorepo. An earlier audit had written an answer key for each one, 44 known issues in total. Each review ran once, at high effort, with one review pass, verification off and J-Bot’s default 30-minute budget. A script matched findings to the key by keyword, and we read every finding it did not match by hand. We label the pull requests A to H.</p>
   <p class="table-hint">Scroll horizontally to see every column.</p><div class="tbl-wrap" role="region" aria-label="Step 5 Preview on eight production pull requests" tabindex="0"><table><thead><tr><th scope="col">Pull request</th><th scope="col">Files</th><th scope="col">Review pages</th><th scope="col">Time</th><th scope="col">Known issues found</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td><td>2</td><td>17.7 min</td><td>3 of 7</td></tr><tr><th scope="row">B</th><td>8</td><td>1</td><td>10.0 min</td><td>1 of 5</td></tr><tr><th scope="row">C</th><td>8</td><td>1</td><td>14.6 min</td><td>1 of 3</td></tr><tr><th scope="row">D</th><td>9</td><td>3</td><td>13.5 min</td><td>2 of 8</td></tr><tr><th scope="row">E</th><td>10</td><td>2</td><td>19.8 min</td><td>0 of 2</td></tr><tr><th scope="row">F</th><td>13</td><td>2</td><td>19.8 min</td><td>1 of 6</td></tr><tr><th scope="row">G</th><td>20</td><td>3</td><td>Failed at 29.5 min</td><td>No review (3 in key)</td></tr><tr><th scope="row">H</th><td>32</td><td>4</td><td>Failed at 28.1 min</td><td>No review (10 in key)</td></tr></tbody></table></div>
-  <p class="note-line">J-Bot splits a diff into budgeted review pages. In these runs it posted only when every page finished. The <a href="/assets/data/step-5-preview-benchmark-20261008.json">raw numbers (JSON)</a> include the DeepSeek reference runs and the cross-model comparison.</p>
+  <p class="note-line">J-Bot splits a diff into budgeted review pages. When we ran these tests, it posted only if every page finished. It <a href="#large-prs">now posts the pages that did</a>. The <a href="/assets/data/step-5-preview-benchmark-20261008.json">raw numbers (JSON)</a> include the DeepSeek reference runs and the cross-model comparison.</p>
 
   <p class="table-hint">Scroll horizontally to see the whole chart.</p>
   <figure class="fig">
@@ -425,14 +425,15 @@
 
   <h2 id="large-prs">Why the large pull requests failed</h2>
   <p>Each failure came from a single review page. On G, 20 files over three pages, one page returned an empty response, and its retry used up the rest of the budget. On H, 32 files over four pages, one page ended with a partial result.</p>
-  <p>J-Bot won’t present a partial review as a complete one. When we ran this, a page that failed after its retry failed the whole run, and nothing posted. Since then J-Bot posts the pages that finished, lists the ones that didn’t, and fails the job by default. That rule protects you from a review that looks complete and isn’t. With a slow model, one stuck page still leaves part of the change unreviewed. This result decides how to use Step 5. A model that handles 13 files and stalls at 20 can’t be the default for a repository that opens large pull requests.</p>
+  <p>J-Bot won’t present a partial review as a complete one. When we ran this, a page that failed after its retry failed the whole run, and nothing posted. Since then J-Bot posts the pages that finished, lists the ones that didn’t, and fails the job by default. That rule protects you from a review that looks complete and isn’t. With a slow model, one stuck page still leaves part of the change unreviewed. A model that handles 13 files and stalls at 20 couldn’t be the default for a repository that opens large pull requests.</p>
 
-  <h2 id="when">What the results say about when to use it</h2>
+  <h2 id="when">What the results said about when to use it</h2>
+  <p>These are our October conclusions. The free route has ended, so they aren’t advice for today.</p>
   <ul>
-    <li><b>Fine on small and medium pull requests.</b> Up to about 13 files it finished every review. On the two pull requests we ran across models, it found as many known issues as DeepSeek V4.1 Flash and MiMo V2.6 Flash, at no cost.</li>
-    <li><b>Not for large pull requests.</b> Both of ours failed. If you try it on changes that size anyway, raise <code>time-budget-minutes</code> to 45 or more. We have not yet rerun G and H with a longer budget.</li>
-    <li><b>Not as a default in a model pool.</b> A pool picks a model per pull request, so Step 5 would eventually draw a large change and fail it. Keep it as an explicit choice for repositories whose pull requests stay small.</li>
-    <li><b>Not when review speed matters.</b> Only three pull requests have a DeepSeek V4.1 Flash time, all from older J-Bot code. Step 5 was 1.9 times slower on #286 and on A, and faster on B. For faster free reviews, see the <a href="/guides/free-ai-models-code-review">free model comparison</a>.</li>
+    <li><b>It was fine on small and medium pull requests.</b> Up to about 13 files it finished every review. On the two pull requests we ran across models, it found as many known issues as DeepSeek V4.1 Flash and MiMo V2.6 Flash, at no cost.</li>
+    <li><b>It wasn’t for large pull requests.</b> Both of ours failed. We never reran G and H with a longer time budget.</li>
+    <li><b>It wasn’t a default for a model pool.</b> A pool picks a model per pull request, so Step 5 would eventually have drawn a large change and failed it.</li>
+    <li><b>It wasn’t the pick when review speed mattered.</b> Only three pull requests have a DeepSeek V4.1 Flash time, all from older J-Bot code. Step 5 was 1.9 times slower on #286 and on A, and faster on B. For faster free reviews, see the <a href="/guides/free-ai-models-code-review">free model comparison</a>.</li>
   </ul>
 
   <h2 id="limits">What this test can’t tell you</h2>

@@ -291,11 +291,11 @@
 <p>Save the key as a repository secret named <code>AI_GATEWAY_API_KEY</code>, then change the review step in your workflow. If you don't have a workflow yet, copy the full file from the <a href="/#setup">homepage</a> first.</p>
 <div class="code-card">
 <div class="code-head"><span class="file">.github/workflows/jbot-review.yml · review step</span></div>
-<pre>- <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
-  <span class="k">with</span>:
-    <span class="k">model</span>: vercel/deepseek/deepseek-v4.1-flash-1214
-    <span class="k">ai-gateway-api-key</span>: ${{ secrets.AI_GATEWAY_API_KEY }}
-    <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
+<pre>      - <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
+        <span class="k">with</span>:
+          <span class="k">model</span>: vercel/deepseek/deepseek-v4.1-flash-1214
+          <span class="k">ai-gateway-api-key</span>: ${{ secrets.AI_GATEWAY_API_KEY }}
+          <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
 </div>
 <p>These were Vercel's prices and limits on December 27, 2026:</p>
 <p class="table-hint">Scroll the table horizontally to see every column.</p>

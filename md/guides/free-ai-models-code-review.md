@@ -67,7 +67,7 @@ These are OpenCode’s statements as of December 27, 2026, not J-Bot guarantees:
 - **MiMo V2.6 Flash Free:** the team is using the free period to collect feedback. OpenCode’s privacy section doesn’t list it as an exception to its zero-retention, no-training rule.
 - **Hosting:** OpenCode says it hosts all its models in the US and EU.
 
-Terms on free routes change, so read the [current page](https://opencode.ai/docs/zen/) before you send private code. By default, J-Bot Review sends the diff and the files it reads only to the provider you configure. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking. J-Bot has no hosted reviewer service of its own.
+Terms on free routes change, so read the [current page](https://opencode.ai/docs/zen/) before you send private code. By default, J-Bot Review sends the diff and the files it reads only to the provider you configure. OpenCode can pass them on to the company hosting the model. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking. J-Bot has no hosted reviewer service of its own.
 
 ## Free routes that ended
 
