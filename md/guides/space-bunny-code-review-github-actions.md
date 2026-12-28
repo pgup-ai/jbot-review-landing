@@ -2,11 +2,11 @@
 
 Published September 26, 2026 · updated December 27, 2026 after the model was retired · tests run in September 2026
 
-**You can’t run Space Bunny any more.** On December 27, 2026 we found no Space Bunny route on OpenCode, OpenRouter, Kilo, Cline or Command Code. It was an anonymous model with a 1M-token context window, listed at $0 from 2026-09-23, and it was our free pick that month. For a free model that works today, see [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review). Our test results are below.
+**Space Bunny is gone from every gateway we checked.** On December 27, 2026 we found no Space Bunny route on OpenCode, OpenRouter, Kilo, Cline or Command Code. It was an anonymous model with a 1M-token context window, listed at $0 from 2026-09-23, and it was our free pick that month. For a free model that works today, see [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review). Our test results are below.
 
 > **Retired · checked December 27, 2026**
 >
-> If your workflow still names a `space-bunny` id, change `model`. The closest swap for speed is `opencode/muse-ember-1.1-free`, which uses the same `opencode-api-key`. OpenCode only offers it in some regions. Elsewhere, use `opencode/deepseek-v4.1-flash-free`.
+> If your workflow still names a `space-bunny` id, change `model`. The closest swap for speed is `opencode/muse-ember-1.1-free`. OpenCode only offers it in some regions. Elsewhere, use `opencode/deepseek-v4.1-flash-free`. Both need `opencode-api-key`, so if you ran Space Bunny through another provider, replace that provider’s key input too.
 
 ## Reasoning effort was the setting that mattered
 
@@ -43,7 +43,7 @@ High effort. On four test pull requests it found 6.5 of 27 known issues at high 
 
 ### What should I use instead of Space Bunny?
 
-Muse Ember 1.1 for speed, if OpenCode offers it in your region, or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026, and both use the same OpenCode API key.
+Muse Ember 1.1 for speed, if OpenCode offers it in your region, or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026, and both need an OpenCode API key.
 
 ## Related
 

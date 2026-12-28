@@ -349,10 +349,10 @@
     <div class="route"><div><b>Fireworks</b><span class="verified">Catalog · $0.15 / $0.60</span></div><p><code>model: fireworks-ai/accounts/fireworks/models/deepseek-v4p1-flash-1214</code><br><code>fireworks-api-key</code></p></div>
     <div class="route"><div><b>Kilo</b><span class="verified">Catalog · $0.25 / $1.00</span></div><p><code>model: kilo/deepseek/deepseek-v4.1-flash-1214</code><br><code>kilo-auth</code></p></div>
     <div class="route"><div><b>Command Code</b><span class="verified">CLI seat · low, high, max</span></div><p><code>model: commandcode/deepseek/deepseek-v4.1-flash</code><br><code>commandcode-access-key</code></p></div>
-    <div class="route"><div><b>Cline credits</b><span class="verified">Metered through Cline</span></div><p><code>model: cline/deepseek/deepseek-v4.1-flash</code><br><code>cline-auth</code></p></div>
-    <div class="route"><div><b>ClinePass</b><span class="verified">Subscription</span></div><p><code>model: cline-pass/deepseek-v4.1-flash</code><br><code>cline-auth</code></p></div>
+    <div class="route"><div><b>Cline credits</b><span class="verified">Metered · ends Jan 15, 2027</span></div><p><code>model: cline/deepseek/deepseek-v4.1-flash</code><br><code>cline-auth</code></p></div>
+    <div class="route"><div><b>ClinePass</b><span class="verified">Subscription · ends Jan 15, 2027</span></div><p><code>model: cline-pass/deepseek-v4.1-flash</code><br><code>cline-auth</code></p></div>
   </div>
-  <p class="note-line">Command Code accepts <code>low</code>, <code>high</code> and <code>max</code> effort for this model, with no <code>medium</code>, and J-Bot maps its effort setting onto those tiers. On Vercel, a <a href="/guides/vercel-token-pass-code-review">Token Pass</a> covers this model for $5 a month.</p>
+  <p class="note-line">Command Code accepts <code>low</code>, <code>high</code> and <code>max</code> effort for this model, with no <code>medium</code>, and J-Bot maps its effort setting onto those tiers. On Vercel, a <a href="/guides/vercel-token-pass-code-review">Token Pass</a> ($5 per team per month) includes a capped monthly allowance for this model. Cline credits and ClinePass <a href="https://docs.cline.bot/joining-replit" target="_blank" rel="noopener noreferrer">stop working on January 15, 2027</a>.</p>
 
   <h2 id="performance">How it performed</h2>
   <p>Review time grows with the pull request. These are OpenCode Go runs from September 23 to 26, two to four per pull request. Some used J-Bot’s defaults and some used variants we were testing, so read the ranges as rough.</p>

@@ -42,6 +42,7 @@ jobs:
       - uses: pgup-ai/jbot-review-action@v0
         with:
           # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free
+          # Another provider also needs its own key input.
           model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}
           opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -111,7 +112,7 @@ jwt.sign(payload, SECRET, { algorithm: 'HS256' })
 
 Needs changes before approval 1 blocking · 2 nits demoted
 
-Full base…head diff · refuted findings dropped, unconfirmed ones listed apart
+First review reads the full diff · refuted findings dropped, unconfirmed ones listed apart
 
 [See a real J-Bot review on a live pull request →](https://github.com/pgup-ai/jbot-review/pull/78#pullrequestreview-4619619627)
 
@@ -141,7 +142,7 @@ secrets: OPENCODE_API_KEY
 
 ### It runs in your CI
 
-On each PR, Actions starts your selected backend in the container and reviews the full diff with least-privilege permissions.
+On each PR, Actions starts your selected backend in the container and reviews the full diff with least-privilege permissions. After a later push, it may review only the affected files.
 
 contents: read · pull-requests: write
 
@@ -235,7 +236,7 @@ FAQ
 
 ### Can I use my Claude, Codex, or Cursor subscription for automated code review?
 
-Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review) for per-CLI setup.
+Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline (until January 15, 2027, when ClinePass and Cline credits end), Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review) for setup, or the [provider docs](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md) for DimAgent and Mistral Vibe.
 
 ### Can J-Bot review a pull request without storing my agent credential in GitHub Actions?
 

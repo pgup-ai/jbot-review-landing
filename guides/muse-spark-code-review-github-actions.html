@@ -75,12 +75,12 @@
         {
           "@type": "Question",
           "name": "Is Muse Spark 1.3 free for pull-request review?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not any more. On December 27, 2026 we found no $0 route on OpenCode, OpenRouter, Kilo or Cline. The metered routes cost $1.25 per million input tokens and $4.25 per million output. J-Bot adds no charge of its own." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Not any more. On December 27, 2026 we found no $0 route on OpenCode, OpenRouter, Kilo or Cline. OpenCode, Kilo and OpenRouter charge $1.25 per million input tokens and $4.25 per million output, and Command Code runs it on your seat. J-Bot adds no charge of its own." }
         },
         {
           "@type": "Question",
           "name": "What model id does Muse Spark 1.3 use on each provider?",
-          "acceptedAnswer": { "@type": "Answer", "text": "OpenCode uses opencode/muse-spark-1.3, Kilo uses kilo/meta/muse-spark-1.3, OpenRouter uses openrouter/meta/muse-spark-1.3, and Command Code uses commandcode/meta/muse-spark-1.3 through your seat. The first segment of each id selects the J-Bot provider. Every spelling was read from the live catalogs on December 27, 2026." }
+          "acceptedAnswer": { "@type": "Answer", "text": "OpenCode uses opencode/muse-spark-1.3, Kilo uses kilo/meta/muse-spark-1.3, OpenRouter uses openrouter/meta/muse-spark-1.3, and Command Code uses commandcode/meta/muse-spark-1.3 through your seat. The first segment of each id selects the J-Bot provider. We read the first three from live catalogs on December 27, 2026. The Command Code id comes from J-Bot's own model list." }
         },
         {
           "@type": "Question",
@@ -257,7 +257,7 @@
   </div>
 
   <h2 id="routes">Four routes, four exact model ids</h2>
-  <p>Pick the route where you already manage credentials. The first segment of each id selects the provider, so the Action's deprecated <code>provider</code> input can stay unset. Prices are list rates per million input and output tokens, read from each live catalog on December 27, 2026.</p>
+  <p>Pick the route where you already manage credentials. The first segment of each id selects the provider, so the Action's deprecated <code>provider</code> input can stay unset. The OpenCode, Kilo and OpenRouter prices are list rates per million input and output tokens, read from their live catalogs on December 27, 2026. Command Code runs on your seat.</p>
   <div class="routes">
     <div class="route"><div><b>OpenCode</b><span class="verified">Catalog · $1.25 / $4.25</span></div><p><code>model: opencode/muse-spark-1.3</code><br><code>opencode-api-key</code></p></div>
     <div class="route"><div><b>Kilo</b><span class="verified">Catalog · $1.25 / $4.25</span></div><p><code>model: kilo/meta/muse-spark-1.3</code><br><code>kilo-auth</code></p></div>
@@ -271,7 +271,7 @@
     <li><b>Fewer tool calls, fewer tokens.</b> Meta reports about 20% fewer tool calls and about 25% fewer tokens per coding task than 1.2. J-Bot's review is a loop of file reads and self-checks, so fewer calls mean a shorter wall clock, and on a metered route fewer tokens mean a smaller bill.</li>
     <li><b>Stronger prompt-injection resistance.</b> A pull request is untrusted input to the reviewer. Meta lists improved adversarial robustness and better calibration on irreversible actions among 1.3's agentic gains.</li>
     <li><b>Longer-horizon agentic work.</b> Meta says 1.3 sustains multi-step tasks better and maps them out more reliably, which is what a multi-shard review of a large diff asks of a model.</li>
-    <li><b>Same window, same modes.</b> The context window stays at 1,048,576 tokens and the catalog output limit on the OpenCode route at 131,072. On Command Code the model rejects the effort flag, so J-Bot omits it.</li>
+    <li><b>Same context window.</b> The context window stays at 1,048,576 tokens and the catalog output limit on the OpenCode route at 131,072.</li>
   </ul>
   <p class="note-line">Still on 1.2? OpenCode, Kilo and OpenRouter list it at the same $1.25 / $4.25 rate. Its free contributor route has ended too.</p>
 
@@ -280,7 +280,7 @@
 
   <h2 id="model">What Muse Spark 1.3 offers</h2>
   <ul>
-    <li><b>The context window holds the whole change.</b> The catalog lists 1,048,576 input tokens with up to 131,072 output tokens on the OpenCode routes.</li>
+    <li><b>The context window has room for large changes.</b> The catalog lists 1,048,576 input tokens with up to 131,072 output tokens on the OpenCode routes.</li>
     <li><b>It calls tools.</b> Review is an agentic loop, not a single completion. The catalog advertises tool calling and reasoning on every Muse Spark 1.3 route listed above.</li>
     <li><b>Caching cuts the metered routes.</b> Kilo and OpenRouter list cached input at $0.15 per million against $1.25 uncached. J-Bot keeps the expensive shared prefix stable across shards, so a multi-shard review reuses it.</li>
     <li><b>J-Bot adds $0.</b> The Action is MIT-licensed, with no reviewer service and no per-seat fee. You pay the provider and normal GitHub Actions minutes.</li>
@@ -322,11 +322,11 @@
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Is Muse Spark 1.3 free for pull-request review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Not any more. On December 27, 2026 we found no $0 route on OpenCode, OpenRouter, Kilo or Cline. The metered routes cost $1.25 per million input tokens and $4.25 per million output. J-Bot adds no charge of its own.</p></div>
+    <div class="faq-a"><p>Not any more. On December 27, 2026 we found no $0 route on OpenCode, OpenRouter, Kilo or Cline. OpenCode, Kilo and OpenRouter charge $1.25 per million input tokens and $4.25 per million output, and Command Code runs it on your seat. J-Bot adds no charge of its own.</p></div>
   </details>
   <details class="faq-item">
     <summary>What model id does Muse Spark 1.3 use on each provider?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>OpenCode uses <code>opencode/muse-spark-1.3</code>, Kilo uses <code>kilo/meta/muse-spark-1.3</code>, OpenRouter uses <code>openrouter/meta/muse-spark-1.3</code>, and Command Code uses <code>commandcode/meta/muse-spark-1.3</code> through your seat. The first segment of each id selects the J-Bot provider. Every spelling was read from the live catalogs on December 27, 2026.</p></div>
+    <div class="faq-a"><p>OpenCode uses <code>opencode/muse-spark-1.3</code>, Kilo uses <code>kilo/meta/muse-spark-1.3</code>, OpenRouter uses <code>openrouter/meta/muse-spark-1.3</code>, and Command Code uses <code>commandcode/meta/muse-spark-1.3</code> through your seat. The first segment of each id selects the J-Bot provider. We read the first three from live catalogs on December 27, 2026. The Command Code id comes from J-Bot's own model list.</p></div>
   </details>
   <details class="faq-item">
     <summary>My runner cannot reach the model provider. What are my options?<span class="faq-mark" aria-hidden="true">+</span></summary>

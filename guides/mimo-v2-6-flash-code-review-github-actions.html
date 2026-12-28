@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MiMo V2.6 Flash Code Review in GitHub Actions | J-Bot Review</title>
-<meta name="description" content="Run Xiaomi MiMo V2.6 Flash as a free AI code reviewer in GitHub Actions through OpenCode Zen. Exact model ids for six routes, our retest after Xiaomi fixed its repeated tool calls, and why reviews still take over 20 minutes." />
+<meta name="description" content="Run Xiaomi MiMo V2.6 Flash as an AI code reviewer in GitHub Actions, free on OpenCode Zen for a limited time. Exact model ids for six routes, our retest after Xiaomi fixed its repeated tool calls, and why reviews still take over 20 minutes." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0a" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -41,7 +41,7 @@
       "@type": "TechArticle",
       "@id": "https://www.pgupai.com/guides/mimo-v2-6-flash-code-review-github-actions#article",
       "headline": "MiMo V2.6 Flash code review in GitHub Actions",
-      "description": "Run Xiaomi MiMo V2.6 Flash as a free AI code reviewer in GitHub Actions through OpenCode Zen. Exact model ids for six routes, our retest after Xiaomi fixed its repeated tool calls, and why reviews still take over 20 minutes.",
+      "description": "Run Xiaomi MiMo V2.6 Flash as an AI code reviewer in GitHub Actions, free on OpenCode Zen for a limited time. Exact model ids for six routes, our retest after Xiaomi fixed its repeated tool calls, and why reviews still take over 20 minutes.",
       "url": "https://www.pgupai.com/guides/mimo-v2-6-flash-code-review-github-actions",
       "mainEntityOfPage": "https://www.pgupai.com/guides/mimo-v2-6-flash-code-review-github-actions",
       "image": [
@@ -373,12 +373,12 @@
     <li><b>A second opinion from a different lab.</b> A model pool can mix MiMo with a faster free model, and each rerun of the workflow moves to the next entry.</li>
     <li><b>Open weights, when that matters to you.</b> The weights are public, so you can run the model on your own servers and point J-Bot at it through the <a href="/guides/openai-compatible-code-review-github-actions">OpenAI-compatible provider</a>.</li>
   </ul>
-  <p>For a free model that finishes in minutes, try Muse Ember 1.1. See <a href="/guides/free-ai-models-code-review">which free model to use</a>.</p>
+  <p>For a free model that finishes in minutes, try Muse Ember 1.1, which OpenCode offers only in some regions. See <a href="/guides/free-ai-models-code-review">which free model to use</a>.</p>
 
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
-    <li><b>The free route is OpenCode’s service.</b> Open weights don’t make a hosted route private. OpenCode says the MiMo team is using the free period to collect feedback, so read its current terms before you send private code.</li>
-    <li><b>Your runner stays in control.</b> On the OpenCode route the review session runs on your GitHub Actions runner, and by default J-Bot sends the diff and the files it reads only to the provider you configure. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
+    <li><b>The free route is OpenCode’s service.</b> Open weights don’t make a hosted route private. OpenCode says the MiMo team is using the free period to collect feedback, so read <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener noreferrer">its current terms</a> before you send private code.</li>
+    <li><b>Your runner stays in control.</b> On the OpenCode route the review session runs on your GitHub Actions runner, and by default J-Bot sends the diff and the files it reads only to the provider you configure. A gateway can pass them on to the company hosting the model. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Fork pull requests can’t read the key.</b> GitHub doesn’t pass repository secrets to <code>pull_request</code> workflows from forks.</li>
   </ul>
   <h2 id="faq">FAQ</h2>

@@ -119,12 +119,12 @@ The findings were worth reading. On the 4-file change, MiMo matched 3 of the 7 i
 - **A second opinion from a different lab.** A model pool can mix MiMo with a faster free model, and each rerun of the workflow moves to the next entry.
 - **Open weights, when that matters to you.** The weights are public, so you can run the model on your own servers and point J-Bot at it through the [OpenAI-compatible provider](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions).
 
-For a free model that finishes in minutes, try Muse Ember 1.1. See [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
+For a free model that finishes in minutes, try Muse Ember 1.1, which OpenCode offers only in some regions. See [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 ## Where the diff goes
 
-- **The free route is OpenCode’s service.** Open weights don’t make a hosted route private. OpenCode says the MiMo team is using the free period to collect feedback, so read its current terms before you send private code.
-- **Your runner stays in control.** On the OpenCode route the review session runs on your GitHub Actions runner, and by default J-Bot sends the diff and the files it reads only to the provider you configure. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+- **The free route is OpenCode’s service.** Open weights don’t make a hosted route private. OpenCode says the MiMo team is using the free period to collect feedback, so read [its current terms](https://opencode.ai/docs/zen/) before you send private code.
+- **Your runner stays in control.** On the OpenCode route the review session runs on your GitHub Actions runner, and by default J-Bot sends the diff and the files it reads only to the provider you configure. A gateway can pass them on to the company hosting the model. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Fork pull requests can’t read the key.** GitHub doesn’t pass repository secrets to `pull_request` workflows from forks.
 
 ## FAQ

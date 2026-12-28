@@ -131,7 +131,7 @@
           "name": "Can I use my Claude, Codex, or Cursor subscription for automated code review?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the CLI subscription guide for per-CLI setup."
+            "text": "Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline (until January 15, 2027, when ClinePass and Cline credits end), Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the CLI subscription guide for setup, or the provider docs for DimAgent and Mistral Vibe."
           }
         },
         {
@@ -1035,6 +1035,7 @@
       - <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
         <span class="k">with</span>:
           # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free
+          # Another provider also needs its own key input.
           <span class="k">model</span>: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}
           <span class="k">opencode-api-key</span>: ${{ secrets.OPENCODE_API_KEY }}
           <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
@@ -1156,7 +1157,7 @@
         <span class="tally">1 blocking · 2 nits demoted</span>
       </div>
     </div>
-    <p class="proof-caption">Full base…head diff · refuted findings dropped, unconfirmed ones listed apart</p>
+    <p class="proof-caption">First review reads the full diff · refuted findings dropped, unconfirmed ones listed apart</p>
     <p class="proof-live"><a href="https://github.com/pgup-ai/jbot-review/pull/78#pullrequestreview-4619619627" target="_blank" rel="noopener noreferrer">See a real J-Bot review on a live pull request →</a></p>
 
     <div class="proof-stats reveal">
@@ -1188,7 +1189,7 @@
       <div class="card step reveal">
         <div class="num">02</div>
         <h3>It runs in your CI</h3>
-        <p>On each PR, Actions starts your selected backend in the container and reviews the full diff with least-privilege permissions.</p>
+        <p>On each PR, Actions starts your selected backend in the container and reviews the full diff with least-privilege permissions. After a later push, it may review only the affected files.</p>
         <div class="tag">contents: read · pull-requests: write</div>
       </div>
       <div class="card step reveal">
@@ -1355,7 +1356,7 @@
     <div class="faq-list reveal">
       <details class="faq-item" open>
         <summary>Can I use my Claude, Codex, or Cursor subscription for automated code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the <a href="/guides/cli-subscription-code-review">CLI subscription guide</a> for per-CLI setup.</p></div>
+        <div class="faq-a"><p>Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline (until January 15, 2027, when ClinePass and Cline credits end), Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the <a href="/guides/cli-subscription-code-review">CLI subscription guide</a> for setup, or the <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md" target="_blank" rel="noopener noreferrer">provider docs</a> for DimAgent and Mistral Vibe.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can J-Bot review a pull request without storing my agent credential in GitHub Actions?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -1511,7 +1512,7 @@
   // --- Copy buttons (workflow YAML / CTA snippet) ---
   (function () {
     var TEXTS = {
-      hero: "name: J-Bot Code Review\non:\n  pull_request:\n    types: [opened, reopened, ready_for_review, synchronize]\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free\n          model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}\n          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}",
+      hero: "name: J-Bot Code Review\non:\n  pull_request:\n    types: [opened, reopened, ready_for_review, synchronize]\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free\n          # Another provider also needs its own key input.\n          model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}\n          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}",
       cta: "- uses: pgup-ai/jbot-review-action@v0"
     };
     // Fallback for non-secure contexts (file://, http://) where the async

@@ -101,17 +101,17 @@ The first segment of each id selects the provider. Prices are per million input 
 `model: commandcode/deepseek/deepseek-v4.1-flash`
 `commandcode-access-key`
 
-**Cline credits** (Metered through Cline)
+**Cline credits** (Metered · ends Jan 15, 2027)
 
 `model: cline/deepseek/deepseek-v4.1-flash`
 `cline-auth`
 
-**ClinePass** (Subscription)
+**ClinePass** (Subscription · ends Jan 15, 2027)
 
 `model: cline-pass/deepseek-v4.1-flash`
 `cline-auth`
 
-Command Code accepts `low`, `high` and `max` effort for this model, with no `medium`, and J-Bot maps its effort setting onto those tiers. On Vercel, a [Token Pass](https://www.pgupai.com/guides/vercel-token-pass-code-review) covers this model for $5 a month.
+Command Code accepts `low`, `high` and `max` effort for this model, with no `medium`, and J-Bot maps its effort setting onto those tiers. On Vercel, a [Token Pass](https://www.pgupai.com/guides/vercel-token-pass-code-review) ($5 per team per month) includes a capped monthly allowance for this model. Cline credits and ClinePass [stop working on January 15, 2027](https://docs.cline.bot/joining-replit).
 
 ## How it performed
 
