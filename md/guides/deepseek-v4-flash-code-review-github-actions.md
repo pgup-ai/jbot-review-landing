@@ -101,7 +101,7 @@ J-Bot's native-provider default is medium reasoning effort. DeepSeek ran the rel
 model-options: '{"reasoningEffort":"max"}'
 ```
 
-This still does not reproduce DeepSeek's benchmark: its harness has not been released, and J-Bot uses its own review prompts, read-only tools, finding schema, and verification pass. Use max when depth matters more than latency; keep the default medium for everyday PR throughput.
+This still does not reproduce DeepSeek's benchmark: its harness has not been released, and J-Bot uses its own review prompts, tools, finding schema, and verification pass. Use max when depth matters more than latency; keep the default medium for everyday PR throughput.
 
 ## Where the diff goes
 

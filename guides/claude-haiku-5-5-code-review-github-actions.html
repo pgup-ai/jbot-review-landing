@@ -469,7 +469,7 @@
 
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
-    <li><b>By default, only to the provider you configure.</b> The review runs read-only on your GitHub Actions runner, and J-Bot sends the diff to Anthropic or to OpenCode, depending on the route. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
+    <li><b>By default, only to the provider you configure.</b> The review runs on your GitHub Actions runner, and J-Bot sends the diff to Anthropic or to OpenCode, depending on the route. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>The key stays in the server process.</b> Each review session’s shell gets an allowlisted environment, so a tool call inside the review can’t read <code>ANTHROPIC_API_KEY</code>.</li>
     <li><b>Fork pull requests can’t read the key.</b> GitHub doesn’t pass repository secrets to <code>pull_request</code> workflows from forks.</li>
   </ul>

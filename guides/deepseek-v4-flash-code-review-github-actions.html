@@ -328,7 +328,7 @@
   <h2 id="effort">Normal reviews versus the published benchmark setup</h2>
   <p>J-Bot's native-provider default is medium reasoning effort. DeepSeek ran the released code-agent benchmarks at max effort. To ask J-Bot for the closest available effort setting, add this input:</p>
   <div class="code-card"><pre><span class="k">model-options</span>: <span class="s">'{"reasoningEffort":"max"}'</span></pre></div>
-  <p>This still does not reproduce DeepSeek's benchmark: its harness has not been released, and J-Bot uses its own review prompts, read-only tools, finding schema, and verification pass. Use max when depth matters more than latency; keep the default medium for everyday PR throughput.</p>
+  <p>This still does not reproduce DeepSeek's benchmark: its harness has not been released, and J-Bot uses its own review prompts, tools, finding schema, and verification pass. Use max when depth matters more than latency; keep the default medium for everyday PR throughput.</p>
 
   <h2 id="privacy">Where the diff goes</h2>
   <ul>

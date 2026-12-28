@@ -153,7 +153,7 @@ The changed code is public, so you can check every finding against [\#286](https
 
 ## Where the diff goes
 
-- **By default, only to the provider you configure.** The review runs read-only on your GitHub Actions runner, and J-Bot sends the diff to Anthropic or to OpenCode, depending on the route. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+- **By default, only to the provider you configure.** The review runs on your GitHub Actions runner, and J-Bot sends the diff to Anthropic or to OpenCode, depending on the route. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **The key stays in the server process.** Each review session’s shell gets an allowlisted environment, so a tool call inside the review can’t read `ANTHROPIC_API_KEY`.
 - **Fork pull requests can’t read the key.** GitHub doesn’t pass repository secrets to `pull_request` workflows from forks.
 
