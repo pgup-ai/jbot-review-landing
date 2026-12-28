@@ -2,7 +2,7 @@
 
 J-Bot Review is an **open-source (MIT) agentic pull-request reviewer** built by **PGUP AI**. It runs as a single GitHub Action inside your own CI, reviews with a model you already pay for, and posts diff-anchored findings back on the pull request. There is no reviewer SaaS in the loop and no per-seat bill.
 
-Last updated August 29, 2026
+Last updated December 27, 2026
 
 ## Who makes it
 
@@ -10,7 +10,7 @@ PGUP AI is a small independent software project based in Canada. It publishes it
 
 ## Why it exists
 
-Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on **your** runner, reading your checkout read-only. The only place your diff goes is the model provider whose key you configured, under your own account and its retention terms.
+Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on **your** runner. The default engine, OpenCode, can run shell commands but blocks common ones that change files. That stops accidents, not a deliberate prompt injection. Cline and Mistral Vibe approve every shell command, and several CLI backends are for [trusted pull requests only](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security). By default, J-Bot sends your code only to the model provider whose key you configured, under your own account and its retention terms. One opt-in setting, the `jev` preset, also sends diffs and code excerpts to TypeSafe. See [where your code goes](https://www.pgupai.com/privacy).
 
 That has a practical consequence for cost. The action adds no charge of its own — you pay your model provider, or nothing at all if you use a provider's free model route or reuse a coding-agent subscription you already hold, plus your normal CI minutes.
 
@@ -18,7 +18,7 @@ That has a practical consequence for cost. The action adds no charge of its own 
 
 - **One workflow file, one secret.** The standard path is a single YAML file in `.github/workflows` plus one repository secret.
 - **Bring your own model.** More than 30 backends are supported: direct model APIs and gateways, coding-agent CLI subscriptions, or any OpenAI-compatible endpoint you run yourself. You switch with one repository variable.
-- **Findings are verified before they post.** A second model re-checks every blocking finding; refuted findings are dropped and uncertain ones are demoted, so what lands on the pull request is signal rather than a wall of nits.
+- **Findings are verified before they post.** A separate session tries to disprove each finding. Refuted findings are dropped and unconfirmed ones are listed apart, so what lands on the pull request is signal rather than a wall of nits.
 - **It reads your house rules.** The reviewer discovers `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, and Cursor rules, and reviews against them.
 - **Least-privilege by default.** `contents: read`, with write scopes only for pull-request comments and reactions.
 

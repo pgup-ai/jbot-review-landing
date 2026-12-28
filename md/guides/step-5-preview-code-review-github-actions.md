@@ -1,95 +1,30 @@
-# Step 5 Preview code review benchmark: free, ties DeepSeek on small PRs, fails big ones
+# Step 5 Preview code review benchmark: ties DeepSeek on small PRs, fails big ones
 
-Published October 8, 2026 · route and catalog checked October 8, 2026 · applies to pgup-ai/jbot-review-action v0
+Published October 8, 2026 · updated December 27, 2026 after the free route ended · tests run in October 2026 · applies to pgup-ai/jbot-review-action v0
 
-**Step 5 Preview is a reasonable free reviewer for small and medium pull requests, and the wrong choice for large ones.** We ran it as J-Bot Review’s model on nine pull requests. On the six production changes it finished, 4 to 13 files each, it found 8 of 31 known issues and tied DeepSeek V4.1 Flash on the two where we could compare. Its median finished review took 16 minutes, and it was slower than DeepSeek on two of the three pull requests where we have a DeepSeek time. It failed both pull requests of 20 files and more.
+**Step 5 Preview’s free route on OpenCode Zen has ended, so we no longer recommend it.** These are our October 2026 results. We ran it as J-Bot Review’s model on nine pull requests. On the six production changes it finished, 4 to 13 files each, it found 8 of 31 known issues and tied DeepSeek V4.1 Flash on the two where we could compare. Its median finished review took 16 minutes, and it was slower than DeepSeek on two of the three pull requests where we have a DeepSeek time. It failed both pull requests of 20 files and more.
 
 **Key results**
 
-- Step 5 Preview, a StepFun model with a 1M-token context, costs $0 on OpenCode Zen for a limited time.
+- Step 5 Preview, a StepFun model with a 1M-token context, was $0 on OpenCode Zen when we tested it. That route has ended.
 - On six production pull requests of 4 to 13 files, it found 8 of 31 known issues, with a median review time of 16 minutes.
 - On two production pull requests that six models reviewed, it found 4 of 12 known issues, tied with DeepSeek V4.1 Flash and MiMo V2.6 Flash.
 - It failed both pull requests of 20 and 32 files because one page did not finish, so no review posted.
 - On a public 9-file pull request it found the same real bug as DeepSeek V4.1 Flash, in 8.2 minutes against 4.4.
 
-> **StepFun · released Sep 16, 2026 · 1M context · free on OpenCode Zen**
+> **Free route ended · checked December 27, 2026**
 >
-> OpenCode Zen serves the model as `opencode/step-5-preview-free` at $0 per token, for a limited time. OpenCode’s announcement on October 8, 2026 put the free window at one week. Models.dev lists a 1,000,000-token context, 65,536 output tokens, and text, image and video input.
+> OpenCode Zen no longer lists `step-5-preview-free`. The later Step 5 model costs $1.00 per million input tokens and $2.70 per million output on OpenCode Go and OpenRouter. We haven’t tested it. For a model that is $0 today, see [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 **In this guide**
 
-- [Setup in three steps](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#setup)
-- [Free on OpenCode Zen, 1M context](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#model)
 - [Step 5 Preview vs DeepSeek V4.1 Flash on a public pull request](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#public-pr)
 - [Eight production pull requests](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#production)
 - [Step 5 Preview vs DeepSeek, MiMo, GLM and other models](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#compare)
 - [Why the large pull requests failed](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#large-prs)
-- [When to use it](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#when)
+- [What the results said](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#when)
 - [What this test can’t tell you](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#limits)
 - [FAQ](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#faq)
-
-## Set up Step 5 Preview code review in three steps
-
-1. **Create an OpenCode API key.** Sign in at [opencode.ai](https://opencode.ai), then save the key as the repository secret `OPENCODE_API_KEY` (_Settings → Secrets and variables → Actions_).
-2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. J-Bot sends new models `low` effort by default, so the workflow sets `high`, the level we tested on production code.
-3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A second session checks blocking findings before they post.
-
-`.github/workflows/jbot-review.yml`
-
-```yaml
-name: J-Bot Code Review
-on:
-  pull_request: { types: [opened, reopened, ready_for_review, synchronize] }
-
-concurrency:
-  group: jbot-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
-  pull-requests: write
-  issues: write
-  checks: read
-
-jobs:
-  review:
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
-      - uses: pgup-ai/jbot-review-action@v0
-        with:
-          model: opencode/step-5-preview-free
-          model-options: '{"reasoningEffort":"high"}'
-          # Large pull requests: give each review more time than the 30-minute default.
-          # time-budget-minutes: 45
-          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-```
-
-No J-Bot update is needed. The OpenCode build J-Bot pins, 2.0.24, ships without an entry for this model, but it reads the models.dev catalog when it starts, so the id resolved on our first run.
-
-## Step 5 Preview on OpenCode Zen: free, 1M context
-
-**Model id** (OpenCode Zen)
-
-`model: opencode/step-5-preview-free`
-`opencode-api-key`
-
-**Price** (Limited time)
-
-Free input, output and cached reads in the Zen pricing table. OpenCode’s October 8 announcement said one week.
-
-**Limits** (Models.dev)
-
-1,000,000-token context and 65,536 output tokens. Text, image and video in, text out. Tool calling and reasoning effort `low`, `medium` or `high`.
-
-**Data** (Zen docs)
-
-OpenCode says the provider follows a zero-retention policy and does not train on your data.
-
-Sources: the [OpenCode Zen documentation](https://opencode.ai/docs/zen/) (model list, pricing and privacy) and the [models.dev](https://models.dev/) catalog entry, both checked October 8, 2026. Free windows end, so check the pricing table before you depend on it.
 
 ## Step 5 Preview vs DeepSeek V4.1 Flash on a public pull request
 
@@ -121,7 +56,7 @@ Scroll horizontally to see every column.
 | G | 20 | 3 | Failed at 29.5 min | No review (3 in key) |
 | H | 32 | 4 | Failed at 28.1 min | No review (10 in key) |
 
-J-Bot splits a diff into budgeted review pages and posts only when every page finishes. The [raw numbers (JSON)](https://www.pgupai.com/assets/data/step-5-preview-benchmark-20261008.json) include the DeepSeek reference runs and the cross-model comparison.
+J-Bot splits a diff into budgeted review pages. When we ran these tests, it posted only if every page finished. It [now posts the pages that did](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions#large-prs). The [raw numbers (JSON)](https://www.pgupai.com/assets/data/step-5-preview-benchmark-20261008.json) include the DeepSeek reference runs and the cross-model comparison.
 
 Scroll horizontally to see the whole chart.
 
@@ -157,14 +92,16 @@ Step 5 Preview matched the best results in this group, DeepSeek V4.1 Flash and M
 
 Each failure came from a single review page. On G, 20 files over three pages, one page returned an empty response, and its retry used up the rest of the budget. On H, 32 files over four pages, one page ended with a partial result.
 
-J-Bot will not post a review that skips part of the diff. When a page fails after its retry, the whole run fails and nothing posts. That rule protects you from a review that looks complete and isn’t. With a slow model it also means one stuck page costs the entire review. This result decides how to use Step 5. A model that handles 13 files and stalls at 20 can’t be the default for a repository that opens large pull requests.
+J-Bot won’t present a partial review as a complete one. When we ran this, a page that failed after its retry failed the whole run, and nothing posted. Since then J-Bot posts the pages that finished, lists the ones that didn’t, and fails the job by default. That rule protects you from a review that looks complete and isn’t. With a slow model, one stuck page still leaves part of the change unreviewed. A model that handles 13 files and stalls at 20 couldn’t be the default for a repository that opens large pull requests.
 
-## When to use Step 5 Preview
+## What the results said about when to use it
 
-- **Small and medium pull requests, while it’s free.** Up to about 13 files it finished every review. On the two pull requests we ran across models, it found as many known issues as DeepSeek V4.1 Flash and MiMo V2.6 Flash, at no cost.
-- **Not for large pull requests.** Both of ours failed. If you try it on changes that size anyway, raise `time-budget-minutes` to 45 or more. We have not yet rerun G and H with a longer budget.
-- **Not as a default in a model pool.** A pool picks a model per pull request, so Step 5 would eventually draw a large change and fail it. Keep it as an explicit choice for repositories whose pull requests stay small.
-- **Not when review speed matters.** Only three pull requests have a DeepSeek V4.1 Flash time, all from older J-Bot code. Step 5 was 1.9 times slower on #286 and on A, and faster on B. For faster free reviews, see the [free model comparison](https://www.pgupai.com/guides/free-ai-models-code-review).
+These are our October conclusions. The free route has ended, so they aren’t advice for today.
+
+- **It was fine on small and medium pull requests.** Up to about 13 files it finished every review. On the two pull requests we ran across models, it found as many known issues as DeepSeek V4.1 Flash and MiMo V2.6 Flash, at no cost.
+- **It wasn’t for large pull requests.** Both of ours failed. We never reran G and H with a longer time budget.
+- **It wasn’t a default for a model pool.** A pool picks a model per pull request, so Step 5 would eventually have drawn a large change and failed it.
+- **It wasn’t the pick when review speed mattered.** Only three pull requests have a DeepSeek V4.1 Flash time, all from older J-Bot code. Step 5 was 1.9 times slower on #286 and on A, and faster on B. For faster free reviews, see the [free model comparison](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 ## What this test can’t tell you
 
@@ -174,25 +111,19 @@ The model comparisons are thin. The cross-model table rests on two pull requests
 
 The production repository is private, so we can’t publish those diffs or findings. The public run can be checked against [\#286](https://github.com/pgup-ai/jbot-review/pull/286), [\#287](https://github.com/pgup-ai/jbot-review/pull/287) and [\#293](https://github.com/pgup-ai/jbot-review/pull/293), which fixed the telemetry bug.
 
-## Where the diff goes
-
-- **To OpenCode and its model provider.** The review runs read-only on your GitHub Actions runner, and J-Bot sends the diff to OpenCode Zen. OpenCode’s Zen documentation says this model’s provider follows a zero-retention policy and does not use your data for training. That is OpenCode’s commitment, not J-Bot’s.
-- **The key stays in the server process.** Each review session’s shell gets an allowlisted environment, so a tool call inside the review can’t read `OPENCODE_API_KEY`.
-- **Fork pull requests can’t read the key.** GitHub doesn’t pass repository secrets to `pull_request` workflows from forks.
-
 ## FAQ
 
 ### What is Step 5 Preview?
 
-Step 5 Preview is a StepFun model that OpenCode Zen serves for free, for a limited time, as `opencode/step-5-preview-free`. Models.dev lists a 1,000,000-token context, 65,536 output tokens, text, image and video input, tool calling, and a release date of September 16, 2026.
+Step 5 Preview is a StepFun model released on September 16, 2026. OpenCode Zen served it for free for a limited time in October 2026. Models.dev listed a 1,000,000-token context, 65,536 output tokens, text, image and video input, and tool calling.
 
 ### Is Step 5 Preview free?
 
-On OpenCode Zen, yes, for a limited time. OpenCode lists `opencode/step-5-preview-free` at $0 for input, output and cached reads. OpenCode’s announcement on 2026-10-08 said the free window lasts a week, so check the Zen pricing table before you rely on it.
+Not any more. On December 27, 2026, OpenCode Zen no longer listed `opencode/step-5-preview-free`. The later Step 5 model is metered at $1.00 per million input tokens and $2.70 per million output on OpenCode Go and OpenRouter.
 
 ### Is Step 5 Preview good for code review?
 
-On small and medium pull requests, yes. It found 8 of 31 known issues on six production pull requests of 4 to 13 files, and tied DeepSeek V4.1 Flash and MiMo V2.6 Flash on the two pull requests all three reviewed. It failed both pull requests of 20 and 32 files, so it is not a good default for repositories that open large changes.
+It was reasonable on small and medium pull requests. It found 8 of 31 known issues on six production pull requests of 4 to 13 files, and tied DeepSeek V4.1 Flash and MiMo V2.6 Flash on the two pull requests all three reviewed. It failed both pull requests of 20 and 32 files, so it is not a good default for repositories that open large changes.
 
 ### Step 5 Preview vs DeepSeek V4.1 Flash: which is better for code review?
 
@@ -200,24 +131,16 @@ They tied on known issues in our runs, and DeepSeek was faster on two of the thr
 
 ### What is the best free model for AI code review right now?
 
-No free model wins on every count in our data. On the same two production pull requests, Step 5 Preview found 4 of 12 known issues at $0, the same as DeepSeek V4.1 Flash and MiMo V2.6 Flash and ahead of GLM 5.3 Flash (2), Qwen3.8-Flash (1) and Muse Spark 1.3 (1). Step 5 was slower than DeepSeek on one of the two and failed both large pull requests we gave it. Our DeepSeek and MiMo runs used paid routes. For the free routes, quotas and data terms of each model, see the [free model guide](https://www.pgupai.com/guides/free-ai-models-code-review).
+As of December 27, 2026, Muse Ember 1.1 for speed (some regions only) or DeepSeek V4.1 Flash for depth, both $0 on OpenCode Zen for a limited time. See the [free model guide](https://www.pgupai.com/guides/free-ai-models-code-review) for our test results and each route’s data terms.
 
 ### How fast is Step 5 Preview at code review?
 
 Slower than DeepSeek V4.1 Flash on most pull requests we can compare, with a median of 16 minutes per finished review. The six production reviews it finished took 10.0 to 19.8 minutes. Only three pull requests have a DeepSeek time, all on older J-Bot code. Step 5 took 8.2 minutes against 4.4 on a 9-file public pull request, 17.7 against 9.2 on A, and 10.0 against 12.0 on B. Both large pull requests failed with an unfinished page, after 29.5 and 28.1 minutes of J-Bot’s 30-minute budget.
 
-### Do I need to update J-Bot Review to use Step 5 Preview?
-
-No. The OpenCode build J-Bot pins, 2.0.24, reads the models.dev catalog when it starts, so the new model id resolved on the first run. Set `model: opencode/step-5-preview-free` and pass an OpenCode API key.
-
-### Does OpenCode keep my code when I use Step 5 Preview?
-
-Not according to OpenCode. Its Zen documentation says Step 5 Preview Free’s provider follows a zero-retention policy and does not use your data for model training. That is OpenCode’s statement, not a J-Bot guarantee. Read the Zen privacy section before sending private code.
-
 ## Related
 
 - **Guide** — [DeepSeek V4.1 Flash](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions): The comparison model, with review times by pull request size.
-- **Guide** — [Which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review): The other $0 routes, with measured speed and quotas.
+- **Guide** — [Which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review): The $0 routes that work now, with measured speed.
 - **Method** — [How we evaluate reviewers](https://www.pgupai.com/guides/evaluate-ai-code-review): Known issues, repetitions and what a small screen can show.
 
 ---

@@ -2,7 +2,7 @@
 
 This page covers two separate things that are easy to confuse: **what this website does with your data**, and **where your code goes when you run J-Bot Review**. Website analytics are optional. On the standard GitHub Action path, your code never reaches PGUP AI.
 
-Last updated September 26, 2026
+Last updated December 27, 2026
 
 ## What this website collects
 
@@ -37,7 +37,7 @@ Content negotiation on this site is stateless. Asking for the Markdown represent
 
 This is the part that matters most, and it is a property of the software rather than of this website.
 
-On the standard Action path, **PGUP AI never receives your code**. The reviewer is a container action that GitHub runs on your own runner. It reads your checkout read-only. The pull-request diff and the context the agent requests go to **the model provider whose key you configured**, under your own account and that provider's data-retention terms. There is no third-party reviewer service in the loop, and no J-Bot server that your diff passes through.
+On the standard Action path, **PGUP AI never receives your code**. The reviewer is a container action that GitHub runs on your own runner. The default engine, OpenCode, can run shell commands but blocks common ones that change files. That stops accidents, not a deliberate prompt injection. Cline and Mistral Vibe approve every shell command, and several CLI backends are for [trusted pull requests only](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security). The pull-request diff and the context the agent requests go to **the model provider whose key you configured**, under your own account and that provider's data-retention terms. A gateway can pass them on to the company hosting the model, and CLI backends with web or shell tools can make network requests of their own. There is no third-party reviewer service in the loop, and no J-Bot server that your diff passes through.
 
 One opt-in setting adds a second recipient. The experimental `jev` preset sends the diffs around changed functions and up to 24 candidate excerpts to TypeSafe, which ranks them by relevance, with at most 30,000 bytes per request. It stays off unless you turn it on, and the [Jev guide](https://www.pgupai.com/guides/jev-relevance-ranking-code-review) explains what it does.
 

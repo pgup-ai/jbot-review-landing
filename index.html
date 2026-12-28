@@ -108,10 +108,10 @@
       "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/pgup-ai/jbot-review-action#readme" },
       "featureList": [
         "Runs inside your own GitHub Actions, on your runner and your keys",
-        "Bring your own model: 30+ backends via direct model APIs and gateways (Poolside, OpenCode, Claude, OpenAI, Gemini, and more), CLI subscriptions (Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder), or any OpenAI-compatible endpoint (LiteLLM, vLLM, Ollama) via base URL and key",
-        "Diff-anchored review comments, verified by a second model before posting",
+        "Bring your own model: 30+ backends via direct model APIs and gateways (OpenCode, Claude, OpenAI, Gemini, Mistral, Vercel AI Gateway, and more), CLI subscriptions (Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, Mistral Vibe), or any OpenAI-compatible endpoint (LiteLLM, vLLM, Ollama) via base URL and key",
+        "Diff-anchored review comments, checked in a separate session before posting",
         "Reads house rules: AGENTS.md, REVIEW.md, .coderabbit.yaml, greptile.json, Cursor rules",
-        "Checks changes against current documentation via Context7",
+        "Reviews a local branch before you push, without posting to GitHub",
         "Least-privilege permissions: contents read, pull-requests write"
       ],
       "author": { "@id": "https://www.pgupai.com/#org" },
@@ -131,7 +131,7 @@
           "name": "Can I use my Claude, Codex, or Cursor subscription for automated code review?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder: J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the CLI subscription guide for per-CLI setup."
+            "text": "Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline (until January 15, 2027, when ClinePass and Cline credits end), Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the CLI subscription guide for setup, or the provider docs for DimAgent and Mistral Vibe."
           }
         },
         {
@@ -163,7 +163,7 @@
           "name": "Is J-Bot Review production-ready? What does v0.2.0 mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is ready to run on real pull requests, with one caveat: it is still a pre-1.0 project. v0.2.0 was the first public Marketplace release, and the @v0 tag receives ongoing v0 updates. J-Bot posts comment reviews and merge guidance; it does not approve, merge, or replace your branch protections. Keep human review in the loop while you tune it for your repositories."
+            "text": "It is ready to run on real pull requests, with one caveat: it is still a pre-1.0 project. v0.2.0 was the first public Marketplace release, and the @v0 tag receives ongoing v0 updates. By default J-Bot posts comment reviews and merge guidance. It approves clean pull requests only if you turn on auto-approve, and it never merges or replaces your branch protections. Keep human review in the loop while you tune it for your repositories."
           }
         },
         {
@@ -179,7 +179,7 @@
           "name": "Does J-Bot Review support monorepos and very large diffs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. J-Bot reads repository-level guidance plus directory-scoped files such as AGENTS.md and REVIEW.md, so packages in a monorepo can carry their own rules. For large diffs, set review-shards: 0 to split changed files across up to four parallel review sessions. Results are merged, and a failed main shard aborts the review instead of posting partial coverage as complete. Provider context and concurrency limits still apply."
+            "text": "Yes. J-Bot reads repository-level guidance plus directory-scoped files such as AGENTS.md and REVIEW.md, so packages in a monorepo can carry their own rules. Large diffs are split into several review pages automatically, and review-shards: 0 also scales the parallel groups with diff size, up to four. Results are merged. If the main review runs out of time, J-Bot posts what it finished, lists what it did not cover, and fails the job by default. Provider context and concurrency limits still apply."
           }
         },
         {
@@ -195,7 +195,7 @@
           "name": "Does my code get uploaded to a third-party service?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout never leaves your runner. What does leave is the diff, sent only to the model provider you configure, on your own key."
+            "text": "Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent to the model provider you configure, on your own key. The opt-in jev preset also sends diffs and code excerpts to TypeSafe for ranking."
           }
         },
         {
@@ -211,7 +211,7 @@
           "name": "How is J-Bot Review different from CodeRabbit or Greptile?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hosted reviewers run your code through their own servers and charge per seat (about $40 per month). J-Bot Review is an open-source GitHub Action that runs in your CI with any model you choose, at $0 per seat. It also reads existing .coderabbit.yaml and greptile.json rule files, so switching keeps your house rules. Full comparisons: CodeRabbit · Greptile · Qodo · Cubic."
+            "text": "Hosted reviewers run your code through their own servers and charge per review or per seat. In December 2026, CodeRabbit reviews start at $1 each and Cubic starts at $40 per developer per month. J-Bot Review is an open-source GitHub Action that runs in your CI with any model you choose, at $0 per seat. It also reads existing .coderabbit.yaml and greptile.json rule files, so switching keeps your house rules. Full comparisons: CodeRabbit · Greptile · Qodo · Cubic."
           }
         },
         {
@@ -219,7 +219,7 @@
           "name": "Which models and providers does J-Bot Review support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "30+ backends. Direct model APIs and gateways cover Poolside, OpenCode Zen free models, OpenCode Go, Claude, OpenAI, Gemini, DeepSeek, Grok, Qwen, Kimi, MiniMax, OpenRouter, Fireworks, Cohere, Together, and more. Poolside is a first-class direct API backend: set provider: poolside with poolside-api-key; it defaults to poolside/laguna-s-2.1, verified end to end on a real code review. CLI subscription backends cover Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder. If your provider isn't listed, set provider: openai-compatible for a LiteLLM proxy, self-hosted vLLM or Ollama server, or internal AI gateway, with a base URL, API key, and explicit model."
+            "text": "30+ backends. Model APIs and gateways cover OpenCode Zen and Go, Claude, OpenAI, Gemini, DeepSeek, Grok, Kimi, Z.ai, Mistral, MiMo, NVIDIA, Fireworks, Poolside, OpenRouter, Vercel AI Gateway, and TokenRouter. CLI subscriptions cover Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental). Set model to provider/model, such as anthropic/claude-sonnet-4-6, and pass that provider's key. If your provider isn't listed, use openai-compatible/<model> for a LiteLLM proxy, self-hosted vLLM or Ollama server, or internal AI gateway, with a base URL and API key."
           }
         },
         {
@@ -227,7 +227,7 @@
           "name": "Does it work with private repositories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — contents: read, pull-requests: write — and your code never leaves the runner except to the model you configured."
+            "text": "Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — contents: read, pull-requests: write — and by default J-Bot sends your code only to the model you configured."
           }
         }
       ]
@@ -333,6 +333,7 @@
     line-height: 1.1;
   }
   .sect-sub { font-size: 16px; color: rgba(233, 236, 232, 0.6); margin: 16px 0 0; }
+  .sect-sub a { color: var(--accent); }
 
   /* ---------- Buttons ---------- */
   .btn {
@@ -420,12 +421,6 @@
   .hero-pill .dot {
     width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
     animation: jbPulse 2s ease-in-out infinite;
-  }
-  .hero-pill s {
-    text-decoration: line-through;
-    text-decoration-color: #f8695f;
-    text-decoration-thickness: 1.5px;
-    color: var(--text-3);
   }
   @keyframes jbPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
@@ -533,19 +528,12 @@
   /* Z.ai's solid Z reads heavy at 12px; Gemini's thin star reads light — nudge both toward parity */
   .chip-ic--zai { height: 10.5px; }
   .chip-ic--gem { height: 13.5px; }
-  /* GMI Cloud's pixel mark is wide (8x5 cells); trim it like NVIDIA's so it reads optically equal */
-  .chip-ic--gmi { height: 10.5px; }
   .chip .ftag {
     font-style: normal; font-size: 9.5px; color: var(--accent);
     border: 1px solid rgba(94, 227, 154, 0.35); border-radius: 4px; padding: 1px 5px;
   }
   /* Custom-endpoints group: second heading + BYO chips inside the CLI card */
   .wall-card h3.wall-sub { margin-top: 18px; }
-  .wall-card h3 .new-tag {
-    font-family: var(--mono); font-size: 9.5px; font-weight: 400;
-    color: var(--accent); border: 1px solid rgba(94, 227, 154, 0.35);
-    border-radius: 4px; padding: 1px 5px;
-  }
   .chip--ghost { border-style: dashed; color: rgba(233, 236, 232, 0.5); }
 
   /* Free-tier band: $0 models, full-width below the two provider cards */
@@ -986,7 +974,7 @@
   <div class="wrap">
     <div class="hero-pill">
       <span class="dot" aria-hidden="true"></span>
-      <span>Bring your own model — $0 per seat, not <s>$40/mo</s></span>
+      <span>Bring your own model — J-Bot adds $0 per seat</span>
     </div>
     <h1>Code review that runs <br>inside <span class="grad">your own CI</span>.</h1>
     <p class="lede">An <span class="grad">open-source</span> agentic PR reviewer as a single GitHub Action. It runs on your runner, reviews with the model you already pay for, and posts diff-anchored findings back — no SaaS, no per-seat bill.</p>
@@ -1026,7 +1014,12 @@
       </div>
 <pre aria-label="Full workflow example"><span class="k">name</span>: J-Bot Code Review
 <span class="k">on</span>:
-  <span class="k">pull_request</span>: { types: [opened, synchronize, reopened] }
+  <span class="k">pull_request</span>:
+    <span class="k">types</span>: [opened, reopened, ready_for_review, synchronize]
+
+<span class="k">concurrency</span>:
+  <span class="k">group</span>: jbot-review-${{ github.event.pull_request.number }}
+  <span class="k">cancel-in-progress</span>: true
 
 <span class="k">permissions</span>:
   <span class="k">contents</span>: read
@@ -1034,13 +1027,16 @@
 
 <span class="k">jobs</span>:
   <span class="k">review</span>:
+    <span class="k">if</span>: github.event.pull_request.draft == false
     <span class="k">runs-on</span>: ubuntu-latest
     <span class="k">steps</span>:
       - <span class="k">uses</span>: actions/checkout@v7
         <span class="k">with</span>: { fetch-depth: 0 }
       - <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
         <span class="k">with</span>:
-          <span class="k">provider</span>: ${{ vars.JBOT_REVIEW_PROVIDER || 'opencode' }}
+          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free
+          # Another provider also needs its own key input.
+          <span class="k">model</span>: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}
           <span class="k">opencode-api-key</span>: ${{ secrets.OPENCODE_API_KEY }}
           <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
     </div>
@@ -1066,7 +1062,7 @@
           <span class="chip"><svg class="chip-ic" viewBox="0 3.17 24 17.66" aria-hidden="true"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"></path></svg>DeepSeek</span>
           <span class="chip"><svg class="chip-ic chip-ic--zai" viewBox="0 2 24 20" aria-hidden="true"><path d="M12.105 2L9.927 4.953H.653L2.83 2h9.276zM23.254 19.048L21.078 22h-9.242l2.174-2.952h9.244zM24 2L9.264 22H0L14.736 2H24z"></path></svg>Z.ai</span>
           <span class="chip"><svg class="chip-ic" viewBox="0 0.12 24 23.77" aria-hidden="true"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"></path></svg>Qwen</span>
-          <span class="chip"><svg class="chip-ic" viewBox="3 0 20.77 20" aria-hidden="true"><path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z"></path><path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z"></path></svg>Kimi<i class="ftag">K3 · day one</i></span>
+          <span class="chip"><svg class="chip-ic" viewBox="3 0 20.77 20" aria-hidden="true"><path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z"></path><path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z"></path></svg>Kimi</span>
           <span class="chip"><svg class="chip-ic" viewBox="0 1.92 24 20.16" aria-hidden="true"><path d="M11.43 3.92a.86.86 0 1 0-1.718 0v14.236a1.999 1.999 0 0 1-3.997 0V9.022a.86.86 0 1 0-1.718 0v3.87a1.999 1.999 0 0 1-3.997 0V11.49a.57.57 0 0 1 1.139 0v1.404a.86.86 0 0 0 1.719 0V9.022a1.999 1.999 0 0 1 3.997 0v9.134a.86.86 0 0 0 1.719 0V3.92a1.998 1.998 0 1 1 3.996 0v11.788a.57.57 0 1 1-1.139 0zm10.572 3.105a2 2 0 0 0-1.999 1.997v7.63a.86.86 0 0 1-1.718 0V3.923a1.999 1.999 0 0 0-3.997 0v16.16a.86.86 0 0 1-1.719 0V18.08a.57.57 0 1 0-1.138 0v2a1.998 1.998 0 0 0 3.996 0V3.92a.86.86 0 0 1 1.719 0v12.73a1.999 1.999 0 0 0 3.996 0V9.023a.86.86 0 1 1 1.72 0v6.686a.57.57 0 0 0 1.138 0V9.022a2 2 0 0 0-1.998-1.997"></path></svg>MiniMax</span>
           <span class="chip"><svg class="chip-ic" viewBox="10.35 12.78 19.25 14.4" aria-hidden="true"><path d="M21.0617 14.3854C22.386 14.6964 23.0281 15.1378 23.4494 16.0407C23.8808 16.9637 23.951 17.7262 23.951 21.8896V25.8022L22.5264 25.7721L21.0918 25.742L21.0417 21.9297C20.9915 17.7663 20.9714 17.6359 20.3895 17.1844C19.8679 16.7731 19.4264 16.7229 16.5772 16.7129H13.8685L13.8183 21.2275L13.7682 25.742H10.9591L10.929 20.0336C10.909 15.5291 10.939 14.2951 11.0293 14.2349C11.0996 14.1847 13.2365 14.1647 15.7747 14.1847C19.4967 14.2249 20.52 14.265 21.0617 14.3854ZM28.9472 14.3252C29.0174 14.4657 29.0475 25.3708 28.9773 25.722C28.9773 25.7621 28.3252 25.7822 27.5426 25.7721L26.108 25.742L26.0779 20.0838C26.0679 15.9906 26.0879 14.3854 26.1682 14.2951C26.2585 14.1847 26.6096 14.1546 27.5727 14.1546C28.6964 14.1546 28.8669 14.1747 28.9472 14.3252ZM18.9349 22.2307V25.8022L17.4601 25.7721L15.9753 25.742L15.9452 22.331C15.9352 20.455 15.9452 18.8598 15.9753 18.7996C16.0054 18.6993 16.3967 18.6692 17.4802 18.6692H18.9349V22.2307Z"></path></svg>MiMo</span>
           <span class="chip"><svg class="chip-ic" viewBox="2 1 20 22" aria-hidden="true"><path d="M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z"></path></svg>Grok</span>
@@ -1074,12 +1070,9 @@
           <span class="chip"><svg class="chip-ic" viewBox="0 1.84 24 20.31" aria-hidden="true"><use href="#p-openrouter"/></svg>OpenRouter</span>
           <span class="chip"><svg class="chip-ic" viewBox="0 0 128 128" aria-hidden="true"><use href="#p-poolside"/></svg>Poolside<i class="ftag">direct API</i></span>
           <span class="chip"><svg class="chip-ic" viewBox="1.5 4.5 21 13" aria-hidden="true"><path d="M14.45 5.74999L11.9991 11.6956L9.54562 5.74999H7.97237L10.6604 12.2495C10.7678 12.5138 10.9515 12.7402 11.1882 12.8996C11.4248 13.059 11.7036 13.1442 11.9889 13.1444C12.2742 13.1446 12.5531 13.0597 12.79 12.9006C13.0268 12.7415 13.2109 12.5154 13.3186 12.2512L16.0232 5.74999H14.45ZM15.4965 14.808L19.98 10.2195L19.3684 8.75911L14.4719 13.7807C14.272 13.9856 14.1369 14.2448 14.0835 14.5261C14.0301 14.8073 14.0608 15.098 14.1718 15.3619C14.2807 15.624 14.4648 15.848 14.7008 16.0056C14.9369 16.1632 15.2144 16.2473 15.4983 16.2474L15.5 16.25L22.5 16.2325L21.8884 14.7721L15.4983 14.808H15.4965ZM4.02 10.216L4.63162 8.75561L9.52813 13.7772C9.93763 14.1964 10.0557 14.8176 9.82825 15.3584C9.71925 15.6204 9.53511 15.8443 9.29905 16.0019C9.06299 16.1595 8.78557 16.2437 8.50175 16.2439L1.50175 16.2281L1.5 16.2299L2.11163 14.7695L8.50175 14.8062L4.02 10.216Z"></path></svg>Fireworks</span>
-          <span class="chip"><svg class="chip-ic" viewBox="1 1 22 22" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.128 14.099c.592 0 1.77-.033 3.398-.703 1.897-.781 5.672-2.2 8.395-3.656 1.905-1.018 2.74-2.366 2.74-4.18A4.56 4.56 0 0 0 18.1 1H7.549A6.55 6.55 0 0 0 1 7.55c0 3.617 2.745 6.549 7.128 6.549z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.912 18.61a4.387 4.387 0 0 1 2.705-4.052l3.323-1.38c3.361-1.394 7.06 1.076 7.06 4.715a5.104 5.104 0 0 1-5.105 5.104l-3.597-.001a4.386 4.386 0 0 1-4.386-4.387z"></path><path d="M4.776 14.962A3.775 3.775 0 0 0 1 18.738v.489a3.776 3.776 0 0 0 7.551 0v-.49a3.775 3.775 0 0 0-3.775-3.775z"></path></svg>Cohere</span>
-          <span class="chip"><svg class="chip-ic" viewBox="0 1.5 24.05 22.39" aria-hidden="true"><path d="M23.197 4.503A6 6 0 0 0 15 2.307a5.973 5.973 0 0 0-2.995 4.933l5.996.008v.515h-5.996c.039.937.298 1.87.8 2.74a6 6 0 1 0 10.39-6z"></path><path d="M.805 4.5A6 6 0 0 0 3 12.697a5.972 5.972 0 0 0 5.77.127L5.779 7.627l.446-.257 2.997 5.192A6 6 0 1 0 .804 4.5z"></path><path d="M12 23.894a6 6 0 0 0 5.999-6c0-2.13-1.1-3.996-2.775-5.06l-3.005 5.189-.444-.258 2.997-5.192A6 6 0 1 0 12 23.894z"></path></svg>Together</span>
-          <span class="chip"><svg class="chip-ic" viewBox="2 0 20 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.316 4.8h14.682v4.8H7.31a.302.302 0 0 0-.308.3v4.2c0 .171.14.3.308.3h9.688v4.8h-4.686a.302.302 0 0 0-.308.3v4.2c0 .171.141.3.308.3h4.378a.297.297 0 0 0 .308-.3v-4.5h4.694a.302.302 0 0 0 .308-.3v-4.2c0-.171-.14-.3-.308-.3h-4.694V9.6h4.694A.302.302 0 0 0 22 9.3V5.1c0-.171-.14-.3-.308-.3h-4.694V.3c0-.171-.14-.3-.308-.3H2.316A.31.31 0 0 0 2 .3v4.2c0 .171.14.3.316.3z"></path></svg>Baseten</span>
-          <span class="chip"><svg class="chip-ic" viewBox="3.42 1.3 16.35 21.4" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.121 2.701a9.299 9.299 0 0 0 0 18.598V22.7c-5.91 0-10.7-4.791-10.7-10.701S8.21 1.299 14.12 1.299V2.7zm4.752 3.677A7.353 7.353 0 1 0 9.42 17.643l-.901 1.074a8.754 8.754 0 0 1-1.08-12.334 8.755 8.755 0 0 1 12.335-1.08l-.901 1.075zm-2.255.844a5.407 5.407 0 0 0-5.048 9.563l-.656 1.24a6.81 6.81 0 0 1 6.358-12.043l-.654 1.24zM14.12 8.539a3.46 3.46 0 1 0 0 6.922v1.402a4.863 4.863 0 0 1 0-9.726v1.402z"></path><path d="M15.407 10.836a2.24 2.24 0 0 0-.51-.409 1.084 1.084 0 0 0-.544-.152c-.255 0-.483.047-.684.14a1.58 1.58 0 0 0-.84.912c-.074.203-.11.416-.11.631 0 .218.036.43.11.631a1.594 1.594 0 0 0 .84.913c.2.093.43.14.684.14.216 0 .417-.046.602-.135.188-.09.35-.225.475-.392l.928 1.006c-.14.14-.3.261-.482.363a3.367 3.367 0 0 1-1.083.38c-.17.026-.317.04-.44.04a3.315 3.315 0 0 1-1.182-.21 2.825 2.825 0 0 1-.961-.597 2.816 2.816 0 0 1-.644-.929 2.987 2.987 0 0 1-.238-1.21c0-.444.08-.847.238-1.21.15-.35.368-.666.643-.929.278-.261.605-.464.962-.596a3.315 3.315 0 0 1 1.182-.21c.355 0 .712.068 1.072.204.361.138.685.36.944.649l-.962.97z"></path></svg>Cerebras</span>
-          <span class="chip"><svg class="chip-ic" viewBox="0 1.61 24 20.78" aria-hidden="true"><path d="m12 1.608 12 20.784H0Z"></path></svg>Vercel</span>
-          <span class="chip"><svg class="chip-ic chip-ic--gmi" viewBox="0 36 256.22 160.8" aria-hidden="true"><path d="M123.292 132.486h-33.1c-2.644 0-4.808-2.395-4.808-5.363v-21.436c0-2.95 2.148-5.363 4.809-5.363h33.099c2.645 0 4.808-2.395 4.808-5.363V73.525c0-2.95 2.147-5.363 4.808-5.363h33.099c2.646 0 4.809-2.395 4.809-5.363V41.363c0-2.95-2.148-5.363-4.809-5.363H90.208c-2.645 0-4.808 2.395-4.808 5.363V62.8c0 2.95-2.147 5.363-4.808 5.363h-33.1c-2.645 0-4.808 2.395-4.808 5.363v21.436c0 2.95-2.147 5.363-4.808 5.363H4.808c-2.645 0-4.808 2.395-4.808 5.363v21.436c0 2.95 2.147 5.363 4.808 5.363h33.1c2.645 0 4.808 2.395 4.808 5.363v21.436c0 2.95 2.147 5.363 4.808 5.363h33.099c2.645 0 4.808 2.395 4.808 5.363v21.436c0 2.95 2.148 5.363 4.809 5.363h75.798c2.646 0 4.809-2.395 4.809-5.363v-21.436c0-2.95-2.148-5.363-4.809-5.363H132.94c-2.646 0-4.809-2.395-4.809-5.363v-21.436c0-2.95-2.147-5.363-4.808-5.363z"></path><path d="M251.408 100.341c2.646 0 4.809 2.395 4.809 5.363v21.436c0 2.95-2.148 5.363-4.809 5.363H218.31c-2.646 0-4.809 2.395-4.809 5.363v21.436c0 2.95-2.147 5.363-4.808 5.363h-33.099c-2.645 0-4.808-2.395-4.808-5.363v-53.58c0-2.951 2.147-5.364 4.808-5.364h75.799z"></path></svg>GMI Cloud</span>
+          <span class="chip"><svg class="chip-ic" viewBox="0 3.43 24 17.14" aria-hidden="true"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"></path></svg>Mistral</span>
+          <a class="chip" href="/guides/vercel-token-pass-code-review"><svg class="chip-ic" viewBox="0 1.61 24 20.78" aria-hidden="true"><path d="m12 1.608 12 20.784H0Z"></path></svg>Vercel AI Gateway<i class="ftag">Token Pass</i></a>
+          <span class="chip"><svg class="chip-ic" viewBox="6 101 500 310" aria-hidden="true"><path fill-rule="evenodd" d="M161 101h190a155 155 0 0 1 0 310H161a155 155 0 1 1 0-310ZM472 256a121 121 0 1 0-242 0 121 121 0 0 0 242 0Z"></path></svg>TokenRouter</span>
           <span class="chip chip--ghost">+ more</span>
         </div>
       </div>
@@ -1094,8 +1087,10 @@
           <span class="chip"><svg class="chip-ic" viewBox="2 1 20 22" aria-hidden="true"><path d="M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z"></path></svg>Grok Build</span>
           <span class="chip"><svg class="chip-ic" viewBox="0 0 445.04 445.04" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M226.665 18.1979h-8.29c-51.986 0-89.145.0387-117.384 3.8353-27.7149 3.7262-44.0975 10.7695-56.1429 22.8149-12.0454 12.0454-19.0887 28.428-22.8149 56.1429-3.7967 28.239-3.8353 65.398-3.8353 117.384v8.29c0 51.986.0386 89.144 3.8353 117.383 3.7262 27.716 10.7695 44.098 22.8149 56.144 12.0454 12.045 28.4279 19.088 56.1429 22.815 28.239 3.796 65.398 3.835 117.384 3.835h8.29c51.986 0 89.144-.039 117.383-3.835 27.716-3.727 44.098-10.77 56.143-22.815 12.046-12.046 19.089-28.428 22.815-56.144 3.797-28.239 3.836-65.397 3.836-117.383v-8.29c0-51.986-.039-89.145-3.836-117.384-3.726-27.7149-10.769-44.0975-22.815-56.1429-12.045-12.0454-28.427-19.0887-56.143-22.8149-28.239-3.7966-65.397-3.8353-117.383-3.8353zM31.9803 31.9803C0 63.9605 0 115.432 0 218.375v8.29c0 102.943 0 154.414 31.9803 186.394C63.9605 445.04 115.432 445.04 218.375 445.04h8.29c102.943 0 154.414 0 186.394-31.981 31.981-31.98 31.981-83.451 31.981-186.394v-8.29c0-102.943 0-154.4145-31.981-186.3947C381.079 0 329.608 0 226.665 0h-8.29C115.432 0 63.9605 0 31.9803 31.9803z"></path><path d="M306.202 85.5845c-29.365 0-53.252 23.8875-53.252 53.2525v22.823h-60.86v-22.823c0-29.365-23.888-53.2525-53.253-53.2525s-53.2525 23.8875-53.2525 53.2525 23.8875 53.253 53.2525 53.253h22.823v60.86h-22.823c-29.365 0-53.2525 23.887-53.2525 53.252 0 29.366 23.8875 53.253 53.2525 53.253s53.253-23.887 53.253-53.253V283.38h60.86v22.822c0 29.366 23.887 53.253 53.252 53.253 29.365 0 53.253-23.887 53.253-53.253 0-29.365-23.888-53.252-53.253-53.252H283.38v-60.86h22.822c29.365 0 53.253-23.888 53.253-53.253s-23.888-53.2525-53.253-53.2525zM283.38 161.66v-22.823c0-12.628 10.194-22.822 22.822-22.822 12.629 0 22.823 10.194 22.823 22.822 0 12.629-10.194 22.823-22.823 22.823H283.38zm-144.543 0c-12.628 0-22.822-10.194-22.822-22.823 0-12.628 10.194-22.822 22.822-22.822 12.629 0 22.823 10.194 22.823 22.822v22.823h-22.823zM192.09 252.95v-60.86h60.86v60.86h-60.86zm114.112 76.075c-12.628 0-22.822-10.194-22.822-22.823V283.38h22.822c12.629 0 22.823 10.194 22.823 22.822 0 12.629-10.194 22.823-22.823 22.823zm-167.365 0c-12.628 0-22.822-10.194-22.822-22.823 0-12.628 10.194-22.822 22.822-22.822h22.823v22.822c0 12.629-10.194 22.823-22.823 22.823z"></path></svg>Command Code</span>
           <span class="chip"><img class="chip-ic chip-ic--qoder" src="assets/qoder.svg" alt="" width="12" height="12" />Qoder</span>
+          <span class="chip"><svg class="chip-ic" viewBox="16 16 68 68" aria-hidden="true"><rect x="33.5" y="16" width="33" height="16" rx="2"/><rect x="16" y="33.33" width="16" height="16" rx="2"/><rect x="68" y="33.33" width="16" height="16" rx="2"/><rect x="16" y="50.67" width="16" height="16" rx="2"/><rect x="68" y="50.67" width="16" height="16" rx="2"/><rect x="33.5" y="68" width="33" height="16" rx="2"/></svg>DimAgent</span>
+          <span class="chip"><svg class="chip-ic" viewBox="0 3.43 24 17.14" aria-hidden="true"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"></path></svg>Mistral Vibe</span>
         </div>
-        <h3 class="wall-sub"><span class="dot" aria-hidden="true"></span>Custom endpoints<span class="new-tag">new</span></h3>
+        <h3 class="wall-sub"><span class="dot" aria-hidden="true"></span>Custom endpoints</h3>
         <div class="chips">
           <span class="chip"><svg class="chip-ic" viewBox="0 3.3 18.7 17.4" aria-hidden="true"><path d="M0 3.3h8.4v2.4H0zM0 10.8h8.4v2.4H0zM0 18.3h8.4v2.4H0zM11.6 4.9 18.7 12l-7.1 7.1-1.7-1.7 5.4-5.4-5.4-5.4z"></path></svg>LiteLLM</span>
           <span class="chip"><svg class="chip-ic" viewBox="0.4 0 23.2 24" aria-hidden="true"><path d="m23.6 0-8.721 4.59L9.829 24h7.41zM9.83 24V5.142H.4Z"></path></svg>vLLM</span>
@@ -1106,18 +1101,16 @@
     </div>
 
     <div class="wall-free reveal">
-      <h3><span class="dot" aria-hidden="true"></span>Or start at $0 — free models</h3>
+      <h3><span class="dot" aria-hidden="true"></span>Or start at $0 — free models we’ve tested</h3>
       <div class="chips">
-        <span class="chip"><svg class="chip-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5c.62 0 1.16.4 1.35.99l3.4 10.47a10.6 10.6 0 0 0 6.79 6.79l10.47 3.4a1.42 1.42 0 0 1 0 2.7l-10.47 3.4a10.6 10.6 0 0 0-6.79 6.79l-3.4 10.47a1.42 1.42 0 0 1-2.7 0l-3.4-10.47a10.6 10.6 0 0 0-6.79-6.79l-10.47-3.4a1.42 1.42 0 0 1 0-2.7l10.47-3.4a10.6 10.6 0 0 0 6.79-6.79l3.4-10.47c.19-.6.73-.99 1.35-.99z"></path></svg>Muse Spark 1.3<span class="fc-prov"><img class="ptag ptag--opencode" src="assets/opencode-logo-grayscale.png" alt="" title="OpenCode" width="13" height="13" /><svg class="ptag" viewBox="0.5 0 23.07 24"><title>Cline</title><use href="#p-cline"/></svg></span></span>
-        <span class="chip"><svg class="chip-ic" viewBox="10.35 12.78 19.25 14.4" aria-hidden="true"><path d="M21.0617 14.3854C22.386 14.6964 23.0281 15.1378 23.4494 16.0407C23.8808 16.9637 23.951 17.7262 23.951 21.8896V25.8022L22.5264 25.7721L21.0918 25.742L21.0417 21.9297C20.9915 17.7663 20.9714 17.6359 20.3895 17.1844C19.8679 16.7731 19.4264 16.7229 16.5772 16.7129H13.8685L13.8183 21.2275L13.7682 25.742H10.9591L10.929 20.0336C10.909 15.5291 10.939 14.2951 11.0293 14.2349C11.0996 14.1847 13.2365 14.1647 15.7747 14.1847C19.4967 14.2249 20.52 14.265 21.0617 14.3854ZM28.9472 14.3252C29.0174 14.4657 29.0475 25.3708 28.9773 25.722C28.9773 25.7621 28.3252 25.7822 27.5426 25.7721L26.108 25.742L26.0779 20.0838C26.0679 15.9906 26.0879 14.3854 26.1682 14.2951C26.2585 14.1847 26.6096 14.1546 27.5727 14.1546C28.6964 14.1546 28.8669 14.1747 28.9472 14.3252ZM18.9349 22.2307V25.8022L17.4601 25.7721L15.9753 25.742L15.9452 22.331C15.9352 20.455 15.9452 18.8598 15.9753 18.7996C16.0054 18.6993 16.3967 18.6692 17.4802 18.6692H18.9349V22.2307Z"></path></svg>MiMo V2.6 Flash<span class="fc-prov"><img class="ptag ptag--opencode" src="assets/opencode-logo-grayscale.png" alt="" title="OpenCode" width="13" height="13" /><svg class="ptag" viewBox="0.5 0 23.07 24"><title>Cline</title><use href="#p-cline"/></svg></span></span>
-        <span class="chip"><svg class="chip-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 13a4 10 0 1 1-8 0a4 10 0 1 1 8 0zM34 13a4 10 0 1 1-8 0a4 10 0 1 1 8 0zM36 32a12 12 0 1 1-24 0a12 12 0 1 1 24 0z"></path></svg>Space Bunny<span class="fc-prov"><img class="ptag ptag--opencode" src="assets/opencode-logo-grayscale.png" alt="" title="OpenCode" width="13" height="13" /><svg class="ptag" viewBox="0 0 100 100"><title>Kilo</title><use href="#p-kilo"/></svg><svg class="ptag" viewBox="0 1.84 24 20.31"><title>OpenRouter</title><use href="#p-openrouter"/></svg><svg class="ptag" viewBox="0.5 0 23.07 24"><title>Cline</title><use href="#p-cline"/></svg><svg class="ptag" viewBox="0 0 100 100"><title>Command Code</title><rect x="4" y="4" width="92" height="92" rx="14" fill="none" stroke="currentColor" stroke-width="8"/><path d="M50 34v32M34 50h32" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="26" cy="26" r="9" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="74" cy="26" r="9" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="26" cy="74" r="9" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="74" cy="74" r="9" fill="none" stroke="currentColor" stroke-width="7"/></svg></span></span>
-        <span class="chip"><svg class="chip-ic" viewBox="0 3.17 24 17.66" aria-hidden="true"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"></path></svg>DeepSeek V4.1 Flash<span class="fc-prov"><svg class="ptag" viewBox="0.5 0 23.07 24"><title>Cline</title><use href="#p-cline"/></svg></span></span>
+        <span class="chip"><svg class="chip-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5c.62 0 1.16.4 1.35.99l3.4 10.47a10.6 10.6 0 0 0 6.79 6.79l10.47 3.4a1.42 1.42 0 0 1 0 2.7l-10.47 3.4a10.6 10.6 0 0 0-6.79 6.79l-3.4 10.47a1.42 1.42 0 0 1-2.7 0l-3.4-10.47a10.6 10.6 0 0 0-6.79-6.79l-10.47-3.4a1.42 1.42 0 0 1 0-2.7l10.47-3.4a10.6 10.6 0 0 0 6.79-6.79l3.4-10.47c.19-.6.73-.99 1.35-.99z"></path></svg>Muse Ember 1.1<span class="fc-prov"><img class="ptag ptag--opencode" src="assets/opencode-logo-grayscale.png" alt="" title="OpenCode" width="13" height="13" /></span></span>
+        <span class="chip"><svg class="chip-ic" viewBox="0 3.17 24 17.66" aria-hidden="true"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"></path></svg>DeepSeek V4.1 Flash<span class="fc-prov"><img class="ptag ptag--opencode" src="assets/opencode-logo-grayscale.png" alt="" title="OpenCode" width="13" height="13" /></span></span>
+        <span class="chip"><svg class="chip-ic" viewBox="10.35 12.78 19.25 14.4" aria-hidden="true"><path d="M21.0617 14.3854C22.386 14.6964 23.0281 15.1378 23.4494 16.0407C23.8808 16.9637 23.951 17.7262 23.951 21.8896V25.8022L22.5264 25.7721L21.0918 25.742L21.0417 21.9297C20.9915 17.7663 20.9714 17.6359 20.3895 17.1844C19.8679 16.7731 19.4264 16.7229 16.5772 16.7129H13.8685L13.8183 21.2275L13.7682 25.742H10.9591L10.929 20.0336C10.909 15.5291 10.939 14.2951 11.0293 14.2349C11.0996 14.1847 13.2365 14.1647 15.7747 14.1847C19.4967 14.2249 20.52 14.265 21.0617 14.3854ZM28.9472 14.3252C29.0174 14.4657 29.0475 25.3708 28.9773 25.722C28.9773 25.7621 28.3252 25.7822 27.5426 25.7721L26.108 25.742L26.0779 20.0838C26.0679 15.9906 26.0879 14.3854 26.1682 14.2951C26.2585 14.1847 26.6096 14.1546 27.5727 14.1546C28.6964 14.1546 28.8669 14.1747 28.9472 14.3252ZM18.9349 22.2307V25.8022L17.4601 25.7721L15.9753 25.742L15.9452 22.331C15.9352 20.455 15.9452 18.8598 15.9753 18.7996C16.0054 18.6993 16.3967 18.6692 17.4802 18.6692H18.9349V22.2307Z"></path></svg>MiMo V2.6 Flash<span class="fc-prov"><img class="ptag ptag--opencode" src="assets/opencode-logo-grayscale.png" alt="" title="OpenCode" width="13" height="13" /></span></span>
       </div>
-      <p class="free-route-note"><b>Muse Spark 1.3:</b> $0 contributor routes on OpenCode (<code>muse-spark-1.3-contributor-free</code>) and in Cline’s free tier. The contributor tier lets Meta train on your prompts and completions, so keep private code on a standard route such as Kilo or OpenRouter. <a href="/guides/muse-spark-code-review-github-actions">Exact model ids →</a></p>
-      <p class="free-route-note"><b>MiMo V2.6 Flash:</b> $0 on OpenCode (<code>mimo-v2.6-flash-free</code>, 200K context) and in Cline’s free tier as of 2026-09-26. Open weights, but slow. Xiaomi fixed its repeated tool calls, but reviews still take 23 to 27 minutes because it reasons at length. <a href="/guides/mimo-v2-6-flash-code-review-github-actions">Setup and timings →</a></p>
-      <p class="free-route-note"><b>Space Bunny:</b> $0 on OpenCode Zen (<code>space-bunny-free</code>), Kilo and OpenRouter (<code>stealth/space-bunny-alpha</code>), and Cline’s free tier as of 2026-09-26, and included in OpenCode Go and Command Code plans. The lab is anonymous. OpenRouter says the provider retains prompts but doesn’t train on them. <a href="/guides/space-bunny-code-review-github-actions">Setup →</a></p>
-      <p class="free-route-note"><b>DeepSeek V4.1 Flash:</b> $0 in Cline’s free tier (<code>cline-free/deepseek-v4.1-flash</code>), metered from $0.14 per million input tokens elsewhere. Thorough, but a review can take 6 to 20 minutes. <a href="/guides/deepseek-v4-1-flash-code-review-github-actions">Compare routes →</a></p>
-      <p class="free-route-note">Free routes have daily quotas and change often. <a href="/guides/free-ai-models-code-review">Which free model to pick, and the limits you’ll hit →</a></p>
+      <p class="free-route-note"><b>Muse Ember 1.1:</b> the fast option, not the most thorough. Our reviews took about 1 to 3.5 minutes. It tied DeepSeek V4.1 Flash in one test (5 of 23 known issues each) and trailed it in another (4 against 7 of 24). $0 on OpenCode (<code>opencode/muse-ember-1.1-free</code>), in some regions only. OpenCode says prompts aren’t used for training but are kept for 30 days.</p>
+      <p class="free-route-note"><b>DeepSeek V4.1 Flash:</b> the thorough option. $0 on OpenCode (<code>opencode/deepseek-v4.1-flash-free</code>). One review on the free route took 344 seconds. OpenCode says the provider keeps no data and doesn’t train on it. <a href="/guides/deepseek-v4-1-flash-code-review-github-actions">Compare routes →</a></p>
+      <p class="free-route-note"><b>MiMo V2.6 Flash:</b> $0 on OpenCode (<code>opencode/mimo-v2.6-flash-free</code>), but slow. Our reviews took 23 to 27 minutes. <a href="/guides/mimo-v2-6-flash-code-review-github-actions">Setup and timings →</a></p>
+      <p class="free-route-note">Checked December 27, 2026. OpenCode offers all three for a limited time, and free routes change often. Command Code plans include some free models too. <a href="/guides/free-ai-models-code-review">Which free model to pick →</a></p>
     </div>
 
     <div class="local-route reveal">
@@ -1140,7 +1133,7 @@
     <div class="proof-head reveal">
       <p class="eyebrow green">See a real review</p>
       <h2 class="h2">Diff-anchored findings. <br>Verified before they post.</h2>
-      <p class="sect-sub">A second model checks every blocking finding first — so what lands on your PR is signal, not a wall of nits.</p>
+      <p class="sect-sub">A separate session tries to disprove each finding first — so what lands on your PR is signal, not a wall of nits.</p>
     </div>
 
     <div class="review-card reveal">
@@ -1164,7 +1157,7 @@
         <span class="tally">1 blocking · 2 nits demoted</span>
       </div>
     </div>
-    <p class="proof-caption">Full base…head diff, sharded for speed · nits demoted, false positives dropped</p>
+    <p class="proof-caption">First review reads the full diff · refuted findings dropped, unconfirmed ones listed apart</p>
     <p class="proof-live"><a href="https://github.com/pgup-ai/jbot-review/pull/78#pullrequestreview-4619619627" target="_blank" rel="noopener noreferrer">See a real J-Bot review on a live pull request →</a></p>
 
     <div class="proof-stats reveal">
@@ -1184,7 +1177,7 @@
     <div class="sect-head reveal">
       <p class="eyebrow">How it works</p>
       <h2 class="h2">One file of setup. <br>Zero servers to run.</h2>
-      <p class="sect-sub">A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. The diff goes only to the model you bring — never a third-party reviewer.</p>
+      <p class="sect-sub">A Docker container action. GitHub runs it on your runner, reviews your checkout, and posts back. The default engine, OpenCode, can run shell commands but blocks common ones that change files. Cline and Mistral Vibe approve every shell command, and several CLI backends are for <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security" target="_blank" rel="noopener noreferrer">trusted pull requests only</a>. By default, J-Bot sends your code only to the model you bring.</p>
     </div>
     <div class="grid3">
       <div class="card step reveal">
@@ -1196,13 +1189,13 @@
       <div class="card step reveal">
         <div class="num">02</div>
         <h3>It runs in your CI</h3>
-        <p>On each PR, Actions starts your selected backend in the container and reviews the full diff with least-privilege permissions.</p>
+        <p>On each PR, Actions starts your selected backend in the container and reviews the full diff with least-privilege permissions. After a later push, it may review only the affected files.</p>
         <div class="tag">contents: read · pull-requests: write</div>
       </div>
       <div class="card step reveal">
         <div class="num">03</div>
         <h3>Verified reviews post</h3>
-        <p>A second model verifies each blocking finding, then diff-anchored comments and a verdict land on the PR.</p>
+        <p>A separate session tries to confirm or refute each finding, then diff-anchored comments and a verdict land on the PR.</p>
         <div class="tag">good to go from jbot-review</div>
       </div>
     </div>
@@ -1222,7 +1215,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="4.5"></circle><path d="M11.7 11.7 19 19"></path><path d="M16 19l1.8-1.8"></path><path d="M13.5 16.5l1.8-1.8"></path></svg>
         </div>
         <h3>Your key, your runner</h3>
-        <p>Bring the gateway key or CLI credential as a repo secret. The diff goes only to the model you chose, on your own account.</p>
+        <p>Bring the gateway key or CLI credential as a repo secret. By default, J-Bot sends your code only to the model you chose, on your own account.</p>
       </div>
       <div class="card feat reveal">
         <div class="feat-ic" aria-hidden="true">
@@ -1236,7 +1229,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="6" height="6" rx="1.5"></rect><rect x="14.5" y="14" width="6" height="6" rx="1.5"></rect><path d="M9.5 7h3.5a2 2 0 0 1 2 2v5"></path></svg>
         </div>
         <h3>Native to GitHub CI</h3>
-        <p>A standard container action in your own CI. No SaaS account and no third-party reviewer in the loop.</p>
+        <p>A standard container action in your own CI, with smaller images that start faster. No SaaS account and no third-party reviewer in the loop.</p>
       </div>
       <div class="card feat reveal">
         <div class="feat-ic" aria-hidden="true">
@@ -1254,10 +1247,10 @@
       </div>
       <div class="card feat reveal">
         <div class="feat-ic" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.8C10.4 5.3 7.8 4.8 4 5.4v12.8c3.8-.6 6.4-.1 8 1.4"></path><path d="M12 6.8c1.6-1.5 4.2-2 8-1.4v12.8c-3.8-.6-6.4-.1-8 1.4"></path><path d="M12 6.8v12.2"></path></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><path d="M7 9.5l3 2.5-3 2.5"></path><path d="M12.5 15H17"></path></svg>
         </div>
-        <h3>Checks current docs</h3>
-        <p>When a PR touches an external API or SDK, Context7 verifies the change against live documentation.</p>
+        <h3>Runs before you push</h3>
+        <p>Clone the reviewer and run the same review on your local branch. It posts nothing and needs no GitHub token.</p>
       </div>
     </div>
   </div>
@@ -1276,9 +1269,9 @@
           <h3>Hosted SaaS reviewers</h3>
           <span class="compare-tag">rented</span>
         </div>
-        <div class="price">~$40<small> / mo · per seat</small></div>
+        <div class="price">From $1<small> / review, or $40 / seat</small></div>
         <div class="compare-row"><span class="x" aria-hidden="true">✕</span>Your code is uploaded to the reviewer’s own servers and model.</div>
-        <div class="compare-row"><span class="x" aria-hidden="true">✕</span>Per-seat pricing that scales with your team, not your usage.</div>
+        <div class="compare-row"><span class="x" aria-hidden="true">✕</span>A reviewer bill that grows with your team or your pull requests.</div>
         <div class="compare-row"><span class="x" aria-hidden="true">✕</span>Locked to the models the vendor chose for you.</div>
         <div class="compare-row"><span class="x" aria-hidden="true">✕</span>Closed pipeline you cannot read, audit, or fork.</div>
       </div>
@@ -1288,7 +1281,7 @@
           <span class="compare-tag">owned</span>
         </div>
         <div class="price">$0<small> / seat · any team size</small></div>
-        <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Runs in your runner. The diff goes only to the model you pick, on your own key.</div>
+        <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Runs in your runner. By default, J-Bot sends your code only to the model you pick, on your own key.</div>
         <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Can be free with your provider’s free models, or reuse a CLI seat you already pay for.</div>
         <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Any provider, model, or supported CLI. Swap with one repo variable.</div>
         <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Open action you can pin, audit, and self-host anywhere.</div>
@@ -1363,7 +1356,7 @@
     <div class="faq-list reveal">
       <details class="faq-item" open>
         <summary>Can I use my Claude, Codex, or Cursor subscription for automated code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder: J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the <a href="/guides/cli-subscription-code-review">CLI subscription guide</a> for per-CLI setup.</p></div>
+        <div class="faq-a"><p>Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline (until January 15, 2027, when ClinePass and Cline credits end), Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the <a href="/guides/cli-subscription-code-review">CLI subscription guide</a> for setup, or the <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md" target="_blank" rel="noopener noreferrer">provider docs</a> for DimAgent and Mistral Vibe.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can J-Bot review a pull request without storing my agent credential in GitHub Actions?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -1379,7 +1372,7 @@
       </details>
       <details class="faq-item">
         <summary>Is J-Bot Review production-ready? What does v0.2.0 mean?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>It is ready to run on real pull requests, with one caveat: it is still a pre-1.0 project. <code>v0.2.0</code> was the first public Marketplace release, and the <code>@v0</code> tag receives ongoing v0 updates. J-Bot posts comment reviews and merge guidance; it does not approve, merge, or replace your branch protections. Keep human review in the loop while you tune it for your repositories.</p></div>
+        <div class="faq-a"><p>It is ready to run on real pull requests, with one caveat: it is still a pre-1.0 project. <code>v0.2.0</code> was the first public Marketplace release, and the <code>@v0</code> tag receives ongoing v0 updates. By default J-Bot posts comment reviews and merge guidance. It approves clean pull requests only if you turn on <code>auto-approve</code>, and it never merges or replaces your branch protections. Keep human review in the loop while you tune it for your repositories.</p></div>
       </details>
       <details class="faq-item">
         <summary>What does an average J-Bot Review cost?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -1387,7 +1380,7 @@
       </details>
       <details class="faq-item">
         <summary>Does J-Bot Review support monorepos and very large diffs?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Yes. J-Bot reads repository-level guidance plus directory-scoped files such as <code>AGENTS.md</code> and <code>REVIEW.md</code>, so packages in a monorepo can carry their own rules. For large diffs, set <code>review-shards: 0</code> to split changed files across up to four parallel review sessions. Results are merged, and a failed main shard aborts the review instead of posting partial coverage as complete. Provider context and concurrency limits still apply.</p></div>
+        <div class="faq-a"><p>Yes. J-Bot reads repository-level guidance plus directory-scoped files such as <code>AGENTS.md</code> and <code>REVIEW.md</code>, so packages in a monorepo can carry their own rules. Large diffs are split into several review pages automatically, and <code>review-shards: 0</code> also scales the parallel groups with diff size, up to four. Results are merged. If the main review runs out of time, J-Bot posts what it finished, lists what it did not cover, and fails the job by default. Provider context and concurrency limits still apply.</p></div>
       </details>
       <details class="faq-item">
         <summary>Does J-Bot Review support GitLab or Bitbucket?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -1395,7 +1388,7 @@
       </details>
       <details class="faq-item">
         <summary>Does my code get uploaded to a third-party service?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout never leaves your runner. What does leave is the diff, sent only to the model provider you configure, on your own key.</p></div>
+        <div class="faq-a"><p>Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent to the model provider you configure, on your own key. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</p></div>
       </details>
       <details class="faq-item">
         <summary>Is there a hosted or GitHub App version of J-Bot Review?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -1403,15 +1396,15 @@
       </details>
       <details class="faq-item">
         <summary>How is J-Bot Review different from CodeRabbit or Greptile?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Hosted reviewers run your code through their own servers and charge per seat (about $40 per month). J-Bot Review is an open-source GitHub Action that runs in your CI with any model you choose, at $0 per seat. It also reads existing <code>.coderabbit.yaml</code> and <code>greptile.json</code> rule files, so switching keeps your house rules. Full comparisons: <a href="/compare/coderabbit-alternative">CodeRabbit</a> · <a href="/compare/greptile-alternative">Greptile</a> · <a href="/compare/qodo-alternative">Qodo</a> · <a href="/compare/cubic-alternative">Cubic</a>.</p></div>
+        <div class="faq-a"><p>Hosted reviewers run your code through their own servers and charge per review or per seat. In December 2026, CodeRabbit reviews start at $1 each and Cubic starts at $40 per developer per month. J-Bot Review is an open-source GitHub Action that runs in your CI with any model you choose, at $0 per seat. It also reads existing <code>.coderabbit.yaml</code> and <code>greptile.json</code> rule files, so switching keeps your house rules. Full comparisons: <a href="/compare/coderabbit-alternative">CodeRabbit</a> · <a href="/compare/greptile-alternative">Greptile</a> · <a href="/compare/qodo-alternative">Qodo</a> · <a href="/compare/cubic-alternative">Cubic</a>.</p></div>
       </details>
       <details class="faq-item">
         <summary>Which models and providers does J-Bot Review support?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>30+ backends. Direct model APIs and gateways cover Poolside, OpenCode Zen free models, OpenCode Go, Claude, OpenAI, Gemini, DeepSeek, Grok, Qwen, Kimi, MiniMax, OpenRouter, Fireworks, Cohere, Together, and more. Poolside is a first-class direct API backend: set <code>provider: poolside</code> with <code>poolside-api-key</code>; it defaults to <code>poolside/laguna-s-2.1</code>, <a href="/guides/poolside-code-review-github-actions">verified end to end on a real code review</a>. CLI subscription backends cover Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder. If your provider isn't listed, set <code>provider: openai-compatible</code> for a <a href="/guides/openai-compatible-code-review-github-actions">LiteLLM proxy, self-hosted vLLM or Ollama server, or internal AI gateway</a>, with a base URL, API key, and explicit model.</p></div>
+        <div class="faq-a"><p>30+ backends. Model APIs and gateways cover OpenCode Zen and Go, Claude, OpenAI, Gemini, DeepSeek, Grok, Kimi, Z.ai, Mistral, MiMo, NVIDIA, Fireworks, <a href="/guides/poolside-code-review-github-actions">Poolside</a>, OpenRouter, <a href="/guides/vercel-token-pass-code-review">Vercel AI Gateway</a>, and TokenRouter. CLI subscriptions cover Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental). Set <code>model</code> to <code>provider/model</code>, such as <code>anthropic/claude-sonnet-4-6</code>, and pass that provider's key. If your provider isn't listed, use <code>openai-compatible/&lt;model&gt;</code> for a <a href="/guides/openai-compatible-code-review-github-actions">LiteLLM proxy, self-hosted vLLM or Ollama server, or internal AI gateway</a>, with a base URL and API key.</p></div>
       </details>
       <details class="faq-item">
         <summary>Does it work with private repositories?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — <code>contents: read</code>, <code>pull-requests: write</code> — and your code never leaves the runner except to the model you configured.</p></div>
+        <div class="faq-a"><p>Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — <code>contents: read</code>, <code>pull-requests: write</code> — and by default J-Bot sends your code only to the model you configured.</p></div>
       </details>
     </div>
   </div>
@@ -1482,7 +1475,6 @@
             <a href="https://github.com/pgup-ai/jbot-review-action#readme" target="_blank" rel="noopener noreferrer">Documentation</a>
             <a href="https://github.com/marketplace/actions/j-bot-code-review" target="_blank" rel="noopener noreferrer">Marketplace</a>
             <a href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">OpenCode</a>
-            <a href="https://pi.dev/docs/latest/sdk" target="_blank" rel="noopener noreferrer">Pi SDK</a>
           </nav>
         </div>
         <div class="foot-col">
@@ -1520,7 +1512,7 @@
   // --- Copy buttons (workflow YAML / CTA snippet) ---
   (function () {
     var TEXTS = {
-      hero: "name: J-Bot Code Review\non:\n  pull_request: { types: [opened, synchronize, reopened] }\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  review:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          provider: ${{ vars.JBOT_REVIEW_PROVIDER || 'opencode' }}\n          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}",
+      hero: "name: J-Bot Code Review\non:\n  pull_request:\n    types: [opened, reopened, ready_for_review, synchronize]\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free\n          # Another provider also needs its own key input.\n          model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}\n          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}",
       cta: "- uses: pgup-ai/jbot-review-action@v0"
     };
     // Fallback for non-secure contexts (file://, http://) where the async

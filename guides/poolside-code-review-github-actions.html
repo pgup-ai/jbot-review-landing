@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Poolside Laguna S 2.1 Code Review in GitHub Actions | J-Bot Review</title>
-<meta name="description" content="Run Poolside Laguna S 2.1 as a free AI code reviewer in GitHub Actions. Copy the verified direct Poolside setup, or use the free OpenCode and OpenRouter routes." />
+<meta name="description" content="Run Poolside Laguna S 2.1 as an AI code reviewer in GitHub Actions with a direct Poolside API key. The free OpenCode and OpenRouter routes have ended." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0a" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -17,18 +17,18 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/poolside-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Poolside Laguna S 2.1 code review in GitHub Actions" />
-<meta property="og:description" content="A verified direct Poolside setup, plus the free OpenCode and OpenRouter routes. One key, one workflow, $0 from J-Bot." />
-<meta property="og:image" content="https://www.pgupai.com/assets/og-guide-poolside-20260722.png" />
-<meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-poolside-20260722.png" />
+<meta property="og:description" content="A verified direct Poolside setup. One key, one workflow, $0 from J-Bot. The free OpenCode and OpenRouter routes have ended." />
+<meta property="og:image" content="https://www.pgupai.com/assets/og-guide-poolside-20261227.png" />
+<meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-poolside-20261227.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="article:published_time" content="2026-07-22" />
-<meta property="article:modified_time" content="2026-07-22" />
+<meta property="article:modified_time" content="2026-12-27" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Poolside Laguna S 2.1 code review in GitHub Actions" />
-<meta name="twitter:description" content="A verified direct Poolside setup, plus the free OpenCode and OpenRouter routes." />
-<meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-poolside-20260722.png" />
+<meta name="twitter:description" content="A verified direct Poolside setup. One key, one workflow, $0 from J-Bot. The free OpenCode and OpenRouter routes have ended." />
+<meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-poolside-20261227.png" />
 
 <script type="application/ld+json">
 {
@@ -38,11 +38,11 @@
       "@type": "TechArticle",
       "@id": "https://www.pgupai.com/guides/poolside-code-review-github-actions#article",
       "headline": "Poolside Laguna S 2.1 code review in GitHub Actions",
-      "description": "Run Poolside Laguna S 2.1 as a free AI code reviewer in GitHub Actions with a direct Poolside API key, OpenCode, or OpenRouter.",
+      "description": "Run Poolside Laguna S 2.1 as an AI code reviewer in GitHub Actions with a direct Poolside API key. The free OpenCode and OpenRouter routes have ended.",
       "datePublished": "2026-07-22",
-      "dateModified": "2026-07-22",
+      "dateModified": "2026-12-27",
       "mainEntityOfPage": "https://www.pgupai.com/guides/poolside-code-review-github-actions",
-      "image": "https://www.pgupai.com/assets/og-guide-poolside-20260722.png",
+      "image": "https://www.pgupai.com/assets/og-guide-poolside-20261227.png",
       "author": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" },
       "publisher": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/", "logo": { "@type": "ImageObject", "url": "https://www.pgupai.com/assets/icon-512.png" } },
       "about": [
@@ -75,7 +75,7 @@
         {
           "@type": "Question",
           "name": "Is direct Poolside Laguna S 2.1 free for PR review?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. As of 2026-07-22, Poolside's direct Laguna S 2.1 API is free in preview for a limited time. OpenCode and OpenRouter also expose free Laguna S 2.1 routes. Free availability and provider quotas can change; J-Bot adds no charge of its own." }
+          "acceptedAnswer": { "@type": "Answer", "text": "models.dev lists Poolside's direct API at $0 as of December 27, 2026. Poolside launched it as a limited-time preview, so check its current price. The free OpenCode and OpenRouter routes have ended. J-Bot adds no charge of its own." }
         },
         {
           "@type": "Question",
@@ -84,8 +84,8 @@
         },
         {
           "@type": "Question",
-          "name": "Should I use Poolside, OpenCode, or OpenRouter for the free model?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use direct Poolside for the first-party route with provider: poolside. Use OpenCode with model laguna-s-2.1-free if you already have an OpenCode key, or OpenRouter with model poolside/laguna-s-2.1:free if you already route models there. All three are currently free, but quotas and availability belong to each provider." }
+          "name": "Which route should I use for Laguna S 2.1?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the direct Poolside API. As of December 27, 2026, OpenCode and OpenRouter no longer list Laguna S 2.1." }
         },
         {
           "@type": "Question",
@@ -203,9 +203,9 @@
     <svg class="poolside-mark" viewBox="0 0 128 128" aria-hidden="true"><path d="M35.959 121.526C24.0818 115.732 14.4341 106.579 8.05066 95.0574C1.81473 83.7992 -0.879432 71.1 0.251828 58.3309C0.507952 55.4694 3.02886 53.3568 5.89156 53.6095C8.7489 53.864 10.8649 56.3873 10.6123 59.2505C9.66451 69.946 11.9251 80.5867 17.1503 90.021C21.6488 98.1439 28.092 104.861 35.9564 109.677L60.417 59.5137C50.8426 56.3249 42.8678 57.713 42.1501 57.8524C42.0448 57.8767 41.943 57.8938 41.8395 57.9145C39.4554 58.3137 37.1494 57.0107 36.2211 54.8443C34.94 52.4524 31.0936 46.6059 26.4383 44.3349C21.7831 42.0638 14.6085 42.7964 12.2989 43.2986C10.3515 43.7238 8.32488 42.9977 7.09485 41.4319C5.86482 39.866 5.62905 37.7304 6.50215 35.9399C21.9599 4.22118 60.3479 -8.99859 92.0614 6.47266C123.775 21.9439 136.981 60.3025 121.55 92.012C121.534 92.0443 121.518 92.0767 121.501 92.1126C106.016 123.796 67.6581 136.99 35.959 121.526ZM69.7599 64.0716L45.3011 114.231C69.9874 123.453 98.0784 113.207 110.924 89.9213C109.118 87.1266 105.95 83.1199 102.283 81.3311C97.5455 79.0197 90.6037 79.7768 88.2189 80.2779C87.8263 80.3712 87.435 80.4162 87.0416 80.4201C86.3368 80.4235 85.6217 80.2838 84.9355 79.9846C84.2241 79.6732 83.5808 79.2036 83.0615 78.5986C82.7647 78.2491 82.5194 77.8669 82.3222 77.4591C82.1689 77.1529 78.3756 69.7924 69.7563 64.0698L69.7599 64.0716ZM30.9948 34.9814C34.9779 36.9245 38.2192 40.0146 40.6431 42.9284C48.1391 31.4618 58.3119 22.8009 66.1701 17.2168C69.0902 15.1432 72.1137 13.2045 75.0253 11.5316C54.5716 7.23693 33.135 15.3431 20.7056 32.4098C23.9955 32.635 27.6265 33.3382 30.9948 34.9814ZM98.566 23.0203C99.0407 26.3451 99.3765 29.9182 99.5389 33.5001C99.9773 43.105 99.422 56.4087 95.0351 69.3476C98.694 69.4457 102.949 70.0927 106.842 71.9919C110.318 73.6878 113.232 76.2533 115.526 78.8142C121.381 58.4737 114.576 36.5278 98.5643 23.0239L98.566 23.0203ZM69.7958 52.1345C76.989 55.6436 82.1885 60.3121 85.7127 64.3368C91.4457 45.7079 88.9465 24.8611 86.8596 17.1403C79.4921 20.2488 61.5261 31.1118 50.3829 47.1013C55.7288 47.3994 62.6061 48.627 69.7958 52.1345Z" /></svg>
     <h1>Poolside Laguna S 2.1 code review in GitHub Actions</h1>
   </div>
-  <p class="updated">Updated July 22, 2026 · applies to pgup-ai/jbot-review-action v0</p>
+  <p class="updated">Published July 22, 2026 · updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0</p>
 
-  <p class="lede"><b>Laguna S 2.1 can review pull requests through Poolside's first-party API, free during its limited-time preview.</b> J-Bot Review now has a direct <code>poolside</code> backend—no CLI or generic compatibility adapter required. The same model also has free OpenCode and OpenRouter routes.</p>
+  <p class="lede"><b>Laguna S 2.1 can review pull requests through Poolside's first-party API, and models.dev still lists that API at $0 as of December 27, 2026.</b> J-Bot Review has a direct <code>poolside</code> backend, so you don't need a CLI. The free OpenCode and OpenRouter routes this page used to list have ended. For other $0 models, see <a href="/guides/free-ai-models-code-review">which free model to use</a>.</p>
 
   <div class="callout">
     <span class="tag">Verified end to end</span>
@@ -216,7 +216,7 @@
   <ol>
     <li><b>Create a Poolside API key.</b> Start from <a href="https://www.poolside.ai/models" target="_blank" rel="noopener noreferrer">Poolside's Laguna page</a>, then save the key as the repository secret <code>POOLSIDE_API_KEY</code> (<em>Settings → Secrets and variables → Actions</em>).</li>
     <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>. Laguna S 2.1 is already the backend default; the explicit model pin keeps the configuration readable.</li>
-    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. Blocking findings are checked by a second session before they post.</li>
+    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session checks each finding before it posts.</li>
   </ol>
 
   <div class="code-card">
@@ -250,20 +250,18 @@
           <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
   </div>
 
-  <h2 id="routes">Three free routes, three model ids</h2>
-  <p>Laguna S 2.1 is free through all three routes today. Pick based on where you already manage keys; free windows, quotas, and context limits remain provider-controlled.</p>
+  <h2 id="routes">One route left</h2>
+  <p>On December 27, 2026, neither OpenCode nor OpenRouter listed Laguna S 2.1. If your workflow uses <code>laguna-s-2.1-free</code> or <code>poolside/laguna-s-2.1:free</code>, switch to the direct route or to another model. Check Poolside's current price before you depend on it.</p>
   <div class="routes">
-    <div class="route"><div><b>Poolside</b><span class="verified">Direct · verified</span></div><p><code>provider: poolside</code><br><code>model: poolside/laguna-s-2.1</code><br><code>poolside-api-key</code></p></div>
-    <div class="route"><div><b>OpenCode</b></div><p><code>provider: opencode</code><br><code>model: laguna-s-2.1-free</code><br><code>opencode-api-key</code></p></div>
-    <div class="route"><div><b>OpenRouter</b></div><p><code>provider: openrouter</code><br><code>model: poolside/laguna-s-2.1:free</code><br><code>openrouter-api-key</code></p></div>
+    <div class="route"><div><b>Poolside</b><span class="verified">Direct · tested July 22, 2026</span></div><p><code>model: poolside/laguna-s-2.1</code><br><code>poolside-api-key</code></p></div>
   </div>
 
   <h2 id="model">Why Laguna S 2.1 fits review work</h2>
   <ul>
     <li><b>It is built for long-horizon coding.</b> Poolside describes S 2.1 as a 118B-parameter mixture-of-experts model with 8B active parameters and up to a 1M-token context window.</li>
     <li><b>It emphasizes persistence and verification.</b> The <a href="https://www.poolside.ai/blog/introducing-laguna-s-2-1" target="_blank" rel="noopener noreferrer">launch report</a> focuses on longer sessions, tool use, backtracking, and finishing work instead of declaring victory early—the same behaviors a useful reviewer needs.</li>
-    <li><b>The model is open-weight.</b> Poolside released the weights on launch day; the hosted routes above are the convenient CI path, while self-hosting remains possible outside this guide.</li>
-    <li><b>J-Bot adds $0.</b> The Action is MIT-licensed, with no reviewer service and no per-seat fee. During the free preview, your remaining cost is normal GitHub Actions minutes.</li>
+    <li><b>The model is open-weight.</b> Poolside released the weights on launch day; self-hosting remains possible outside this guide.</li>
+    <li><b>J-Bot adds $0.</b> The Action is MIT-licensed, with no reviewer service and no per-seat fee. You pay the provider, if it charges, and normal GitHub Actions minutes.</li>
   </ul>
 
   <h2 id="privacy">Where the diff goes</h2>
@@ -271,21 +269,21 @@
     <li><b>Your runner stays in control.</b> The review session runs headless on your GitHub Actions runner with read-only repository access.</li>
     <li><b>Direct means direct.</b> With <code>provider: poolside</code>, the diff goes to Poolside's API on your own key. There is no J-Bot server or generic OpenCode gateway in that path.</li>
     <li><b>Fork PRs cannot read the key.</b> GitHub does not pass repository secrets to <code>pull_request</code> workflows from forks.</li>
-    <li><b>Blocking findings are verified.</b> A second model session challenges each blocking finding before J-Bot posts it; nits are demoted.</li>
+    <li><b>Findings are verified.</b> A separate session tries to disprove each finding before J-Bot posts it.</li>
   </ul>
 
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Is direct Poolside Laguna S 2.1 free for PR review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Yes. As of 2026-07-22, Poolside's direct Laguna S 2.1 API is free in preview for a limited time. OpenCode and OpenRouter also expose free Laguna S 2.1 routes. Free availability and provider quotas can change; J-Bot adds no charge of its own.</p></div>
+    <div class="faq-a"><p>models.dev lists Poolside's direct API at $0 as of December 27, 2026. Poolside launched it as a limited-time preview, so check its current price. The free OpenCode and OpenRouter routes have ended. J-Bot adds no charge of its own.</p></div>
   </details>
   <details class="faq-item">
     <summary>What provider, model, and secret does direct Poolside use?<span class="faq-mark" aria-hidden="true">+</span></summary>
     <div class="faq-a"><p>Set <code>provider: poolside</code>, <code>model: poolside/laguna-s-2.1</code>, and <code>poolside-api-key: ${{ secrets.POOLSIDE_API_KEY }}</code>. Laguna S 2.1 is the Poolside backend's default model, but pinning the model makes the workflow explicit.</p></div>
   </details>
   <details class="faq-item">
-    <summary>Should I use Poolside, OpenCode, or OpenRouter for the free model?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Use direct Poolside for the first-party route with <code>provider: poolside</code>. Use OpenCode with model <code>laguna-s-2.1-free</code> if you already have an OpenCode key, or OpenRouter with model <code>poolside/laguna-s-2.1:free</code> if you already route models there. All three are currently free, but quotas and availability belong to each provider.</p></div>
+    <summary>Which route should I use for Laguna S 2.1?<span class="faq-mark" aria-hidden="true">+</span></summary>
+    <div class="faq-a"><p>Use the direct Poolside API. As of December 27, 2026, OpenCode and OpenRouter no longer list Laguna S 2.1.</p></div>
   </details>
   <details class="faq-item">
     <summary>Has the direct Poolside route been tested end to end?<span class="faq-mark" aria-hidden="true">+</span></summary>

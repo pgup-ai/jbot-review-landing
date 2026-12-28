@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="We swapped opencode for DeepSeek Harness on DeepSeek models. Here's what we measured." />
 <meta property="article:published_time" content="2026-11-01" />
-<meta property="article:modified_time" content="2026-11-01" />
+<meta property="article:modified_time" content="2026-12-27" />
 <meta property="article:section" content="Engineering" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="We swapped opencode for DeepSeek Harness on DeepSeek models. Here's what we measured." />
@@ -44,7 +44,7 @@
         "https://www.pgupai.com/assets/og-deepseek-review-optimization-20261003.png"
       ],
       "datePublished": "2026-11-01",
-      "dateModified": "2026-11-01",
+      "dateModified": "2026-12-27",
       "about": [
         {
           "@type": "SoftwareApplication",
@@ -110,7 +110,7 @@
           "name": "What is DeepSeek Harness (dsh)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DeepSeek Harness is DeepSeek's open-source agent runtime. It runs a model in a tool-calling loop with shell, file search and subagent tools, inside an OS sandbox. Its headless mode runs one task per process. J-Bot Review uses that mode in place of the opencode server for DeepSeek models."
+            "text": "DeepSeek Harness is DeepSeek's open-source agent runtime. It runs a model in a tool-calling loop with shell, file search and subagent tools, inside an OS sandbox. Its headless mode runs one task per process. J-Bot Review can use that mode in place of the opencode server for DeepSeek models if you set sdk-engine: dsh."
           }
         },
         {
@@ -118,7 +118,7 @@
           "name": "Is DeepSeek Harness better than opencode for AI code review?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For DeepSeek V4.1 Flash in our tests, it found more known issues. Across four screens on two pull requests it found 5 or 6 of 12, and opencode found 3 or 4. Cost was about the same. With PTC tool calls, main review sessions took 15 to 29% longer. Native tool mode was slower, up to about twice opencode's time. MiMo V2.6 Flash and Muse found nothing extra on it, so we only route DeepSeek models to dsh."
+            "text": "For DeepSeek V4.1 Flash in our tests, it found more known issues. Across four screens on two pull requests it found 5 or 6 of 12, and opencode found 3 or 4. Cost was about the same. With PTC tool calls, main review sessions took 15 to 29% longer. Native tool mode was slower, up to about twice opencode's time. MiMo V2.6 Flash and Muse found nothing extra on it, so we only routed DeepSeek models to dsh. J-Bot now runs opencode by default, and dsh is opt-in."
           }
         },
         {
@@ -255,16 +255,18 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / opencode vs DeepSeek Harness</p>
 <p class="topic">Engineering notes · Experiment</p>
 <h1>We swapped opencode for DeepSeek Harness on DeepSeek models. Here's what we measured.</h1>
-<p class="updated">By <a href="/about">PGUP AI</a> · Published November 1, 2026</p>
+<p class="updated">By <a href="/about">PGUP AI</a> · Published November 1, 2026 · updated December 27, 2026</p>
 
 <p class="lede">J-Bot Review runs its code review sessions on the opencode server. We swapped in DeepSeek Harness (dsh), DeepSeek's own agent runtime, and kept everything else fixed, including the model. On DeepSeek V4.1 Flash, dsh found about twice as many known issues for the same money. It was also slower, and its read-only sandbox left more open than the name suggests.</p>
+
+<p><b>Update, December 27, 2026:</b> dsh is no longer the default. Since November 19, 2026, J-Bot runs DeepSeek models on opencode again, and dsh is opt-in with <code>sdk-engine: dsh</code>. The test results below haven’t changed.</p>
 
 <h2 id="key-results">Key results</h2>
 <ul>
 <li>dsh found 5 or 6 of 12 known issues per screen on two internal pull requests. opencode found 3 or 4. Both ran the same jbot code.</li>
 <li>With PTC tool calling, dsh main review sessions took 15 to 29% longer than opencode. Native tool mode found one more issue than PTC but was slower, up to about twice opencode's time.</li>
 <li>Cost per pull request was about the same, roughly $0.06 to $0.12. Both figures are estimates at DeepSeek V4.1 Flash list prices. The opencode runs used a version that still logged list-price cost, and jbot prices dsh sessions at the same rates. OpenCode Go itself bills by subscription.</li>
-<li>Two other models, MiMo V2.6 Flash and Muse, found nothing extra on dsh. We only route DeepSeek models to it.</li>
+<li>Two other models, MiMo V2.6 Flash and Muse, found nothing extra on dsh. We only routed DeepSeek models to it.</li>
 <li>dsh's read-only mode blocks writes. Reads and network access stay open, so we only use it on repositories with trusted pull request authors.</li>
 </ul>
 
@@ -309,11 +311,12 @@
 <p>We tested the sandbox before relying on it. A session tried to create a file through Node and through bash, and both attempts failed with "operation not permitted". The environment inside <code>run_code</code> was empty, so the provider key wasn't in the tool's own environment.</p>
 <p>An automated security review then found the gap. dsh's sandbox modes control file writes. They don't limit reads outside the repository, and they don't block the network. On Linux any process can read the environment of other processes owned by the same user through <code>/proc</code>. On macOS, <code>ps</code> shows the same thing. The jbot process that starts dsh holds the Action's inputs, including the GitHub token and provider keys. A prompt injection in a reviewed pull request could try to read them and send them out.</p>
 <p>We didn't confirm this end to end. The model refused our first probe as credential harvesting, and our own tooling blocked the second as data exfiltration. From jbot's side we couldn't restrict reads or block the network. Filtering shell commands wouldn't help either, because a <code>run_code</code> program can read files directly. opencode avoids the problem because jbot lets its sessions run only a short list of shell commands.</p>
-<p>We documented the risk and made it easy to opt out. Repositories that review pull requests from people they don't trust should set <code>sdk-engine: opencode</code>.</p>
+<p>We documented the risk and made it easy to opt out. Repositories that review pull requests from people they don't trust should stay on opencode, which is the default again. If your workflow still sets <code>sdk-engine: dsh</code>, remove it or change it to <code>sdk-engine: opencode</code>.</p>
 
 <h2 id="shipping">What we shipped</h2>
+<p>This is what we shipped in the fall of 2026. The default has since changed back to opencode.</p>
 <ul>
-<li><b>DeepSeek only.</b> Catalogued <code>opencode/</code> and <code>opencode-go/</code> DeepSeek models run on dsh by default, except <code>-free</code> ones. Every other model stays on opencode. The default suits repositories whose pull request authors you trust. If yours reviews pull requests from outside contributors, set <code>sdk-engine: opencode</code>.</li>
+<li><b>DeepSeek only.</b> Catalogued <code>opencode/</code> and <code>opencode-go/</code> DeepSeek models ran on dsh by default, except <code>-free</code> ones. Every other model stayed on opencode. dsh is now opt-in. Use <code>sdk-engine: dsh</code> only on repositories whose pull request authors you trust.</li>
 <li><b>PTC with a trimmed profile.</b> Web access, skills, subagents, goals, plan mode, MCP and instruction files are off.</li>
 <li><b>Automatic fallback.</b> If the dsh binary is missing, the sandbox doesn't work or the startup check fails, the review runs on opencode and logs the reason. <code>sdk-engine: opencode</code> turns dsh off.</li>
 <li><b>A smaller image.</b> A full dsh install is about 850 MB. We removed packages the headless profile never loads and replaced 49 identical copies of one dependency with links, which brought it to about 140 MB. The image smoke test starts dsh under the real review profile, so a bad prune fails the build.</li>
@@ -334,11 +337,11 @@
 <h2 id="faq">FAQ</h2>
 <details class="faq-item" open>
   <summary>What is DeepSeek Harness (dsh)?<span class="faq-mark" aria-hidden="true">+</span></summary>
-  <div class="faq-a"><p>DeepSeek Harness is DeepSeek's open-source agent runtime. It runs a model in a tool-calling loop with shell, file search and subagent tools, inside an OS sandbox. Its headless mode runs one task per process. J-Bot Review uses that mode in place of the opencode server for DeepSeek models.</p></div>
+  <div class="faq-a"><p>DeepSeek Harness is DeepSeek's open-source agent runtime. It runs a model in a tool-calling loop with shell, file search and subagent tools, inside an OS sandbox. Its headless mode runs one task per process. J-Bot Review can use that mode in place of the opencode server for DeepSeek models if you set <code>sdk-engine: dsh</code>.</p></div>
 </details>
 <details class="faq-item">
   <summary>Is DeepSeek Harness better than opencode for AI code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-  <div class="faq-a"><p>For DeepSeek V4.1 Flash in our tests, it found more known issues. Across four screens on two pull requests it found 5 or 6 of 12, and opencode found 3 or 4. Cost was about the same. With PTC tool calls, main review sessions took 15 to 29% longer. Native tool mode was slower, up to about twice opencode's time. MiMo V2.6 Flash and Muse found nothing extra on it, so we only route DeepSeek models to dsh.</p></div>
+  <div class="faq-a"><p>For DeepSeek V4.1 Flash in our tests, it found more known issues. Across four screens on two pull requests it found 5 or 6 of 12, and opencode found 3 or 4. Cost was about the same. With PTC tool calls, main review sessions took 15 to 29% longer. Native tool mode was slower, up to about twice opencode's time. MiMo V2.6 Flash and Muse found nothing extra on it, so we only routed DeepSeek models to dsh. J-Bot now runs opencode by default, and dsh is opt-in.</p></div>
 </details>
 <details class="faq-item">
   <summary>What is PTC tool calling in DeepSeek Harness?<span class="faq-mark" aria-hidden="true">+</span></summary>

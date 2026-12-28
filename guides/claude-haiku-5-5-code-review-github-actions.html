@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Claude Haiku 5.5 code review benchmark: cost per review and bugs found at five reasoning effort levels." />
 <meta property="article:published_time" content="2026-10-07" />
-<meta property="article:modified_time" content="2026-10-07" />
+<meta property="article:modified_time" content="2026-12-27" />
 <meta property="article:section" content="Guides" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Claude Haiku 5.5 code review: benchmark, pricing and reasoning effort" />
@@ -47,7 +47,7 @@
         "https://www.pgupai.com/assets/og-guide-claude-haiku-5-5-20261007.png"
       ],
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-27",
       "keywords": "Claude Haiku 5.5, Haiku 5.5, Haiku 5.5 benchmark, Claude Haiku 5.5 API pricing, Haiku 5.5 pricing, Anthropic Haiku 5.5, Claude Haiku 5.5 reasoning effort, Haiku 5.5 xhigh, Claude Haiku 5.5 code review, Haiku 5.5 vs DeepSeek V4.1 Flash, AI code review GitHub Actions, claude-haiku-5-5",
       "about": [
         {
@@ -124,7 +124,7 @@
           "name": "Which reasoning effort should I use for Claude Haiku 5.5?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use high if cost matters and xhigh or max for reviews where a missed bug is expensive. J-Bot Review defaults Haiku 5.5 to xhigh. In our test, high found the same two bugs as xhigh for about a seventh of the cost, and only max found a known issue."
+            "text": "Use high if cost matters and xhigh or max for reviews where a missed bug is expensive. J-Bot Review now defaults Haiku 5.5 to high. In our test, high found the same two bugs as xhigh for about a seventh of the cost, and only max found a known issue."
           }
         },
         {
@@ -344,8 +344,8 @@
   <h2 id="setup">Set up Claude Haiku 5.5 code review in three steps</h2>
   <ol>
     <li><b>Create an Anthropic API key.</b> Save it as the repository secret <code>ANTHROPIC_API_KEY</code> (<em>Settings → Secrets and variables → Actions</em>).</li>
-    <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>. J-Bot reviews with Haiku 5.5 at <code>xhigh</code> unless you set <code>model-options</code>.</li>
-    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A second session checks blocking findings before they post.</li>
+    <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>. J-Bot reviews with Haiku 5.5 at <code>high</code> unless you set <code>model-options</code>. It used <code>xhigh</code> when we ran this benchmark.</li>
+    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session checks each finding before it posts.</li>
   </ol>
 
   <div class="code-card">
@@ -374,8 +374,8 @@
       - <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
         <span class="k">with</span>:
           <span class="k">model</span>: anthropic/claude-haiku-5-5
-<span class="c">          # Default effort is xhigh. Uncomment for high; J-Bot sends it to Claude as effort:</span>
-<span class="c">          # model-options: '{"reasoningEffort":"high"}'</span>
+<span class="c">          # Default effort is high. Uncomment for xhigh; J-Bot sends it to Claude as effort:</span>
+<span class="c">          # model-options: '{"reasoningEffort":"xhigh"}'</span>
           <span class="k">anthropic-api-key</span>: ${{ secrets.ANTHROPIC_API_KEY }}
           <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
   </div>
@@ -457,7 +457,7 @@
   <h2 id="which-effort">Which effort to choose for Claude Haiku 5.5</h2>
   <ul>
     <li><b>High, when cost matters.</b> It found as many bugs as xhigh for about a seventh of the cost, and finished faster than DeepSeek V4.1 Flash. Set <code>model-options: '{"reasoningEffort":"high"}'</code>.</li>
-    <li><b>Xhigh, the J-Bot default.</b> It made 32 tool calls to high’s 7, so it reads much more of the repository. On this pull request the extra reading found no extra bug. The verifier runs one step lower, at high, and the rule-compliance pass runs at low.</li>
+    <li><b>Xhigh, the J-Bot default when we ran this.</b> The default is now high. It made 32 tool calls to high’s 7, so it reads much more of the repository. On this pull request the extra reading found no extra bug. The verifier runs one step lower, at high, and the rule-compliance pass runs at low.</li>
     <li><b>Max, for changes where a missed bug is expensive.</b> It was the only setting that found a known issue. At $1.25 and 12.5 minutes on 9 files, it is a release-branch setting, not an every-push one.</li>
     <li><b>Not low.</b> It saves cents and skips the investigation that code review needs. Anthropic positions Haiku for fast, high-volume tasks like classification and routing. Code review is not one of them unless the effort goes up.</li>
   </ul>
@@ -469,7 +469,7 @@
 
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
-    <li><b>Only to the provider you configure.</b> The review runs read-only on your GitHub Actions runner, and J-Bot sends the diff to Anthropic or to OpenCode, depending on the route.</li>
+    <li><b>By default, only to the provider you configure.</b> The review runs on your GitHub Actions runner, and J-Bot sends the diff to Anthropic or to OpenCode, depending on the route. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>The key stays in the server process.</b> Each review session’s shell gets an allowlisted environment, so a tool call inside the review can’t read <code>ANTHROPIC_API_KEY</code>.</li>
     <li><b>Fork pull requests can’t read the key.</b> GitHub doesn’t pass repository secrets to <code>pull_request</code> workflows from forks.</li>
   </ul>
@@ -485,7 +485,7 @@
   </details>
   <details class="faq-item">
     <summary>Which reasoning effort should I use for Claude Haiku 5.5?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Use high if cost matters and xhigh or max for reviews where a missed bug is expensive. J-Bot Review defaults Haiku 5.5 to xhigh. In our test, high found the same two bugs as xhigh for about a seventh of the cost, and only max found a known issue.</p></div>
+    <div class="faq-a"><p>Use high if cost matters and xhigh or max for reviews where a missed bug is expensive. J-Bot Review now defaults Haiku 5.5 to high. In our test, high found the same two bugs as xhigh for about a seventh of the cost, and only max found a known issue.</p></div>
   </details>
   <details class="faq-item">
     <summary>What is Claude Haiku 5.5’s default reasoning effort?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -518,7 +518,7 @@
 <script>
 (function () {
   var TEXTS = {
-    "haiku": "name: J-Bot Code Review\non:\n  pull_request: { types: [opened, reopened, ready_for_review, synchronize] }\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n  issues: write\n  checks: read\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          model: anthropic/claude-haiku-5-5\n          # Default effort is xhigh. Uncomment for high; J-Bot sends it to Claude as effort:\n          # model-options: '{\"reasoningEffort\":\"high\"}'\n          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}"
+    "haiku": "name: J-Bot Code Review\non:\n  pull_request: { types: [opened, reopened, ready_for_review, synchronize] }\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n  issues: write\n  checks: read\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          model: anthropic/claude-haiku-5-5\n          # Default effort is high. Uncomment for xhigh; J-Bot sends it to Claude as effort:\n          # model-options: '{\"reasoningEffort\":\"xhigh\"}'\n          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}"
   };
   function legacyCopy(text) {
     return new Promise(function (resolve, reject) {

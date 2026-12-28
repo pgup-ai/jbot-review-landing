@@ -137,7 +137,7 @@ Not from the comment and the diff alone. A zero-shot relevance model separated c
 ## Related
 
 - **Guide** — [Which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review): Free models for code review, where they’re $0, and the quotas you’ll hit.
-- **Guide** — [Space Bunny code review](https://www.pgupai.com/guides/space-bunny-code-review-github-actions): Setup, exact model ids and the effort trade-off.
+- **Guide** — [Space Bunny code review](https://www.pgupai.com/guides/space-bunny-code-review-github-actions): Test results for a retired model, including the effort trade-off.
 - **Engineering** — [Repository maps](https://www.pgupai.com/guides/repository-map-ai-code-review): A map of every file didn’t save the reviewer any lookups.
 
 ---
