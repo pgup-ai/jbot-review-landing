@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Open-source Greptile alternative: J-Bot Review ($0/seat, your CI)</title>
-<meta name="description" content="Greptile vs J-Bot Review: a $30/seat/mo hosted service with credit-based reviews vs a $0/seat open-source action in your own GitHub Actions. Side-by-side table, trade-offs, and when each is the better choice. Pricing checked July 2026." />
+<meta name="description" content="Greptile vs J-Bot Review: a hosted service that charges by credit vs a $0/seat open-source action in your own GitHub Actions. Side-by-side table, trade-offs, and when each is the better choice. Pricing checked December 2026." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0a" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/compare/greptile-alternative" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Open-source Greptile alternative: J-Bot Review" />
-<meta property="og:description" content="Hosted per-seat service with credit-based reviews vs a $0/seat MIT action in your own CI — side by side, pricing checked July 2026, and when each is the better choice." />
+<meta property="og:description" content="Hosted service with credit-based reviews vs a $0/seat MIT action in your own CI — side by side, pricing checked December 2026, and when each is the better choice." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-compare-greptile-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-compare-greptile-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Open-source Greptile alternative: J-Bot Review" />
-<meta name="twitter:description" content="Hosted per-seat service with credit-based reviews vs a $0/seat MIT action in your own CI — side by side, pricing checked July 2026, and when each is the better choice." />
+<meta name="twitter:description" content="Hosted service with credit-based reviews vs a $0/seat MIT action in your own CI — side by side, pricing checked December 2026, and when each is the better choice." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-compare-greptile-20260704.png" />
 
 <script type="application/ld+json">
@@ -36,11 +36,11 @@
       "@type": "TechArticle",
       "@id": "https://www.pgupai.com/compare/greptile-alternative#article",
       "headline": "Open-source Greptile alternative: J-Bot Review",
-      "description": "Greptile (hosted, per-seat with credits) and J-Bot Review (open-source GitHub Action in your own CI), side by side: verified pricing, codebase context, where your code goes, and when each tool is the better fit.",
+      "description": "Greptile (hosted, credit-based) and J-Bot Review (open-source GitHub Action in your own CI), side by side: verified pricing, codebase context, where your code goes, and when each tool is the better fit.",
       "url": "https://www.pgupai.com/compare/greptile-alternative",
       "image": "https://www.pgupai.com/assets/og-compare-greptile-20260704.png",
       "datePublished": "2026-07-04",
-      "dateModified": "2026-07-04",
+      "dateModified": "2026-12-27",
       "author": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" },
       "publisher": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" }
     },
@@ -58,17 +58,17 @@
         {
           "@type": "Question",
           "name": "How does J-Bot Review's pricing compare to Greptile's credits?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Greptile Pro is $30/seat/month with 50 review credits included per seat and $1 per additional credit; deeper TREX reviews cost 3 credits, as of July 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credit system — you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for) plus normal CI minutes." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Greptile Pro has no seat fee and costs $1 per credit. A Base review uses 1 credit, Plus 3, and Apex 10; a TREX run adds 3. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credit system — you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for, if its terms allow CI use) plus normal CI minutes." }
         },
         {
           "@type": "Question",
           "name": "Does J-Bot Review understand my codebase like Greptile's index does?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Differently. Greptile pre-indexes your repositories on its servers and brings that graph into reviews. J-Bot Review checks out your repo read-only on your runner and lets the reviewing agent explore the actual code at review time, plus your house rules and current API docs via Context7. Both go beyond the raw diff; Greptile's context is precomputed, J-Bot's is fetched live from the checkout." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Differently. Greptile pre-indexes your repositories on its servers and brings that graph into reviews. J-Bot Review checks out your repo on your runner and lets the reviewing agent explore the code at review time, along with your house rules. A few backends, such as Grok Build, see only the diff and the context J-Bot supplies. Both go beyond the raw diff; Greptile's context is precomputed, and J-Bot's is read from the checkout." }
         },
         {
           "@type": "Question",
           "name": "When is Greptile the better choice?",
-          "acceptedAnswer": { "@type": "Answer", "text": "If you want a managed service with precomputed full-codebase context, custom rules in a hosted product, a free tier for a single developer, free coverage for qualifying open-source projects, or enterprise self-hosting with SSO and support — Greptile is a strong hosted option. J-Bot Review is the fit when you want the reviewer inside your own CI, on your own keys, at $0 per seat, with any model." }
+          "acceptedAnswer": { "@type": "Answer", "text": "If you want a managed service with precomputed full-codebase context, custom rules in a hosted product, free coverage for qualifying open-source projects, or enterprise self-hosting with SSO and support — Greptile is a strong hosted option. J-Bot Review is the fit when you want the reviewer inside your own CI, on your own keys, at $0 per seat, with any model." }
         }
       ]
     }
@@ -188,69 +188,69 @@
 <article>
   <p class="crumbs"><a href="/">Home</a> / Compare / Greptile</p>
   <h1>Open-source Greptile alternative: J-Bot Review</h1>
-  <p class="updated">Updated July 4, 2026 · pricing and features checked against greptile.com on this date</p>
+  <p class="updated">Updated December 27, 2026 · pricing and features checked against greptile.com on this date</p>
 
-  <p class="lede"><b>J-Bot Review is an open-source (MIT) alternative to Greptile that runs inside your own GitHub Actions instead of a vendor's cloud.</b> It reviews with a model you already pay for, posts diff-anchored findings that a second model verifies before they land, and adds <b>$0 per seat with no credit system</b>. Greptile is a hosted reviewer at $30/seat/month; its main draw is precomputed full-codebase context.</p>
+  <p class="lede"><b>J-Bot Review is an open-source (MIT) alternative to Greptile that runs inside your own GitHub Actions instead of a vendor's cloud.</b> It reviews with a model you already pay for, comments on the changed lines after a separate session checks each finding, and adds <b>$0 per seat with no credit system</b>. Greptile is a hosted reviewer that charges $1 per credit; its main draw is precomputed full-codebase context.</p>
 
   <h2 id="table">Side by side</h2>
   <div class="tbl-wrap">
   <table>
-    <thead><tr><th></th><th>Greptile (Pro)</th><th>J-Bot Review</th></tr></thead>
+    <thead><tr><th></th><th>Greptile</th><th>J-Bot Review</th></tr></thead>
     <tbody>
-      <tr><td>price</td><td>$30/seat/mo, 50 credits per seat included, $1 per extra credit (1 credit = standard review, 3 = TREX deep review); free Starter tier for 1 developer</td><td>$0 per seat, MIT license, no credits — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for) plus CI minutes</td></tr>
+      <tr><td>price</td><td>Pro: $1 per credit, unlimited developers, no seat fee. Base review 1 credit, Plus 3, Apex 10; TREX adds 3. New accounts get 100 free credits for two weeks. Core: $100/mo for one developer with unlimited Lite reviews. Signing in with ChatGPT cuts eligible credit costs by 80%</td><td>$0 per seat, MIT license, no credits — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for, if its terms allow CI use) plus CI minutes</td></tr>
       <tr><td>where it runs</td><td>Greptile's cloud (self-host on Enterprise)</td><td>Your GitHub Actions runner, as a container action</td></tr>
-      <tr><td>code path</td><td>Your repositories are indexed and processed on their servers</td><td>Read-only checkout on your runner; the diff goes only to the model you configure, on your own key</td></tr>
-      <tr><td>codebase context</td><td>Precomputed full-repo index brought into each review</td><td>Live exploration of the checkout at review time, plus house rules and current API docs via Context7</td></tr>
-      <tr><td>model choice</td><td>Managed by the vendor</td><td>30+ backends: OpenCode gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder)</td></tr>
-      <tr><td>review volume</td><td>Credit-metered (50/seat/mo included, then $1/credit)</td><td>No J-Bot cap — bounded by your model plan/quota and CI</td></tr>
-      <tr><td>config files</td><td><code>greptile.json</code>, custom rules in the product</td><td>Reads <code>greptile.json</code>, <code>.coderabbit.yaml</code>, <code>AGENTS.md</code>, <code>REVIEW.md</code>, Cursor rules</td></tr>
-      <tr><td>programs</td><td>Free for qualifying OSS (MIT/Apache, non-commercial); 50% off early startups</td><td>Free for everyone — the action itself never bills</td></tr>
+      <tr><td>code path</td><td>Your repositories are indexed and processed on their servers</td><td>Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host</td></tr>
+      <tr><td>codebase context</td><td>Precomputed full-repo index brought into each review</td><td>Most backends read the checkout at review time, plus your house rules. Grok Build sees only the prompt J-Bot sends</td></tr>
+      <tr><td>model choice</td><td>Managed by the vendor; your own LLM provider on self-hosted Enterprise</td><td>30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder). Codex, Cursor and Kilo are for trusted pull requests only</td></tr>
+      <tr><td>review volume</td><td>Credit-metered ($1 per credit)</td><td>No J-Bot cap — bounded by your model plan/quota and CI</td></tr>
+      <tr><td>config files</td><td><code>greptile.json</code> or a <code>.greptile/</code> folder, plus custom rules in the product</td><td>Reads <code>greptile.json</code>, <code>.coderabbit.yaml</code>, <code>AGENTS.md</code>, <code>REVIEW.md</code>, Cursor rules</td></tr>
+      <tr><td>programs</td><td>Free for qualifying non-commercial open source; pre-Series A startups with up to 20 employees and under $2M in yearly revenue get 500 free credits a month for 6 months</td><td>Free for everyone — the action itself never bills</td></tr>
       <tr><td>self-host</td><td>Enterprise plan (custom pricing, SSO/SAML)</td><td>Default mode — always on your infrastructure; fork/pin/audit freely</td></tr>
       <tr><td>source</td><td>Proprietary</td><td>Open source (MIT), on the <a href="https://github.com/marketplace/actions/j-bot-code-review" target="_blank" rel="noopener noreferrer">GitHub Marketplace</a></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="src-note">Numbers from <a href="https://www.greptile.com/pricing" target="_blank" rel="noopener noreferrer">greptile.com/pricing</a>, checked 2026-07-04 — verify current pricing there.</p>
+  <p class="src-note">Numbers from <a href="https://www.greptile.com/pricing" target="_blank" rel="noopener noreferrer">greptile.com/pricing</a>, checked December 27, 2026 — verify current pricing there.</p>
 
   <h2 id="when-greptile">When Greptile is the better choice</h2>
   <ul>
     <li>You want <b>precomputed whole-codebase context</b> in every review without running anything yourself.</li>
-    <li>You're a <b>solo dev or a qualifying open-source project</b> — Starter is free for one developer, and MIT/Apache non-commercial projects pay nothing.</li>
-    <li>You want a <b>managed product with support</b>, hosted custom rules, and an enterprise path with SSO/SAML and vendor-run self-hosting.</li>
+    <li>You run a <b>qualifying open-source project</b>. Non-commercial projects with an OSI-approved license pay nothing.</li>
+    <li>You want a <b>managed product with support</b>, hosted custom rules, and an enterprise path with SSO/SAML and self-hosting.</li>
   </ul>
 
   <h2 id="when-jbot">When J-Bot Review is the better choice</h2>
   <ul>
-    <li><b>Your code can't be indexed on someone else's servers.</b> The review runs on your runner; only the diff reaches the model you chose, on your own account.</li>
-    <li><b>Per-seat + credit pricing doesn't fit.</b> No seats, no credits — heavy PR volume costs whatever your model plan costs, and can be $0 on free models or an existing CLI seat.</li>
-    <li><b>You want to pick the model</b> and switch it with one repo variable as the frontier moves.</li>
+    <li><b>Your code can't be indexed on someone else's servers.</b> The review runs on your runner. By default, the diff and any code the reviewer opens go only to the provider you chose, on your own account. A gateway passes them on to the model's host. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
+    <li><b>Credit pricing doesn't fit.</b> Heavy PR volume costs whatever your model plan costs, and can be $0 on free models or an existing CLI seat.</li>
+    <li><b>You want to pick the model</b> and change it whenever you like.</li>
     <li><b>You want to audit your reviewer.</b> MIT-licensed action you can read, pin, and fork.</li>
   </ul>
 
   <div class="callout">
     <span class="tag">Migration is one file</span>
-    <p>J-Bot Review reads your existing <code>greptile.json</code>, so your tuned rules keep working. Add <a href="/#setup">one workflow file and one secret</a>, run both reviewers side by side on a few PRs, and keep whichever posts the findings you trust.</p>
+    <p>J-Bot Review reads your existing <code>greptile.json</code>. If your rules live in a <code>.greptile/</code> folder, copy them into <code>AGENTS.md</code> or <code>REVIEW.md</code>. Add <a href="/#setup">one workflow file and one secret</a>, run both reviewers side by side on a few PRs, and keep whichever posts the findings you trust.</p>
   </div>
 
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>How does J-Bot Review's pricing compare to Greptile's credits?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Greptile Pro is $30/seat/month with 50 review credits included per seat and $1 per additional credit; deeper TREX reviews cost 3 credits, as of July 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credit system — you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for) plus normal CI minutes.</p></div>
+    <div class="faq-a"><p>Greptile Pro has no seat fee and costs $1 per credit. A Base review uses 1 credit, Plus 3, and Apex 10; a TREX run adds 3. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credit system — you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for, if its terms allow CI use) plus normal CI minutes.</p></div>
   </details>
   <details class="faq-item">
     <summary>Does J-Bot Review understand my codebase like Greptile's index does?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Differently. Greptile pre-indexes your repositories on its servers and brings that graph into reviews. J-Bot Review checks out your repo read-only on your runner and lets the reviewing agent explore the actual code at review time, plus your house rules and current API docs via Context7. Both go beyond the raw diff; Greptile's context is precomputed, J-Bot's is fetched live from the checkout.</p></div>
+    <div class="faq-a"><p>Differently. Greptile pre-indexes your repositories on its servers and brings that graph into reviews. J-Bot Review checks out your repo on your runner and lets the reviewing agent explore the code at review time, along with your house rules. A few backends, such as Grok Build, see only the diff and the context J-Bot supplies. Both go beyond the raw diff; Greptile's context is precomputed, and J-Bot's is read from the checkout.</p></div>
   </details>
   <details class="faq-item">
     <summary>When is Greptile the better choice?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>If you want a managed service with precomputed full-codebase context, custom rules in a hosted product, a free tier for a single developer, free coverage for qualifying open-source projects, or enterprise self-hosting with SSO and support — Greptile is a strong hosted option. J-Bot Review is the fit when you want the reviewer inside your own CI, on your own keys, at $0 per seat, with any model.</p></div>
+    <div class="faq-a"><p>If you want a managed service with precomputed full-codebase context, custom rules in a hosted product, free coverage for qualifying open-source projects, or enterprise self-hosting with SSO and support — Greptile is a strong hosted option. J-Bot Review is the fit when you want the reviewer inside your own CI, on your own keys, at $0 per seat, with any model.</p></div>
   </details>
 
   <h2>Related</h2>
   <div class="related">
     <a class="rel-card" href="/compare/qodo-alternative"><span class="k2">Compare</span>Qodo alternative<p>The same side-by-side, for Qodo.</p></a>
-    <a class="rel-card" href="/guides/cli-subscription-code-review"><span class="k2">Guide</span>Review PRs with a CLI subscription<p>Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder — reuse the seat you pay for.</p></a>
-    <a class="rel-card" href="/#proof"><span class="k2">Example</span>See a real review<p>A verified blocking finding, on a real diff.</p></a>
+    <a class="rel-card" href="/guides/cli-subscription-code-review"><span class="k2">Guide</span>Review PRs with a CLI subscription<p>Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder — reuse the seat you pay for.</p></a>
+    <a class="rel-card" href="/#proof"><span class="k2">Example</span>See a real review<p>A checked finding, on a real diff.</p></a>
   </div>
 </article>
 </main>

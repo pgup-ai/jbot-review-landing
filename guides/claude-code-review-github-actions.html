@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Claude code review in GitHub Actions — your key, your runner | J-Bot Review</title>
-<meta name="description" content="Set up Claude-powered pull-request review inside your own GitHub Actions: one workflow file, your ANTHROPIC_API_KEY, diff-anchored verified findings. Open-source action, $0 per seat added." />
+<meta name="description" content="Set up Claude-powered pull-request review inside your own GitHub Actions: one workflow file, your ANTHROPIC_API_KEY, findings checked before they post. Open-source action, $0 per seat added." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0a" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/claude-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Claude code review in GitHub Actions — your key, your runner" />
-<meta property="og:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews every PR in your own CI with diff-anchored, verified findings. Open-source action, $0 per seat added." />
+<meta property="og:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews your PRs in your own CI and checks findings before they post. Open-source action, $0 per seat added." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-claude-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-claude-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Claude code review in GitHub Actions — your key, your runner" />
-<meta name="twitter:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews every PR in your own CI with diff-anchored, verified findings. Open-source action, $0 per seat added." />
+<meta name="twitter:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews your PRs in your own CI and checks findings before they post. Open-source action, $0 per seat added." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-claude-20260704.png" />
 
 <script type="application/ld+json">
@@ -36,11 +36,11 @@
       "@type": "TechArticle",
       "@id": "https://www.pgupai.com/guides/claude-code-review-github-actions#article",
       "headline": "Claude code review in GitHub Actions — your key, your runner",
-      "description": "How to run Claude-powered pull-request review inside your own GitHub Actions with J-Bot Review: one workflow file, an ANTHROPIC_API_KEY secret, diff-anchored verified findings.",
+      "description": "How to run Claude-powered pull-request review inside your own GitHub Actions with J-Bot Review: one workflow file, an ANTHROPIC_API_KEY secret, findings checked before they post.",
       "url": "https://www.pgupai.com/guides/claude-code-review-github-actions",
       "image": "https://www.pgupai.com/assets/og-guide-claude-20260704.png",
       "datePublished": "2026-07-04",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-27",
       "author": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" },
       "publisher": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" }
     },
@@ -60,8 +60,8 @@
       "totalTime": "PT10M",
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Add the secret", "text": "Create an API key in the Anthropic Console and save it as the repository secret ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions)." },
-        { "@type": "HowToStep", "position": 2, "name": "Commit the workflow", "text": "Add .github/workflows/jbot-review.yml with provider: anthropic and anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }} using the pgup-ai/jbot-review-action@v0 action." },
-        { "@type": "HowToStep", "position": 3, "name": "Open a pull request", "text": "On the next PR, Claude reviews the full diff on your runner and posts diff-anchored findings with a verdict; blocking findings are verified by a second session before posting." }
+        { "@type": "HowToStep", "position": 2, "name": "Commit the workflow", "text": "Add .github/workflows/jbot-review.yml with model: anthropic/claude-sonnet-4-6 and anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }} using the pgup-ai/jbot-review-action@v0 action." },
+        { "@type": "HowToStep", "position": 3, "name": "Open a pull request", "text": "On the next PR, Claude reviews the pull request on your runner and comments on the changed lines, with a verdict. A separate session tries to confirm or refute each finding before it posts." }
       ]
     },
     {
@@ -71,22 +71,22 @@
         {
           "@type": "Question",
           "name": "Can I use my Claude Pro or Max subscription instead of an API key?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not today — a Claude Pro/Max subscription seat is not a supported CI credential in J-Bot Review, so Claude runs on your own Anthropic API key (pay-per-token) or through an OpenCode gateway. If you want to reuse a subscription you already pay for, Codex (ChatGPT Plus/Pro), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder seats are supported." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Not today — a Claude Pro/Max subscription seat is not a supported CI credential in J-Bot Review, so Claude runs on your own Anthropic API key (pay-per-token) or through an OpenCode gateway. If you want to reuse a subscription you already pay for, Codex (ChatGPT Plus/Pro), Cursor, Devin, Kilo, Command Code, Grok Build, and Qoder seats are supported." }
         },
         {
           "@type": "Question",
           "name": "Which Claude models can review my PRs?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Any Claude model your Anthropic account can call. Leave model unset for the provider default, or pin one with the model input using an id from the models.dev catalog. You can also route Claude through OpenCode gateways instead of the direct Anthropic provider." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Any Claude model your Anthropic account can call. Set model to anthropic/<model>, such as anthropic/claude-sonnet-4-6 or anthropic/claude-haiku-5-5. You can also route Claude through an OpenCode gateway instead of the direct Anthropic provider." }
         },
         {
           "@type": "Question",
           "name": "Does Anthropic see my whole repository?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The action reads your checkout read-only on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The action reads your checkout on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved." }
         },
         {
           "@type": "Question",
           "name": "What does Claude code review cost per PR?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Whatever your Anthropic API usage costs — J-Bot Review itself adds no charge and no per-seat fee. Defaults keep spend low: one review pass, verification on, doc-only PRs skipped without a model call. You can trim further with min-severity or a lower reasoning effort." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Whatever your Anthropic API usage costs — J-Bot Review itself adds no charge and no per-seat fee. By default J-Bot makes one review pass and checks each finding in a separate session. A lower reasoning effort cuts the cost further." }
         }
       ]
     }
@@ -211,20 +211,20 @@
 <article>
   <p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / Claude</p>
   <h1>Claude code review in GitHub Actions</h1>
-  <p class="updated">Updated October 7, 2026 · applies to pgup-ai/jbot-review-action v0</p>
+  <p class="updated">Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0</p>
 
-  <p class="lede">To get <b>Claude reviewing your pull requests inside your own GitHub Actions</b>, add one workflow file and one repo secret (<code>ANTHROPIC_API_KEY</code>). J-Bot Review — an open-source (MIT) action — drives Claude on <b>your key and your runner</b>, and posts diff-anchored findings that a second session verifies before they land on the PR. No reviewer SaaS, <b>$0 per seat</b> added.</p>
+  <p class="lede">To get <b>Claude reviewing your pull requests inside your own GitHub Actions</b>, add one workflow file and one repo secret (<code>ANTHROPIC_API_KEY</code>). J-Bot Review — an open-source (MIT) action — drives Claude on <b>your key and your runner</b>, and comments on the changed lines after a separate session checks each finding. No reviewer SaaS, <b>$0 per seat</b> added.</p>
 
   <div class="callout">
     <span class="tag">Using a Claude Pro/Max subscription?</span>
-    <p>A Claude <em>subscription seat</em> is not a supported CI credential today — Claude runs on your Anthropic API key, per-token. If you want to reuse a subscription you already pay for, <b>Codex (ChatGPT Plus/Pro), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder</b> seats are supported: <a href="/guides/cli-subscription-code-review">CLI subscription code review →</a></p>
+    <p>A Claude <em>subscription seat</em> is not a supported CI credential today — Claude runs on your Anthropic API key, per-token. If you want to reuse a subscription you already pay for, <b>Codex (ChatGPT Plus/Pro), Cursor, Devin, Kilo, Command Code, Grok Build, and Qoder</b> seats are supported: <a href="/guides/cli-subscription-code-review">CLI subscription code review →</a></p>
   </div>
 
   <h2 id="setup">Setup in three steps</h2>
   <ol>
     <li><b>Add the secret.</b> Create an API key in the <a href="https://console.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic Console</a> and save it as the repository secret <code>ANTHROPIC_API_KEY</code> (<em>Settings → Secrets and variables → Actions</em>).</li>
     <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>.</li>
-    <li><b>Open a pull request.</b> Claude reviews the full base…head diff on your runner and posts review comments with a verdict; blocking findings are adversarially verified first, nits demoted.</li>
+    <li><b>Open a pull request.</b> Claude reviews the pull request on your runner and posts review comments with a verdict.</li>
   </ol>
 
   <div class="code-card">
@@ -252,50 +252,49 @@
         <span class="k">with</span>: { fetch-depth: 0 }
       - <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
         <span class="k">with</span>:
-          <span class="k">provider</span>: anthropic
-          <span class="c"># model: &lt;id from models.dev&gt;   # optional — provider default when unset</span>
+          <span class="k">model</span>: anthropic/claude-sonnet-4-6   <span class="c"># or another Claude model</span>
           <span class="k">anthropic-api-key</span>: ${{ secrets.ANTHROPIC_API_KEY }}
           <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
   </div>
 
   <h2 id="what-claude-reviews">What Claude reviews, exactly</h2>
   <ul>
-    <li><b>The full diff</b> — base…head, not just the latest push — with read-only access to your checkout for context.</li>
+    <li><b>The changes in the PR,</b> with access to your checkout for context. After a later push, J-Bot may review only the affected files.</li>
     <li><b>Your house rules:</b> the reviewer discovers <code>AGENTS.md</code>, <code>REVIEW.md</code>, <code>.coderabbit.yaml</code>, <code>greptile.json</code>, and Cursor rules, and reviews against them.</li>
-    <li><b>Current docs:</b> when a PR touches an external API or SDK, Context7 checks the change against live documentation.</li>
-    <li><b>Verified output:</b> every blocking finding is re-checked in a dedicated session before posting — refuted findings are dropped, uncertain ones demoted to advisory.</li>
+    <li><b>Checked findings:</b> a separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.</li>
   </ul>
 
   <h2 id="cost-privacy">Cost &amp; privacy</h2>
   <ul>
-    <li><b>You pay Anthropic only.</b> J-Bot adds no per-seat or per-review charge. Defaults keep spend low: one review pass, doc-only PRs skipped without a model call, prompt caching on.</li>
-    <li><b>Effort is the biggest lever.</b> On Claude Haiku 5.5 one review cost $0.015 at low effort and $1.25 at max; <a href="/guides/claude-haiku-5-5-code-review-github-actions">the Haiku 5.5 benchmark</a> shows what each level found. Trim further with <code>min-severity</code>.</li>
-    <li><b>Data path:</b> only the diff and the context the agent requests reach the Anthropic API, under your own account and its retention terms. No third-party reviewer sees your code.</li>
+    <li><b>You pay Anthropic only.</b> J-Bot adds no per-seat or per-review charge. The defaults are one review pass with prompt caching on.</li>
+    <li><b>Effort is the biggest lever.</b> On Claude Haiku 5.5 one review cost $0.015 at low effort and $1.25 at max; <a href="/guides/claude-haiku-5-5-code-review-github-actions">the Haiku 5.5 benchmark</a> shows what each level found.</li>
+    <li><b>Data path:</b> only the diff and the context the agent requests reach the Anthropic API, under your own account and its retention terms. If you route Claude through an OpenCode gateway, that gateway sees them too. By default, no other service does. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Fork PRs:</b> on <code>pull_request</code> events GitHub strips secrets from fork PRs, so outside contributors can't spend your key.</li>
+    <li><b>Untrusted PRs:</b> the reviewer can run shell commands on your runner. J-Bot blocks common ones that change files, which stops accidents, not a deliberate prompt injection. <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security" target="_blank" rel="noopener noreferrer">Security notes</a>.</li>
   </ul>
 
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Can I use my Claude Pro or Max subscription instead of an API key?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Not today — a Claude Pro/Max subscription seat is not a supported CI credential in J-Bot Review, so Claude runs on your own Anthropic API key (pay-per-token) or through an OpenCode gateway. If you want to reuse a subscription you already pay for, <a href="/guides/cli-subscription-code-review">Codex (ChatGPT Plus/Pro), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder seats are supported</a>.</p></div>
+    <div class="faq-a"><p>Not today — a Claude Pro/Max subscription seat is not a supported CI credential in J-Bot Review, so Claude runs on your own Anthropic API key (pay-per-token) or through an OpenCode gateway. If you want to reuse a subscription you already pay for, <a href="/guides/cli-subscription-code-review">Codex (ChatGPT Plus/Pro), Cursor, Devin, Kilo, Command Code, Grok Build, and Qoder seats are supported</a>.</p></div>
   </details>
   <details class="faq-item">
     <summary>Which Claude models can review my PRs?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Any Claude model your Anthropic account can call. Leave <code>model</code> unset for the provider default, or pin one with the <code>model</code> input using an id from the <a href="https://models.dev/" target="_blank" rel="noopener noreferrer">models.dev</a> catalog. You can also route Claude through OpenCode gateways instead of the direct Anthropic provider.</p></div>
+    <div class="faq-a"><p>Any Claude model your Anthropic account can call. Set <code>model</code> to <code>anthropic/&lt;model&gt;</code>, such as <code>anthropic/claude-sonnet-4-6</code> or <code>anthropic/claude-haiku-5-5</code>. You can also route Claude through an OpenCode gateway instead of the direct Anthropic provider.</p></div>
   </details>
   <details class="faq-item">
     <summary>Does Anthropic see my whole repository?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>No. The action reads your checkout read-only on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved.</p></div>
+    <div class="faq-a"><p>No. The action reads your checkout on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved.</p></div>
   </details>
   <details class="faq-item">
     <summary>What does Claude code review cost per PR?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Whatever your Anthropic API usage costs — J-Bot Review itself adds no charge and no per-seat fee. Defaults keep spend low: one review pass, verification on, doc-only PRs skipped without a model call. You can trim further with <code>min-severity</code> or a lower reasoning effort.</p></div>
+    <div class="faq-a"><p>Whatever your Anthropic API usage costs — J-Bot Review itself adds no charge and no per-seat fee. By default J-Bot makes one review pass and checks each finding in a separate session. A lower reasoning effort cuts the cost further.</p></div>
   </details>
 
   <h2>Related</h2>
   <div class="related">
     <a class="rel-card" href="/guides/claude-haiku-5-5-code-review-github-actions"><span class="k2">Benchmark</span>Claude Haiku 5.5 code review<p>Five effort levels on one pull request: cost, time and bugs found.</p></a>
-    <a class="rel-card" href="/guides/cli-subscription-code-review"><span class="k2">Guide</span>Review PRs with a CLI subscription<p>Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder — reuse the seat you pay for.</p></a>
+    <a class="rel-card" href="/guides/cli-subscription-code-review"><span class="k2">Guide</span>Review PRs with a CLI subscription<p>Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder — reuse the seat you pay for.</p></a>
     <a class="rel-card" href="https://github.com/pgup-ai/jbot-review-action#readme" target="_blank" rel="noopener noreferrer"><span class="k2">Docs</span>Action reference<p>Every input, provider id, and tuning knob.</p></a>
     <a class="rel-card" href="/guides/codex-code-review-github-actions"><span class="k2">Guide</span>Codex code review in GitHub Actions<p>Prefer the seat-reuse path? Your ChatGPT Plus/Pro subscription works today.</p></a>
   </div>
@@ -312,7 +311,7 @@
 <script>
 (function () {
   var TEXTS = {
-    claude: "name: J-Bot Code Review\non:\n  pull_request: { types: [opened, reopened, ready_for_review, synchronize] }\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n  issues: write\n  checks: read\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          provider: anthropic\n          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}"
+    claude: "name: J-Bot Code Review\non:\n  pull_request: { types: [opened, reopened, ready_for_review, synchronize] }\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n  issues: write\n  checks: read\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          model: anthropic/claude-sonnet-4-6\n          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}"
   };
   function legacyCopy(text) {
     return new Promise(function (resolve, reject) {

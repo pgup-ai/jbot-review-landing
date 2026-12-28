@@ -1,8 +1,8 @@
 # Use any OpenAI-compatible API for code review in GitHub Actions
 
-Updated August 25, 2026 · applies to pgup-ai/jbot-review-action v0
+Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
-**If it speaks the OpenAI chat-completions protocol, it can review your pull requests.** `provider: openai-compatible` points J-Bot Review — an open-source (MIT) GitHub Action — at an endpoint you name instead of one it knows: a LiteLLM proxy your platform team already runs, a vLLM or Ollama server on your own hardware, or a hosted API that never shipped a CLI. Three inputs — a base URL, an API key, and an explicit model — and J-Bot adds **$0** of its own.
+**If it speaks the OpenAI chat-completions protocol, it can review your pull requests.** `model: openai-compatible/…` points J-Bot Review — an open-source (MIT) GitHub Action — at an endpoint you name instead of one it knows: a LiteLLM proxy your platform team already runs, a vLLM or Ollama server on your own hardware, or a hosted API that never shipped a CLI. Three inputs — a base URL, an API key, and an explicit model — and J-Bot adds **$0** of its own.
 
 > **The one hard requirement**
 >
@@ -12,7 +12,7 @@ Updated August 25, 2026 · applies to pgup-ai/jbot-review-action v0
 
 1. **Save the endpoint settings.** In _Settings → Secrets and variables → Actions_, store the base URL as the repository variable `JBOT_OPENAI_COMPATIBLE_BASE_URL` (absolute `http(s)://`, including any version path like `/v1`) and the key as the secret `JBOT_OPENAI_COMPATIBLE_API_KEY`.
 2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. The model is required and exact — J-Bot never guesses one for a generic endpoint.
-3. **Open a pull request.** The session reads the full base…head diff on your runner and posts diff-anchored findings; blocking findings are verified by a second session before they post, nits demoted.
+3. **Open a pull request.** The session reviews the pull request on your runner and comments on the changed lines.
 
 `.github/workflows/jbot-review.yml`
 
@@ -40,7 +40,6 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: pgup-ai/jbot-review-action@v0
         with:
-          provider: openai-compatible
           model: openai-compatible/my-served-model   # the exact id your endpoint serves
           openai-compatible-base-url: ${{ vars.JBOT_OPENAI_COMPATIBLE_BASE_URL }}
           openai-compatible-api-key: ${{ secrets.JBOT_OPENAI_COMPATIBLE_API_KEY }}
@@ -49,8 +48,8 @@ jobs:
 
 ## The three things your endpoint must do
 
-- **Serve OpenAI-shaped `chat/completions`.** J-Bot drives the endpoint through the `@ai-sdk/openai-compatible` provider inside its OpenCode engine — the same request shape the OpenAI SDK sends when you swap `base_url`.
-- **Pass tool calls through.** See the callout above. Proxies usually forward `tools` untouched; self-hosted servers often need a flag (vLLM's tool-call parser, for example); a few hosted APIs drop the parameter entirely — those are listed under [what doesn't work](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions#non-options).
+- **Serve OpenAI-shaped `chat/completions`.** This is the request shape the OpenAI SDK sends when you change its `base_url`.
+- **Pass tool calls through.** See the callout above. Proxies usually forward `tools` untouched; self-hosted servers often need a flag (vLLM's tool-call parser, for example); check your provider's tool-calling docs before you start.
 - **Tell you the model id.** `model` takes the form `openai-compatible/<endpoint-model-id>`, where the id is exactly what the endpoint exposes — its `/v1/models` list is the source of truth. There is no default and no probing.
 
 ## A LiteLLM proxy — the endpoint your company may already run
@@ -69,25 +68,22 @@ vLLM serves an OpenAI-compatible API out of the box (`vllm serve <model>`, defau
 >
 > A GitHub-_hosted_ runner has no route into your LAN. To review against in-network inference you need one of: a **self-hosted runner** on that network, a **tunnel** (Tailscale, cloudflared) joined during the job, or the endpoint exposed publicly **behind authentication**. J-Bot validates that the base URL is absolute http(s) and then treats it like any other endpoint — the networking is yours to arrange. Most guides skip this paragraph; it is the actual work.
 
-**Ollama** exposes the same shape at `http://<host>:11434/v1` and accepts `tools` on models that carry the capability, though its OpenAI layer documents gaps (notably `tool_choice`). **llama.cpp's** server does OpenAI-style tool calls only with `--jinja` and a compatible chat template. **LM Studio** documents tool use on its local server too, but it's a desktop app — fine for trying the loop on your own machine, not a team CI target. In every case the model, not just the server, must be tool-capable: a 7B quant that mangles JSON arguments will fail reviews in ways that look like J-Bot bugs and aren't.
+**Ollama** exposes the same shape at `http://<host>:11434/v1` and accepts `tools` on models that carry the capability, though its OpenAI layer documents gaps (notably `tool_choice`). **llama.cpp's** server does OpenAI-style tool calls when the model has a compatible chat template (`--jinja`, now on by default, must stay on). **LM Studio** documents tool use on its local server too, but it's a desktop app — fine for trying the loop on your own machine, not a team CI target. In every case the model, not just the server, must be tool-capable: a 7B quant that mangles JSON arguments will fail reviews in ways that look like J-Bot bugs and aren't.
 
 ## Hosted APIs without a CLI
 
-The same three inputs cover hosted providers that publish an OpenAI-compatible base URL. Documented starting points, checked July–August 2026:
+The same three inputs cover hosted providers that publish an OpenAI-compatible base URL. Documented starting points, checked December 27, 2026:
 
 | Endpoint | Documented base URL | Worth knowing |
 | --- | --- | --- |
 | GMI Cloud | `https://api.gmi-serving.com/v1` | Model ids keep their vendor prefix, so the full J-Bot value is `openai-compatible/MiniMaxAI/MiniMax-M3` — only the first segment selects the provider, and the slash inside the model id is passed through untouched. |
-| Groq | `https://api.groq.com/openai/v1` | First-party OpenAI-compatibility and tool-use docs; a free tier exists but its per-minute token cap suits small diffs only. |
-| SambaNova | `https://api.sambanova.ai/v1` | Function calling documented on a named model list; free-tier daily token budget is roughly one medium review. |
-| Mistral | `https://api.mistral.ai/v1` | OpenAI-shaped rather than officially OpenAI-compatible, and stricter than most about tool-call id format — run a test PR before adopting. |
+| Groq | `https://api.groq.com/openai/v1` | Publishes its own OpenAI-compatibility and tool-use docs. |
+| SambaNova | `https://api.sambanova.ai/v1` | Its `/v1/models` list is public, so you can check model ids before you add a key. |
 
-If your provider is one J-Bot already knows natively — OpenRouter, Fireworks, Together, Cerebras, Nvidia, and the rest of the [built-in list](https://www.pgupai.com/#faq) — prefer its native provider id: you keep model catalogs, provider-tuned options, and prompt caching. `openai-compatible` is the door for everyone else, including services launched after this page was written.
+If your provider is one J-Bot already knows natively — OpenRouter, Fireworks, Mistral, NVIDIA, Vercel AI Gateway, and the rest of the [built-in list](https://www.pgupai.com/#faq) — prefer its native provider id: you keep model catalogs, provider-tuned options, and prompt caching. `openai-compatible` is the door for everyone else, including services launched after this page was written.
 
 ## What doesn't work, and why
 
-- **Perplexity.** Its chat-completions API has no `tools` parameter at all (checked July 2026) — it's built for search answering, and no agentic loop can run over it.
-- **Straico.** The v2 OpenAI-compatible API doesn't document tool calling; treat it as absent.
 - **Portkey and other header-authenticated gateways.** Portkey expects its own `x-portkey-*` headers alongside provider auth; J-Bot sends only a bearer key against a base URL, so those gateways don't fit this path today.
 - **Anything whose model can't call tools.** The request will go through and the review will still fail — see the requirement callout up top.
 
@@ -95,20 +91,19 @@ If your provider is one J-Bot already knows natively — OpenRouter, Fireworks, 
 
 - **J-Bot's own line item is $0** — MIT-licensed action, no reviewer service, no per-seat charge. You pay your endpoint's rates plus normal CI minutes; on your own GPUs, the marginal cost of a review is electricity.
 - **Prompt caching is off on this provider, on purpose.** Arbitrary endpoints reject provider-specific cache options, so J-Bot doesn't send them for `openai-compatible` — budget input tokens at list price. If cache discounts matter, that's another reason to use a native provider id where one exists.
-- **The verifier can differ from the reviewer.** `aux-model` accepts the same form, so a cheap endpoint model can draft while a stronger one verifies — or the reverse.
 
 ## Where the diff goes
 
-- **Your runner, read-only.** The session runs headless with `contents: read`; write scopes exist only to post comments and reactions.
-- **One recipient, chosen by you.** The diff goes to the base URL you configured and nowhere else — there is no reviewer service in the loop. Against in-network inference, it never leaves your infrastructure at all.
+- **Your runner.** The session runs headless with `contents: read`; write scopes exist only to post comments and reactions. It can run shell commands there. J-Bot blocks common ones that change files, which stops accidents, not a deliberate prompt injection. [Security notes](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security).
+- **One recipient, chosen by you.** By default, the diff and any code the session reads go only to the base URL you configured. A proxy or hosted gateway can pass them on to the model's host. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking. There is no reviewer service in the loop. With a self-hosted runner and an in-network model, no outside model provider sees your code.
 - **Fork PRs can't leak the key.** GitHub strips secrets from `pull_request` events on fork PRs, so outside contributors never see it.
-- **Findings are checked before they post.** A second session adversarially verifies every blocking finding; nits are demoted so the PR gets signal, not noise.
+- **Findings are checked before they post.** A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
 
 ## FAQ
 
 ### Do I need a CLI for the provider I want to use?
 
-No — that is the point of this path. J-Bot's CLI backends exist to reuse coding-agent subscriptions ([Codex, Cursor, Devin and friends](https://www.pgupai.com/guides/cli-subscription-code-review)). `provider: openai-compatible` covers everything else: if the service publishes an OpenAI-compatible base URL and an API key, it can review pull requests with no CLI installed anywhere.
+No — that is the point of this path. J-Bot's CLI backends exist to reuse coding-agent subscriptions ([Codex, Cursor, Devin and friends](https://www.pgupai.com/guides/cli-subscription-code-review)). An `openai-compatible` model covers everything else: give J-Bot the service's OpenAI-compatible base URL, an API key, and the id of a model that supports tool calling. No CLI is installed anywhere.
 
 ### Why does the model need tool calling?
 
@@ -124,8 +119,8 @@ No. A generic endpoint has no safe provider-wide default, so `model` is required
 
 ## Related
 
-- **Guide** — [Review PRs with a CLI subscription](https://www.pgupai.com/guides/cli-subscription-code-review): The other path: reuse the Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, or Qoder seat you pay for.
-- **Guide** — [Kimi K3 code review in GitHub Actions](https://www.pgupai.com/guides/kimi-code-review-github-actions): What day-one model access looks like when the gateway is a native provider.
+- **Guide** — [Review PRs with a CLI subscription](https://www.pgupai.com/guides/cli-subscription-code-review): The other path: reuse the Codex, Cursor, Devin, Kilo, Command Code, Grok Build, or Qoder seat you pay for.
+- **Guide** — [Kimi K3 code review in GitHub Actions](https://www.pgupai.com/guides/kimi-code-review-github-actions): The setup when J-Bot already supports the provider directly.
 - **Docs** — [Action reference](https://github.com/pgup-ai/jbot-review-action#readme): Every input, provider id, and tuning knob — including the openai-compatible worked example.
 
 ---

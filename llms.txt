@@ -88,21 +88,21 @@ Every page on this site also serves Markdown to `Accept: text/markdown` at the s
 - [About](https://www.pgupai.com/about): who builds J-Bot Review, why it runs in your own CI, and what is released versus private beta
 - [Contact](https://www.pgupai.com/contact): the public channel, how to contribute, and how to report a security issue
 - [Privacy](https://www.pgupai.com/privacy): what this site collects (nothing) and where your code goes when you run the action
-- [Guide: PR review with a CLI subscription you already pay for](https://www.pgupai.com/guides/cli-subscription-code-review): per-CLI provider values, secrets, and credential sources
+- [Guide: PR review with a CLI subscription you already pay for](https://www.pgupai.com/guides/cli-subscription-code-review): per-CLI model values, secrets, and credential sources
 - [Guide: Codex code review in GitHub Actions](https://www.pgupai.com/guides/codex-code-review-github-actions): reuse a ChatGPT Plus/Pro seat via codex login
 - [Guide: Claude code review in GitHub Actions](https://www.pgupai.com/guides/claude-code-review-github-actions): setup with your Anthropic API key
 - [Guide: Claude Haiku 5.5 code review benchmark and pricing](https://www.pgupai.com/guides/claude-haiku-5-5-code-review-github-actions): Haiku 5.5 at five reasoning effort levels on one 9-file pull request (high found two real bugs for $0.046, max three for $1.25), Anthropic API pricing, three exact model ids, and raw JSON data
-- [Guide: Cursor code review in GitHub Actions](https://www.pgupai.com/guides/cursor-code-review-github-actions): reuse a Cursor seat via a crsr_… API key
-- [Guide: Cline code review in GitHub Actions](https://www.pgupai.com/guides/cline-code-review-github-actions): reuse a Cline subscription (cline-pass) or credits
+- [Guide: Cursor code review in GitHub Actions](https://www.pgupai.com/guides/cursor-code-review-github-actions): reuse a Cursor seat via a personal API key
+- [Guide: Cline code review in GitHub Actions](https://www.pgupai.com/guides/cline-code-review-github-actions): for existing ClinePass subscriptions and credits, which end January 15, 2027
 - [Guide: Kilo code review in GitHub Actions](https://www.pgupai.com/guides/kilo-code-review-github-actions): free gateway default — trial the pipeline at $0
 - [Guide: Devin code review in GitHub Actions](https://www.pgupai.com/guides/devin-code-review-github-actions): reuse a Devin seat via the windsurf_api_key value
 - [Guide: Command Code review in GitHub Actions](https://www.pgupai.com/guides/command-code-review-github-actions): reuse a Command Code seat via the user_… access key
 - [Guide: Grok Build code review in GitHub Actions](https://www.pgupai.com/guides/grok-code-review-github-actions): reuse your Grok account via grok login, or fall back to an xAI API key
-- [Guide: Kimi K3 code review in GitHub Actions](https://www.pgupai.com/guides/kimi-code-review-github-actions): K3 reviews from launch day — OpenCode Go or OpenRouter setup, honest cost and quota math
+- [Guide: Kimi K3 code review in GitHub Actions](https://www.pgupai.com/guides/kimi-code-review-github-actions): setup through OpenCode Go, a Kimi Coding Plan key, or OpenRouter, with prices checked December 2026
 - [Guide: Poolside Laguna S 2.1 code review in GitHub Actions](https://www.pgupai.com/guides/poolside-code-review-github-actions): direct Poolside setup; the free OpenCode and OpenRouter routes have ended
 - [Guide: Ling 3.0 Flash code review in GitHub Actions](https://www.pgupai.com/guides/ling-3-0-flash-code-review-github-actions): the free routes have ended; setup for the metered Kilo route
 - [Guide: DeepSeek V4 Flash code review in GitHub Actions](https://www.pgupai.com/guides/deepseek-v4-flash-code-review-github-actions): the older model, replaced by V4.1 Flash; metered OpenRouter setup and DeepSeek's July 2026 benchmarks
-- [Guide: any OpenAI-compatible API for code review in GitHub Actions](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions): provider: openai-compatible setup for LiteLLM proxies, self-hosted vLLM/Ollama, and hosted no-CLI APIs — base URL, key, explicit model, tool-calling requirement
+- [Guide: any OpenAI-compatible API for code review in GitHub Actions](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions): model: openai-compatible/<model-id> setup for LiteLLM proxies, self-hosted vLLM/Ollama, and hosted no-CLI APIs — base URL, key, explicit model, tool-calling requirement
 - [Guide: local-agent PR review with an ACP gateway](https://www.pgupai.com/guides/local-agent-code-review): private-beta Agent Client Protocol route for Codex, Cursor, Devin, or Kilo — credential locations, repository clone, gateway journal, supported agents, and current limits
 - [Guide: Muse Spark 1.3 code review in GitHub Actions](https://www.pgupai.com/guides/muse-spark-code-review-github-actions): four paid routes, what it found in our tests, and the optional egress proxy input
 - [Guide: which free AI model is best for code review](https://www.pgupai.com/guides/free-ai-models-code-review): Muse Ember 1.1, DeepSeek V4.1 Flash and MiMo V2.6 Flash, with $0 routes checked 2026-12-27, test results, limits and data terms
@@ -110,10 +110,10 @@ Every page on this site also serves Markdown to `Accept: text/markdown` at the s
 - [Guide: MiMo V2.6 Flash code review in GitHub Actions](https://www.pgupai.com/guides/mimo-v2-6-flash-code-review-github-actions): the free OpenCode route, five paid routes, a retest after Xiaomi's tool-call repetition fix (loops gone, reviews still 23 to 27 minutes), effort-level measurements, and a longer time budget
 - [Guide: DeepSeek V4.1 Flash code review in GitHub Actions](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions): the free OpenCode route, nine paid routes, and measured review times by pull request size and route
 - [Guide: Step 5 Preview code review benchmark vs DeepSeek V4.1 Flash](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions): October 2026 results; the free route has ended. On eight private production pull requests it found 8 of 31 known issues on the six it finished (4 to 13 files, median 16 minutes) and failed both 20- and 32-file pull requests at the 30-minute budget; on two shared pull requests it found 4 of 12 known issues, tied with DeepSeek V4.1 Flash and MiMo V2.6 Flash and ahead of GLM 5.3 Flash (2), Qwen3.8-Flash (1) and Muse Spark 1.3 (1), one run each; raw JSON data
-- [Compare: open-source CodeRabbit alternative](https://www.pgupai.com/compare/coderabbit-alternative): side-by-side comparison, pricing checked July 2026
-- [Compare: open-source Greptile alternative](https://www.pgupai.com/compare/greptile-alternative): side-by-side comparison, pricing checked July 2026
-- [Compare: open-source Qodo alternative](https://www.pgupai.com/compare/qodo-alternative): side-by-side comparison incl. where PR-Agent fits, checked July 2026
-- [Compare: open-source Cubic alternative](https://www.pgupai.com/compare/cubic-alternative): side-by-side comparison from Cubic's docs, checked July 2026
+- [Compare: open-source CodeRabbit alternative](https://www.pgupai.com/compare/coderabbit-alternative): side-by-side comparison, pricing checked December 2026
+- [Compare: open-source Greptile alternative](https://www.pgupai.com/compare/greptile-alternative): side-by-side comparison, pricing checked December 2026
+- [Compare: open-source Qodo alternative](https://www.pgupai.com/compare/qodo-alternative): side-by-side comparison incl. where PR-Agent fits, checked December 2026
+- [Compare: open-source Cubic alternative](https://www.pgupai.com/compare/cubic-alternative): side-by-side comparison, pricing checked December 2026
 
 ## Optional
 

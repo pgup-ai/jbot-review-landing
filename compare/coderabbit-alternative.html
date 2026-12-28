@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Open-source CodeRabbit alternative: J-Bot Review ($0/seat, your CI)</title>
-<meta name="description" content="CodeRabbit vs J-Bot Review: a $24–48/seat/mo hosted service vs a $0/seat open-source action in your own GitHub Actions. Side-by-side table, trade-offs, and when each is the better choice. Pricing checked July 2026." />
+<meta name="description" content="CodeRabbit vs J-Bot Review: a hosted service that charges per review vs a $0/seat open-source action in your own GitHub Actions. Side-by-side table, trade-offs, and when each is the better choice. Pricing checked December 2026." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0a" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/compare/coderabbit-alternative" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Open-source CodeRabbit alternative: J-Bot Review" />
-<meta property="og:description" content="Hosted per-seat service vs a $0/seat MIT action in your own CI — side by side, pricing checked July 2026, and when each is the better choice." />
+<meta property="og:description" content="Hosted pay-per-review service vs a $0/seat MIT action in your own CI — side by side, pricing checked December 2026, and when each is the better choice." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-compare-coderabbit-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-compare-coderabbit-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Open-source CodeRabbit alternative: J-Bot Review" />
-<meta name="twitter:description" content="Hosted per-seat service vs a $0/seat MIT action in your own CI — side by side, pricing checked July 2026, and when each is the better choice." />
+<meta name="twitter:description" content="Hosted pay-per-review service vs a $0/seat MIT action in your own CI — side by side, pricing checked December 2026, and when each is the better choice." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-compare-coderabbit-20260704.png" />
 
 <script type="application/ld+json">
@@ -36,11 +36,11 @@
       "@type": "TechArticle",
       "@id": "https://www.pgupai.com/compare/coderabbit-alternative#article",
       "headline": "Open-source CodeRabbit alternative: J-Bot Review",
-      "description": "CodeRabbit (hosted, per-seat) and J-Bot Review (open-source GitHub Action in your own CI), side by side: verified pricing, where your code goes, model choice, and when each tool is the better fit.",
+      "description": "CodeRabbit (hosted, pay per review) and J-Bot Review (open-source GitHub Action in your own CI), side by side: verified pricing, where your code goes, model choice, and when each tool is the better fit.",
       "url": "https://www.pgupai.com/compare/coderabbit-alternative",
       "image": "https://www.pgupai.com/assets/og-compare-coderabbit-20260704.png",
       "datePublished": "2026-07-04",
-      "dateModified": "2026-07-04",
+      "dateModified": "2026-12-27",
       "author": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" },
       "publisher": { "@type": "Organization", "name": "PGUP AI", "url": "https://www.pgupai.com/" }
     },
@@ -57,8 +57,8 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is J-Bot Review really free if CodeRabbit costs $24–48 per seat?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The action itself is MIT-licensed and adds no per-seat or per-review charge at any team size. You pay for the model you bring — which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for (Codex via ChatGPT Plus/Pro, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder) — plus normal CI minutes. CodeRabbit's pricing is per seat: Pro $24/user/mo and Pro Plus $48/user/mo billed annually, as of July 2026." }
+          "name": "Is J-Bot Review really free if CodeRabbit charges per review?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The action itself is MIT-licensed and adds no per-seat or per-review charge at any team size. You pay for the model you bring — which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for (Codex via ChatGPT Plus/Pro, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder), if its terms allow CI use — plus normal CI minutes. CodeRabbit charges new customers per review: Essentials is $1 per 25 files, up to $5 a review, and Advanced is $3 per 50 files, up to $10. Add-ons cost extra. Prices checked December 27, 2026." }
         },
         {
           "@type": "Question",
@@ -189,42 +189,42 @@
 <article>
   <p class="crumbs"><a href="/">Home</a> / Compare / CodeRabbit</p>
   <h1>Open-source CodeRabbit alternative: J-Bot Review</h1>
-  <p class="updated">Updated July 4, 2026 · pricing and features checked against coderabbit.ai on this date</p>
+  <p class="updated">Updated December 27, 2026 · pricing and features checked against coderabbit.ai on this date</p>
 
-  <p class="lede"><b>J-Bot Review is an open-source (MIT) alternative to CodeRabbit that runs inside your own GitHub Actions instead of a vendor's cloud.</b> It reviews with a model you already pay for — an OpenCode gateway key or a coding-CLI subscription — posts diff-anchored findings that a second model verifies before they land, and adds <b>$0 per seat</b> at any team size. CodeRabbit is a hosted service at $24–48 per user per month. Which one fits depends on what you're optimizing for.</p>
+  <p class="lede"><b>J-Bot Review is an open-source (MIT) alternative to CodeRabbit that runs inside your own GitHub Actions instead of a vendor's cloud.</b> It reviews with a model you already pay for — an API key, a gateway key, or a coding-CLI subscription — comments on the changed lines after a separate session checks each finding, and adds <b>$0 per seat</b> at any team size. CodeRabbit is a hosted service that charges from $1 per review. Which one fits depends on what you're optimizing for.</p>
 
   <h2 id="table">Side by side</h2>
   <div class="tbl-wrap">
   <table>
-    <thead><tr><th></th><th>CodeRabbit (Pro / Pro Plus)</th><th>J-Bot Review</th></tr></thead>
+    <thead><tr><th></th><th>CodeRabbit</th><th>J-Bot Review</th></tr></thead>
     <tbody>
-      <tr><td>price</td><td>$24 / $48 per user/mo (billed annually); free tier has PR summaries + 14-day Pro Plus trial</td><td>$0 per seat, MIT license — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for) plus CI minutes</td></tr>
+      <tr><td>price</td><td>Essentials: $1 per 25 files, up to $5 a review. Advanced: $3 per 50 files, up to $10 a review. Add-ons cost extra. Existing seat plans keep their prices. Reviews are free on public repos. The free plan covers PR summaries, and there is a 14-day trial</td><td>$0 per seat, MIT license — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for, if its terms allow CI use) plus CI minutes</td></tr>
       <tr><td>where it runs</td><td>CodeRabbit's cloud, installed as a GitHub App</td><td>Your GitHub Actions runner, as a container action</td></tr>
-      <tr><td>code path</td><td>Your code is processed by their service and the models they operate</td><td>Read-only checkout on your runner; the diff goes only to the model you configure, on your own key</td></tr>
-      <tr><td>model choice</td><td>Managed by the vendor</td><td>30+ backends: OpenCode gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder); switch with one repo variable</td></tr>
+      <tr><td>code path</td><td>Your code is processed by their service and the models they operate</td><td>Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host</td></tr>
+      <tr><td>model choice</td><td>Managed by the vendor</td><td>30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder). Codex, Cursor and Kilo are for trusted pull requests only</td></tr>
       <tr><td>setup</td><td>Fastest: install the GitHub App, no CI config</td><td>One workflow file + one repo secret</td></tr>
-      <tr><td>review volume</td><td>Per-developer review rate caps on paid tiers; usage add-ons available</td><td>No J-Bot cap — bounded by your model plan/quota and CI</td></tr>
+      <tr><td>review volume</td><td>No hourly cap on pay-per-review plans. Each re-review is billed, and automatic reviews pause after five reviewed pushes</td><td>No J-Bot cap — bounded by your model plan/quota and CI</td></tr>
       <tr><td>config files</td><td><code>.coderabbit.yaml</code></td><td>Reads <code>.coderabbit.yaml</code>, <code>AGENTS.md</code>, <code>REVIEW.md</code>, <code>greptile.json</code>, Cursor rules</td></tr>
-      <tr><td>beyond review</td><td>Analytics dashboards, reports, Jira/Linear, agentic chat, docstrings, linters/SAST, IDE &amp; CLI reviews</td><td>Focused on PR review: verified findings, house-rules pass, live-docs checks (Context7), <code>/jbot</code> re-review command</td></tr>
-      <tr><td>self-host</td><td>Enterprise plan (custom pricing)</td><td>Default mode — it always runs on your infrastructure; fork/pin/audit freely</td></tr>
+      <tr><td>beyond review</td><td>Analytics dashboards, reports, Jira/Linear, agentic chat, docstrings, linters/SAST, IDE &amp; CLI reviews</td><td>PR review only: checked findings, your repo's own rules, and a <code>/jbot</code> re-review command</td></tr>
+      <tr><td>self-host</td><td>Enterprise (custom pricing)</td><td>Default mode — it always runs on your infrastructure; fork/pin/audit freely</td></tr>
       <tr><td>source</td><td>Proprietary</td><td>Open source (MIT), on the <a href="https://github.com/marketplace/actions/j-bot-code-review" target="_blank" rel="noopener noreferrer">GitHub Marketplace</a></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="src-note">Numbers from <a href="https://www.coderabbit.ai/pricing" target="_blank" rel="noopener noreferrer">coderabbit.ai/pricing</a>, checked 2026-07-04 — verify current pricing there.</p>
+  <p class="src-note">Numbers from <a href="https://www.coderabbit.ai/pricing" target="_blank" rel="noopener noreferrer">coderabbit.ai/pricing</a>, checked December 27, 2026 — verify current pricing there.</p>
 
   <h2 id="when-coderabbit">When CodeRabbit is the better choice</h2>
   <ul>
     <li>You want <b>zero setup and zero operations</b> — install a GitHub App and never think about secrets, workflows, or CI minutes.</li>
     <li>You value the <b>product around the review</b>: analytics dashboards, customizable reports, Jira/Linear integration, agentic chat, IDE reviews.</li>
-    <li>You want <b>vendor support and a roadmap</b> someone else maintains, with a free tier to try first.</li>
+    <li>You want <b>vendor support and a roadmap</b> someone else maintains, with a free trial first.</li>
   </ul>
 
   <h2 id="when-jbot">When J-Bot Review is the better choice</h2>
   <ul>
-    <li><b>Your code can't go to a third-party reviewer.</b> The review runs on your runner; only the diff reaches the model you chose, on your own account.</li>
-    <li><b>Per-seat pricing doesn't fit.</b> $0 per seat at any team size — the whole team is covered by one workflow file, and cost scales with usage you already pay for.</li>
-    <li><b>You want to pick the model</b> — route reviews to Claude, GPT, Gemini, DeepSeek, or reuse the Codex/Cursor/Cline seat you already have; swap anytime with a repo variable.</li>
+    <li><b>Your code can't go to a third-party reviewer.</b> The review runs on your runner. By default, the diff and any code the reviewer opens go only to the provider you chose, on your own account. A gateway passes them on to the model's host. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
+    <li><b>You'd rather not pay a reviewer per review.</b> J-Bot adds no charge per review or per seat. You pay your model provider and CI minutes.</li>
+    <li><b>You want to pick the model</b> — route reviews to Claude, GPT, Gemini, DeepSeek, or reuse the Codex or Cursor seat you already have (trusted pull requests only).</li>
     <li><b>You want to audit your reviewer.</b> MIT-licensed action you can read, pin, and fork.</li>
   </ul>
 
@@ -235,8 +235,8 @@
 
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
-    <summary>Is J-Bot Review really free if CodeRabbit costs $24–48 per seat?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>The action itself is MIT-licensed and adds no per-seat or per-review charge at any team size. You pay for the model you bring — which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for (Codex via ChatGPT Plus/Pro, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder) — plus normal CI minutes. CodeRabbit's pricing is per seat: Pro $24/user/mo and Pro Plus $48/user/mo billed annually, as of July 2026.</p></div>
+    <summary>Is J-Bot Review really free if CodeRabbit charges per review?<span class="faq-mark" aria-hidden="true">+</span></summary>
+    <div class="faq-a"><p>The action itself is MIT-licensed and adds no per-seat or per-review charge at any team size. You pay for the model you bring — which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for (Codex via ChatGPT Plus/Pro, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder), if its terms allow CI use — plus normal CI minutes. CodeRabbit charges new customers per review: Essentials is $1 per 25 files, up to $5 a review, and Advanced is $3 per 50 files, up to $10. Add-ons cost extra. Prices checked December 27, 2026.</p></div>
   </details>
   <details class="faq-item">
     <summary>Can I keep my .coderabbit.yaml if I switch?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -250,8 +250,8 @@
   <h2>Related</h2>
   <div class="related">
     <a class="rel-card" href="/compare/greptile-alternative"><span class="k2">Compare</span>Greptile alternative<p>The same side-by-side, for Greptile.</p></a>
-    <a class="rel-card" href="/guides/cli-subscription-code-review"><span class="k2">Guide</span>Review PRs with a CLI subscription<p>Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder — reuse the seat you pay for.</p></a>
-    <a class="rel-card" href="/#proof"><span class="k2">Example</span>See a real review<p>A verified blocking finding, on a real diff.</p></a>
+    <a class="rel-card" href="/guides/cli-subscription-code-review"><span class="k2">Guide</span>Review PRs with a CLI subscription<p>Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder — reuse the seat you pay for.</p></a>
+    <a class="rel-card" href="/#proof"><span class="k2">Example</span>See a real review<p>A checked finding, on a real diff.</p></a>
   </div>
 </article>
 </main>
