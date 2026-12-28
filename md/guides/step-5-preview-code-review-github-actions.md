@@ -56,7 +56,7 @@ Scroll horizontally to see every column.
 | G | 20 | 3 | Failed at 29.5 min | No review (3 in key) |
 | H | 32 | 4 | Failed at 28.1 min | No review (10 in key) |
 
-J-Bot splits a diff into budgeted review pages and posts only when every page finishes. The [raw numbers (JSON)](https://www.pgupai.com/assets/data/step-5-preview-benchmark-20261008.json) include the DeepSeek reference runs and the cross-model comparison.
+J-Bot splits a diff into budgeted review pages. In these runs it posted only when every page finished. The [raw numbers (JSON)](https://www.pgupai.com/assets/data/step-5-preview-benchmark-20261008.json) include the DeepSeek reference runs and the cross-model comparison.
 
 Scroll horizontally to see the whole chart.
 

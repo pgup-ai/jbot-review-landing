@@ -107,7 +107,7 @@ A key created with `--token-pass` is refused until the allowance resets. A stand
 
 ### Does Token Pass keep my code?
 
-Vercel says no. Token Pass requests have zero data retention and aren't used for training. That doesn't cover a standard key that falls back to another host, unless your team has turned on zero data retention for the whole gateway.
+Vercel says no. Token Pass requests have zero data retention and aren't used for training. That doesn't cover a standard key that falls back to another host. To cover that, turn on two separate team settings, Zero Data Retention and Disallow Prompt Training. The training setting doesn't apply to requests that use your own provider keys.
 
 ---
 

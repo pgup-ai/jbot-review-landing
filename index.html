@@ -333,6 +333,7 @@
     line-height: 1.1;
   }
   .sect-sub { font-size: 16px; color: rgba(233, 236, 232, 0.6); margin: 16px 0 0; }
+  .sect-sub a { color: var(--accent); }
 
   /* ---------- Buttons ---------- */
   .btn {
@@ -1175,7 +1176,7 @@
     <div class="sect-head reveal">
       <p class="eyebrow">How it works</p>
       <h2 class="h2">One file of setup. <br>Zero servers to run.</h2>
-      <p class="sect-sub">A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. By default, your code goes only to the model you bring.</p>
+      <p class="sect-sub">A Docker container action. GitHub runs it on your runner, reviews your checkout, and posts back. Most backends only read the code. Cline and Mistral Vibe can also run shell commands that change it, and several CLI backends are for <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security" target="_blank" rel="noopener noreferrer">trusted pull requests only</a>. By default, your code goes only to the model you bring.</p>
     </div>
     <div class="grid3">
       <div class="card step reveal">
