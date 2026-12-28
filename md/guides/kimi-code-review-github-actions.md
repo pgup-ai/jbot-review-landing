@@ -63,7 +63,7 @@ On July 17, 2026 we gave K3 a planted regression: a pagination helper where `Mat
 
 ## Where the diff goes
 
-- **Your runner.** The review session runs headless on your GitHub Actions runner with `contents: read`; write scopes exist only to post comments and reactions.
+- **Your runner.** The review session runs headless on your GitHub Actions runner with `contents: read`; write scopes exist only to post comments and reactions. It can run shell commands there. J-Bot blocks common ones that change files, which stops accidents, not a deliberate prompt injection. [Security notes](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security).
 - **One recipient by default.** The diff and any code the reviewer reads go to the gateway you configured, here OpenCode, on your own key. The gateway can pass them on to the company hosting the model. There is no reviewer service in the loop. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Fork PRs can't leak the key.** GitHub strips secrets from `pull_request` events on fork PRs, so outside contributors never see `OPENCODE_API_KEY`.
 - **Findings are checked before they post.** A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
@@ -80,7 +80,7 @@ Use `opencode-go/kimi-k3` for OpenCode Go, `openrouter/moonshotai/kimi-k3` for O
 
 ### Does K3 work with a Cline subscription?
 
-Yes, until January 15, 2027, when ClinePass and Cline credits end. If you already have ClinePass, set `model: cline-pass/kimi-k3`. New Cline account sign-ups are closed.
+Yes, until January 15, 2027, when ClinePass and Cline credits end. If you already have ClinePass, set `model: cline-pass/kimi-k3` and replace the OpenCode key with `cline-auth`. The [Cline guide](https://www.pgupai.com/guides/cline-code-review-github-actions) shows how. New Cline account sign-ups are closed.
 
 ### Are K3's weights open, and under what license?
 

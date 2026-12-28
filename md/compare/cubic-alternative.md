@@ -12,7 +12,7 @@ Updated December 27, 2026 · pricing and features checked against cubic.dev on t
 | metering | 40,000, 80,000, or 160,000 reviewed lines per seat per month, pooled; Ultrareviews count 3×; $20 per 10,000 extra lines | None; the limits are your model plan and CI minutes |
 | where it runs | Cubic's hosted service | Your GitHub Actions runner, as a container action |
 | code path | Your code is processed by their service and the models it operates | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host |
-| model choice | Managed by the vendor | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder) |
+| model choice | Managed by the vendor | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder). Codex, Cursor and Kilo are for trusted pull requests only |
 | beyond review | Analytics, issue-tracker integrations, auto-fix, codebase scans, AI wiki, PR inbox | PR review only: checked findings, your repo's own rules, and a `/jbot` re-review command |
 | config files | `cubic.yaml` and settings in the product | Reads `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, Cursor rules from your repo |
 | source | Proprietary | Open source (MIT), on the [GitHub Marketplace](https://github.com/marketplace/actions/j-bot-code-review) |
@@ -44,7 +44,7 @@ Cubic charges per developer: Team is $40, Pro $99, and Max $200 a month, with 20
 
 ### Does J-Bot Review meter reviews or reviewed lines?
 
-No. There is no review count, credit, or reviewed-line metering in J-Bot Review — the limits are your model plan and your CI minutes. J-Bot splits a large diff into pages.
+No. There is no review count, credit, or reviewed-line metering in J-Bot Review — you pay for your model plan and your CI minutes. J-Bot splits a large diff into pages.
 
 ### When is Cubic the better choice?
 

@@ -57,6 +57,7 @@ jobs:
 - **Effort is the biggest lever.** On Claude Haiku 5.5 one review cost $0.015 at low effort and $1.25 at max; [the Haiku 5.5 benchmark](https://www.pgupai.com/guides/claude-haiku-5-5-code-review-github-actions) shows what each level found.
 - **Data path:** only the diff and the context the agent requests reach the Anthropic API, under your own account and its retention terms. If you route Claude through an OpenCode gateway, that gateway sees them too. By default, no other service does. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Fork PRs:** on `pull_request` events GitHub strips secrets from fork PRs, so outside contributors can't spend your key.
+- **Untrusted PRs:** the reviewer can run shell commands on your runner. J-Bot blocks common ones that change files, which stops accidents, not a deliberate prompt injection. [Security notes](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security).
 
 ## FAQ
 

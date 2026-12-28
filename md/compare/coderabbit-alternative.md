@@ -11,7 +11,7 @@ Updated December 27, 2026 · pricing and features checked against coderabbit.ai 
 | price | Essentials: $1 per 25 files, up to $5 a review. Advanced: $3 per 50 files, up to $10 a review. Existing seat plans keep their prices. Reviews are free on public repos. The free plan covers PR summaries, and there is a 14-day trial | $0 per seat, MIT license — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for, if its terms allow CI use) plus CI minutes |
 | where it runs | CodeRabbit's cloud, installed as a GitHub App | Your GitHub Actions runner, as a container action |
 | code path | Your code is processed by their service and the models they operate | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host |
-| model choice | Managed by the vendor | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder) |
+| model choice | Managed by the vendor | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder). Codex, Cursor and Kilo are for trusted pull requests only |
 | setup | Fastest: install the GitHub App, no CI config | One workflow file + one repo secret |
 | review volume | No hourly cap on pay-per-review plans. Each re-review is billed, and automatic reviews pause after five reviewed pushes | No J-Bot cap — bounded by your model plan/quota and CI |
 | config files | `.coderabbit.yaml` | Reads `.coderabbit.yaml`, `AGENTS.md`, `REVIEW.md`, `greptile.json`, Cursor rules |

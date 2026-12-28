@@ -62,7 +62,7 @@ jobs:
 
 ### Can I use my ChatGPT Plus or Pro subscription for automated code review?
 
-Yes. Codex authenticates with the credential your local `codex login` creates from a ChatGPT Plus/Pro account, and J-Bot Review drives that CLI inside your own GitHub Actions — so the seat you already pay for reviews your pull requests. No API key and no per-token bill; J-Bot itself adds no charge.
+Yes. Codex authenticates with the credential your local `codex login` creates from a ChatGPT Plus/Pro account, and J-Bot Review drives that CLI inside your own GitHub Actions — so the seat you already pay for reviews your pull requests. No API key and no per-token bill; J-Bot itself adds no charge. Check that your plan's terms allow CI use.
 
 ### Where does the CODEX_AUTH_JSON secret come from?
 

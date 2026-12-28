@@ -62,7 +62,7 @@ jobs:
 
 ### Can I use my Cursor subscription for automated code review?
 
-Yes. J-Bot Review drives the Cursor CLI (`cursor-agent`) inside your own GitHub Actions, authenticated with your personal API key — so the seat you already pay for reviews your pull requests. `cursor/default` uses your account's default model, or name one as `cursor/<model>`. J-Bot itself adds no charge.
+Yes. J-Bot Review drives the Cursor CLI (`cursor-agent`) inside your own GitHub Actions, authenticated with your personal API key — so the seat you already pay for reviews your pull requests. `cursor/default` uses your account's default model, or name one as `cursor/<model>`. J-Bot itself adds no charge. Check that your plan's terms allow CI use.
 
 ### Where does the CURSOR_API_KEY secret come from?
 

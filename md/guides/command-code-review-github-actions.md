@@ -61,7 +61,7 @@ jobs:
 
 ### Can I use my Command Code subscription for automated code review?
 
-Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews your pull requests. `commandcode/default` uses your account's default model, or name one as `commandcode/<model>`. J-Bot itself adds no charge.
+Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews your pull requests. `commandcode/default` uses your account's default model, or name one as `commandcode/<model>`. J-Bot itself adds no charge. Check that your plan's terms allow CI use.
 
 ### Where does the COMMANDCODE_ACCESS_KEY secret come from?
 

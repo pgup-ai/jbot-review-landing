@@ -81,7 +81,7 @@
         {
           "@type": "Question",
           "name": "Does K3 work with a Cline subscription?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, until January 15, 2027, when ClinePass and Cline credits end. If you already have ClinePass, set model: cline-pass/kimi-k3. New Cline account sign-ups are closed." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, until January 15, 2027, when ClinePass and Cline credits end. If you already have ClinePass, set model: cline-pass/kimi-k3 and replace the OpenCode key with cline-auth. The Cline guide shows how. New Cline account sign-ups are closed." }
         },
         {
           "@type": "Question",
@@ -274,7 +274,7 @@
 
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
-    <li><b>Your runner.</b> The review session runs headless on your GitHub Actions runner with <code>contents: read</code>; write scopes exist only to post comments and reactions.</li>
+    <li><b>Your runner.</b> The review session runs headless on your GitHub Actions runner with <code>contents: read</code>; write scopes exist only to post comments and reactions. It can run shell commands there. J-Bot blocks common ones that change files, which stops accidents, not a deliberate prompt injection. <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security" target="_blank" rel="noopener noreferrer">Security notes</a>.</li>
     <li><b>One recipient by default.</b> The diff and any code the reviewer reads go to the gateway you configured, here OpenCode, on your own key. The gateway can pass them on to the company hosting the model. There is no reviewer service in the loop. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Fork PRs can't leak the key.</b> GitHub strips secrets from <code>pull_request</code> events on fork PRs, so outside contributors never see <code>OPENCODE_API_KEY</code>.</li>
     <li><b>Findings are checked before they post.</b> A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.</li>
@@ -291,7 +291,7 @@
   </details>
   <details class="faq-item">
     <summary>Does K3 work with a Cline subscription?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Yes, until January 15, 2027, when ClinePass and Cline credits end. If you already have ClinePass, set <code>model: cline-pass/kimi-k3</code>. New Cline account sign-ups are closed.</p></div>
+    <div class="faq-a"><p>Yes, until January 15, 2027, when ClinePass and Cline credits end. If you already have ClinePass, set <code>model: cline-pass/kimi-k3</code> and replace the OpenCode key with <code>cline-auth</code>. The <a href="/guides/cline-code-review-github-actions">Cline guide</a> shows how. New Cline account sign-ups are closed.</p></div>
   </details>
   <details class="faq-item">
     <summary>Are K3's weights open, and under what license?<span class="faq-mark" aria-hidden="true">+</span></summary>
