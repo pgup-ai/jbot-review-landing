@@ -137,7 +137,7 @@ If you need a review in minutes, run the model through Command Code or pick a [f
 - **The free route runs under OpenCode’s terms.** As of December 27, 2026, OpenCode says its provider keeps no data and doesn’t train on it. That is OpenCode’s statement, not a J-Bot guarantee.
 - **Open weights, hosted routes.** The weights are public, so you can serve the model yourself and connect J-Bot through the [OpenAI-compatible provider](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions).
 - **On Cline, every tool is approved.** Cline works in the checkout in plan mode with its shell and write tools auto-approved, and a checkout’s `.cline/hooks` and `.clinerules` load. Its tools include web search, so the model can send search queries of its own. J-Bot documents this as an accepted risk on CI runners, so use the Cline route on repositories where you trust the people opening pull requests.
-- **Your code goes only where you point it.** The review runs on your GitHub Actions runner, and J-Bot sends the diff and the files it reads only to the provider you configure.
+- **Your code goes to the provider you configure.** The review runs on your GitHub Actions runner. By default, J-Bot sends the diff and the files it reads only to that provider. A gateway can pass them on to the company hosting the model, under the gateway’s terms. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Fork pull requests can’t read the key.** GitHub doesn’t pass repository secrets to `pull_request` workflows from forks.
 
 ## FAQ

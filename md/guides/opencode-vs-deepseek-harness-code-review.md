@@ -109,7 +109,7 @@ For how we measure review quality, see [how to evaluate AI code review](https://
 
 ### What is DeepSeek Harness (dsh)?
 
-DeepSeek Harness is DeepSeek's open-source agent runtime. It runs a model in a tool-calling loop with shell, file search and subagent tools, inside an OS sandbox. Its headless mode runs one task per process. J-Bot Review can use that mode in place of the opencode server for DeepSeek models if you set sdk-engine: dsh.
+DeepSeek Harness is DeepSeek's open-source agent runtime. It runs a model in a tool-calling loop with shell, file search and subagent tools, inside an OS sandbox. Its headless mode runs one task per process. J-Bot Review can use that mode in place of the opencode server for DeepSeek models if you set `sdk-engine: dsh`.
 
 ### Is DeepSeek Harness better than opencode for AI code review?
 
