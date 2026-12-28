@@ -44,7 +44,7 @@ Setup, evaluation and engineering guides for an **agentic PR reviewer you contro
 
 - **Data** — [DeepSeek experiment results](https://www.pgupai.com/guides/deepseek-v4-1-flash-experiment-results): All repeated runs, exploratory screens and comparison limits.
 - **Docs** — [Action reference](https://github.com/pgup-ai/jbot-review-action#readme): Every input, provider id, and tuning knob.
-- **Example** — [See a real review](https://www.pgupai.com/#proof): A verified blocking finding, on a real diff.
+- **Example** — [See a real review](https://www.pgupai.com/#proof): A checked finding, on a real diff.
 - **Compare** — [CodeRabbit alternative](https://www.pgupai.com/compare/coderabbit-alternative): Pay-per-review service vs $0/seat in your CI, side by side.
 - **Compare** — [Greptile alternative](https://www.pgupai.com/compare/greptile-alternative): Credits and indexing vs your own runner, side by side.
 - **Compare** — [Qodo alternative](https://www.pgupai.com/compare/qodo-alternative): Platform and credits vs your own CI — and where PR-Agent fits.
