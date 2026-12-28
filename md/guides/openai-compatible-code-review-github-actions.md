@@ -94,8 +94,8 @@ If your provider is one J-Bot already knows natively — OpenRouter, Fireworks, 
 
 ## Where the diff goes
 
-- **Your runner, read-only.** The session runs headless with `contents: read`; write scopes exist only to post comments and reactions.
-- **One recipient, chosen by you.** By default, the diff and any code the session reads go only to the base URL you configured. There is no reviewer service in the loop. With a self-hosted runner and an in-network model, no outside model provider sees your code.
+- **Your runner.** The session runs headless with `contents: read`; write scopes exist only to post comments and reactions.
+- **One recipient, chosen by you.** By default, the diff and any code the session reads go only to the base URL you configured. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking. There is no reviewer service in the loop. With a self-hosted runner and an in-network model, no outside model provider sees your code.
 - **Fork PRs can't leak the key.** GitHub strips secrets from `pull_request` events on fork PRs, so outside contributors never see it.
 - **Findings are checked before they post.** A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
 

@@ -47,7 +47,7 @@ jobs:
 
 ## What Claude reviews, exactly
 
-- **The changes in the PR,** with read-only access to your checkout for context. After a later push, J-Bot may review only the affected files.
+- **The changes in the PR,** with access to your checkout for context. After a later push, J-Bot may review only the affected files.
 - **Your house rules:** the reviewer discovers `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, and Cursor rules, and reviews against them.
 - **Checked findings:** a separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
 
@@ -70,7 +70,7 @@ Any Claude model your Anthropic account can call. Set `model` to `anthropic/<mod
 
 ### Does Anthropic see my whole repository?
 
-No. The action reads your checkout read-only on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved.
+No. The action reads your checkout on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved.
 
 ### What does Claude code review cost per PR?
 

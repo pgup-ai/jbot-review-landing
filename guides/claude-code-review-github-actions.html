@@ -81,7 +81,7 @@
         {
           "@type": "Question",
           "name": "Does Anthropic see my whole repository?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The action reads your checkout read-only on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The action reads your checkout on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved." }
         },
         {
           "@type": "Question",
@@ -259,7 +259,7 @@
 
   <h2 id="what-claude-reviews">What Claude reviews, exactly</h2>
   <ul>
-    <li><b>The changes in the PR,</b> with read-only access to your checkout for context. After a later push, J-Bot may review only the affected files.</li>
+    <li><b>The changes in the PR,</b> with access to your checkout for context. After a later push, J-Bot may review only the affected files.</li>
     <li><b>Your house rules:</b> the reviewer discovers <code>AGENTS.md</code>, <code>REVIEW.md</code>, <code>.coderabbit.yaml</code>, <code>greptile.json</code>, and Cursor rules, and reviews against them.</li>
     <li><b>Checked findings:</b> a separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.</li>
   </ul>
@@ -283,7 +283,7 @@
   </details>
   <details class="faq-item">
     <summary>Does Anthropic see my whole repository?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>No. The action reads your checkout read-only on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved.</p></div>
+    <div class="faq-a"><p>No. The action reads your checkout on your own runner. What reaches the API is the pull-request diff and the context the reviewing agent requests, sent under your own Anthropic account and its data-retention terms. No third-party reviewer service is involved.</p></div>
   </details>
   <details class="faq-item">
     <summary>What does Claude code review cost per PR?<span class="faq-mark" aria-hidden="true">+</span></summary>

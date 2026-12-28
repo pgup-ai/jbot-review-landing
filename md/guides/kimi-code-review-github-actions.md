@@ -63,7 +63,7 @@ On July 17, 2026 we gave K3 a planted regression: a pagination helper where `Mat
 
 ## Where the diff goes
 
-- **Your runner, read-only.** The review session runs headless on your GitHub Actions runner with `contents: read`; write scopes exist only to post comments and reactions.
+- **Your runner.** The review session runs headless on your GitHub Actions runner with `contents: read`; write scopes exist only to post comments and reactions.
 - **One recipient by default.** The diff and any code the reviewer reads go to the gateway you configured, here OpenCode, on your own key. The gateway can pass them on to the company hosting the model. There is no reviewer service in the loop.
 - **Fork PRs can't leak the key.** GitHub strips secrets from `pull_request` events on fork PRs, so outside contributors never see `OPENCODE_API_KEY`.
 - **Findings are checked before they post.** A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.

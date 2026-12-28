@@ -314,8 +314,8 @@
 
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
-    <li><b>Your runner, read-only.</b> The session runs headless with <code>contents: read</code>; write scopes exist only to post comments and reactions.</li>
-    <li><b>One recipient, chosen by you.</b> By default, the diff and any code the session reads go only to the base URL you configured. There is no reviewer service in the loop. With a self-hosted runner and an in-network model, no outside model provider sees your code.</li>
+    <li><b>Your runner.</b> The session runs headless with <code>contents: read</code>; write scopes exist only to post comments and reactions.</li>
+    <li><b>One recipient, chosen by you.</b> By default, the diff and any code the session reads go only to the base URL you configured. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking. There is no reviewer service in the loop. With a self-hosted runner and an in-network model, no outside model provider sees your code.</li>
     <li><b>Fork PRs can't leak the key.</b> GitHub strips secrets from <code>pull_request</code> events on fork PRs, so outside contributors never see it.</li>
     <li><b>Findings are checked before they post.</b> A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.</li>
   </ul>
