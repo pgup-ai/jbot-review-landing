@@ -6,7 +6,7 @@ Published September 26, 2026 · updated December 27, 2026 after the model was re
 
 > **Retired · checked December 27, 2026**
 >
-> If your workflow still names a `space-bunny` id, change `model`. The closest swap for speed is `opencode/muse-ember-1.1-free`, which uses the same `opencode-api-key`.
+> If your workflow still names a `space-bunny` id, change `model`. The closest swap for speed is `opencode/muse-ember-1.1-free`, which uses the same `opencode-api-key`. OpenCode only offers it in some regions. Elsewhere, use `opencode/deepseek-v4.1-flash-free`.
 
 ## Reasoning effort was the setting that mattered
 
@@ -43,7 +43,7 @@ High effort. On four test pull requests it found 6.5 of 27 known issues at high 
 
 ### What should I use instead of Space Bunny?
 
-Muse Ember 1.1 for speed or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026, and both use the same OpenCode API key.
+Muse Ember 1.1 for speed, if OpenCode offers it in your region, or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026, and both use the same OpenCode API key.
 
 ## Related
 

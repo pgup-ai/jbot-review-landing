@@ -71,7 +71,7 @@ Kilo uses `kilo/inclusionai/ling-3.0-flash`. OpenCode, OpenRouter and Command Co
 
 ### Which free model should I use instead?
 
-Muse Ember 1.1 for speed or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026.
+Muse Ember 1.1 for speed, if OpenCode offers it in your region, or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026.
 
 ### Has Ling 3.0 Flash been tested with J-Bot?
 

@@ -333,7 +333,7 @@
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
     <li><b>Your runner stays in control.</b> The review runs inside GitHub Actions with read-only repository access; write permissions are used only to post review output.</li>
-    <li><b>The provider you select receives the diff and the files the reviewer reads.</b> With the setup above, that is OpenRouter and the host it picks.</li>
+    <li><b>The provider you select receives the diff and the files the reviewer reads.</b> With the setup above, that is OpenRouter and the host it picks. They set the retention and training terms, so read both policies before you send private code.</li>
     <li><b>Fork PRs cannot read the key.</b> GitHub does not pass repository secrets to <code>pull_request</code> workflows from forks.</li>
   </ul>
 

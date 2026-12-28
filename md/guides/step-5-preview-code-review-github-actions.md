@@ -129,7 +129,7 @@ They tied on known issues in our runs, and DeepSeek was faster on two of the thr
 
 ### What is the best free model for AI code review right now?
 
-As of December 27, 2026, Muse Ember 1.1 for speed or DeepSeek V4.1 Flash for depth, both $0 on OpenCode Zen for a limited time. See the [free model guide](https://www.pgupai.com/guides/free-ai-models-code-review) for our test results and each route’s data terms.
+As of December 27, 2026, Muse Ember 1.1 for speed (some regions only) or DeepSeek V4.1 Flash for depth, both $0 on OpenCode Zen for a limited time. See the [free model guide](https://www.pgupai.com/guides/free-ai-models-code-review) for our test results and each route’s data terms.
 
 ### How fast is Step 5 Preview at code review?
 

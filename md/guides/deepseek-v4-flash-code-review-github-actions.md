@@ -106,7 +106,7 @@ This still does not reproduce DeepSeek's benchmark: its harness has not been rel
 ## Where the diff goes
 
 - **Your runner stays in control.** The review runs inside GitHub Actions with read-only repository access; write permissions are used only to post review output.
-- **The provider you select receives the diff and the files the reviewer reads.** With the setup above, that is OpenRouter and the host it picks.
+- **The provider you select receives the diff and the files the reviewer reads.** With the setup above, that is OpenRouter and the host it picks. They set the retention and training terms, so read both policies before you send private code.
 - **Fork PRs cannot read the key.** GitHub does not pass repository secrets to `pull_request` workflows from forks.
 
 ## FAQ

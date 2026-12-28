@@ -311,7 +311,7 @@
       <tbody>
         <tr><td>Muse Ember 1.1</td><td>OpenCode Zen, <code>opencode/muse-ember-1.1-free</code>. Limited time, some regions only.</td><td>The fast option, not the most thorough. About 1 to 3.5 minutes per review at high effort, J-Bot’s default for it. It found 5 of 23 known issues on four pull requests, the same as DeepSeek V4.1 Flash. In a later test it found 4 of 24 to DeepSeek’s 7.</td></tr>
         <tr><td><a href="/guides/deepseek-v4-1-flash-code-review-github-actions">DeepSeek V4.1 Flash</a></td><td>OpenCode Zen, <code>opencode/deepseek-v4.1-flash-free</code>. Limited time.</td><td>The thorough option. One review on the free route took 344 seconds. On OpenCode Go in September, small pull requests took 7 to 13 minutes and a 234 KB one took up to 29.</td></tr>
-        <tr><td><a href="/guides/mimo-v2-6-flash-code-review-github-actions">MiMo V2.6 Flash</a></td><td>OpenCode Zen, <code>opencode/mimo-v2.6-flash-free</code>. Limited time.</td><td>Slow. Two September reviews took 23 and 27 minutes, almost all of it reasoning. J-Bot’s default time budget is 30 minutes.</td></tr>
+        <tr><td><a href="/guides/mimo-v2-6-flash-code-review-github-actions">MiMo V2.6 Flash</a></td><td>OpenCode Zen, <code>opencode/mimo-v2.6-flash-free</code>. Limited time.</td><td>Slow. Two September reviews took 23 and 27 minutes, almost all of it reasoning. J-Bot’s default 30-minute budget leaves the main review 24.5, so set <code>time-budget-minutes: 45</code>.</td></tr>
       </tbody>
     </table>
   </div>

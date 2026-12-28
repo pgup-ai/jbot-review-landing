@@ -216,7 +216,7 @@
   <ol>
     <li><b>Create a Poolside API key.</b> Start from <a href="https://www.poolside.ai/models" target="_blank" rel="noopener noreferrer">Poolside's Laguna page</a>, then save the key as the repository secret <code>POOLSIDE_API_KEY</code> (<em>Settings → Secrets and variables → Actions</em>).</li>
     <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>. Laguna S 2.1 is already the backend default; the explicit model pin keeps the configuration readable.</li>
-    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. Blocking findings are checked by a second session before they post.</li>
+    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session checks each finding before it posts.</li>
   </ol>
 
   <div class="code-card">

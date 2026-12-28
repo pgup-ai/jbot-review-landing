@@ -12,7 +12,7 @@ Published July 22, 2026 · updated December 27, 2026 · applies to pgup-ai/jbot-
 
 1. **Create a Poolside API key.** Start from [Poolside's Laguna page](https://www.poolside.ai/models), then save the key as the repository secret `POOLSIDE_API_KEY` (_Settings → Secrets and variables → Actions_).
 2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. Laguna S 2.1 is already the backend default; the explicit model pin keeps the configuration readable.
-3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. Blocking findings are checked by a second session before they post.
+3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session checks each finding before it posts.
 
 `.github/workflows/jbot-review.yml`
 

@@ -1,4 +1,4 @@
-Bring your own model — $0 per seat, $0 per review
+Bring your own model — J-Bot adds $0 per seat
 
 # Code review that runs inside your own CI.
 
@@ -41,6 +41,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: pgup-ai/jbot-review-action@v0
         with:
+          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free
           model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}
           opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -126,7 +127,7 @@ How it works
 
 ## One file of setup. Zero servers to run.
 
-A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. Your code goes only to the model you bring — never a third-party reviewer.
+A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. By default, your code goes only to the model you bring.
 
 01
 
@@ -158,7 +159,7 @@ Features
 
 ### Your key, your runner
 
-Bring the gateway key or CLI credential as a repo secret. Your code goes only to the model you chose, on your own account.
+Bring the gateway key or CLI credential as a repo secret. By default, your code goes only to the model you chose, on your own account.
 
 ### No added J-Bot bill
 
@@ -204,7 +205,7 @@ owned
 
 $0 / seat · any team size
 
-Runs in your runner. Your code goes only to the model you pick, on your own key.
+Runs in your runner. By default, your code goes only to the model you pick, on your own key.
 
 Can be free with your provider’s free models, or reuse a CLI seat you already pay for.
 
@@ -266,7 +267,7 @@ Not today. The packaged integration is GitHub-only because it runs in GitHub Act
 
 ### Does my code get uploaded to a third-party service?
 
-Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent only to the model provider you configure, on your own key.
+Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent to the model provider you configure, on your own key. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 
 ### Is there a hosted or GitHub App version of J-Bot Review?
 
@@ -282,7 +283,7 @@ Hosted reviewers run your code through their own servers and charge per review o
 
 ### Does it work with private repositories?
 
-Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — `contents: read`, `pull-requests: write` — and your code never leaves the runner except to the model you configured.
+Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — `contents: read`, `pull-requests: write` — and by default your code leaves the runner only for the model you configured.
 
 ## Put it on your next pull request.
 

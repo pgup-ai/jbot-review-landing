@@ -144,7 +144,7 @@ If you need a review in minutes, run the model through Command Code or pick a [f
 
 ### Is DeepSeek V4.1 Flash free for code review?
 
-Yes, on OpenCode Zen for a limited time, as of December 27, 2026: `opencode/deepseek-v4.1-flash-free`. OpenCode says the provider keeps no data and doesn’t train on it. Cline’s free tier no longer includes this model. Every other route is metered.
+Yes, on OpenCode Zen for a limited time, as of December 27, 2026: `opencode/deepseek-v4.1-flash-free`. OpenCode says the provider keeps no data and doesn’t train on it. Cline’s free tier no longer includes this model. The other routes are paid, by token, plan, subscription or CLI seat.
 
 ### How is DeepSeek V4.1 Flash different from V4 Flash?
 

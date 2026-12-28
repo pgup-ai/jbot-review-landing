@@ -195,7 +195,7 @@
           "name": "Does my code get uploaded to a third-party service?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent only to the model provider you configure, on your own key."
+            "text": "Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent to the model provider you configure, on your own key. The opt-in jev preset also sends diffs and code excerpts to TypeSafe for ranking."
           }
         },
         {
@@ -227,7 +227,7 @@
           "name": "Does it work with private repositories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — contents: read, pull-requests: write — and your code never leaves the runner except to the model you configured."
+            "text": "Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — contents: read, pull-requests: write — and by default your code leaves the runner only for the model you configured."
           }
         }
       ]
@@ -973,7 +973,7 @@
   <div class="wrap">
     <div class="hero-pill">
       <span class="dot" aria-hidden="true"></span>
-      <span>Bring your own model — $0 per seat, $0 per review</span>
+      <span>Bring your own model — J-Bot adds $0 per seat</span>
     </div>
     <h1>Code review that runs <br>inside <span class="grad">your own CI</span>.</h1>
     <p class="lede">An <span class="grad">open-source</span> agentic PR reviewer as a single GitHub Action. It runs on your runner, reviews with the model you already pay for, and posts diff-anchored findings back — no SaaS, no per-seat bill.</p>
@@ -1033,6 +1033,7 @@
         <span class="k">with</span>: { fetch-depth: 0 }
       - <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
         <span class="k">with</span>:
+          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free
           <span class="k">model</span>: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}
           <span class="k">opencode-api-key</span>: ${{ secrets.OPENCODE_API_KEY }}
           <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
@@ -1174,7 +1175,7 @@
     <div class="sect-head reveal">
       <p class="eyebrow">How it works</p>
       <h2 class="h2">One file of setup. <br>Zero servers to run.</h2>
-      <p class="sect-sub">A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. Your code goes only to the model you bring — never a third-party reviewer.</p>
+      <p class="sect-sub">A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. By default, your code goes only to the model you bring.</p>
     </div>
     <div class="grid3">
       <div class="card step reveal">
@@ -1212,7 +1213,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="4.5"></circle><path d="M11.7 11.7 19 19"></path><path d="M16 19l1.8-1.8"></path><path d="M13.5 16.5l1.8-1.8"></path></svg>
         </div>
         <h3>Your key, your runner</h3>
-        <p>Bring the gateway key or CLI credential as a repo secret. Your code goes only to the model you chose, on your own account.</p>
+        <p>Bring the gateway key or CLI credential as a repo secret. By default, your code goes only to the model you chose, on your own account.</p>
       </div>
       <div class="card feat reveal">
         <div class="feat-ic" aria-hidden="true">
@@ -1278,7 +1279,7 @@
           <span class="compare-tag">owned</span>
         </div>
         <div class="price">$0<small> / seat · any team size</small></div>
-        <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Runs in your runner. Your code goes only to the model you pick, on your own key.</div>
+        <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Runs in your runner. By default, your code goes only to the model you pick, on your own key.</div>
         <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Can be free with your provider’s free models, or reuse a CLI seat you already pay for.</div>
         <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Any provider, model, or supported CLI. Swap with one repo variable.</div>
         <div class="compare-row"><span class="v" aria-hidden="true">✓</span>Open action you can pin, audit, and self-host anywhere.</div>
@@ -1385,7 +1386,7 @@
       </details>
       <details class="faq-item">
         <summary>Does my code get uploaded to a third-party service?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent only to the model provider you configure, on your own key.</p></div>
+        <div class="faq-a"><p>Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent to the model provider you configure, on your own key. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</p></div>
       </details>
       <details class="faq-item">
         <summary>Is there a hosted or GitHub App version of J-Bot Review?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -1401,7 +1402,7 @@
       </details>
       <details class="faq-item">
         <summary>Does it work with private repositories?<span class="faq-mark" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — <code>contents: read</code>, <code>pull-requests: write</code> — and your code never leaves the runner except to the model you configured.</p></div>
+        <div class="faq-a"><p>Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — <code>contents: read</code>, <code>pull-requests: write</code> — and by default your code leaves the runner only for the model you configured.</p></div>
       </details>
     </div>
   </div>
@@ -1509,7 +1510,7 @@
   // --- Copy buttons (workflow YAML / CTA snippet) ---
   (function () {
     var TEXTS = {
-      hero: "name: J-Bot Code Review\non:\n  pull_request:\n    types: [opened, reopened, ready_for_review, synchronize]\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}\n          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}",
+      hero: "name: J-Bot Code Review\non:\n  pull_request:\n    types: [opened, reopened, ready_for_review, synchronize]\n\nconcurrency:\n  group: jbot-review-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n\njobs:\n  review:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with: { fetch-depth: 0 }\n      - uses: pgup-ai/jbot-review-action@v0\n        with:\n          # Billed by OpenCode. Free for now: opencode/deepseek-v4.1-flash-free\n          model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}\n          opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}",
       cta: "- uses: pgup-ai/jbot-review-action@v0"
     };
     // Fallback for non-secure contexts (file://, http://) where the async

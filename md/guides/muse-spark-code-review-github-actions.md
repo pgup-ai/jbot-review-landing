@@ -4,7 +4,7 @@ Published August 20, 2026 · updated December 27, 2026, when the free route was 
 
 **Meta's Muse Spark 1.3, released on 2026-09-02, no longer has a $0 route we can find.** OpenCode dropped the free contributor id this page used to recommend. The metered routes cost $1.25 per million input tokens and $4.25 per million output. In our tests it ran fast but often posted nothing, so we don't recommend it as a first choice. For a free model that works today, see [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
 
-> **Checked December 27, 2026 · metered only**
+> **Checked December 27, 2026 · paid only**
 >
 > If your workflow still names `opencode/muse-spark-1.3-contributor-free`, change `model`. `opencode/muse-spark-1.3` is the same model at the metered price. `opencode/muse-ember-1.1-free` is a different Meta model that is $0 for a limited time.
 
@@ -118,7 +118,7 @@ A proxy changes where your request appears to come from, not what you are entitl
 
 ## Where the diff goes
 
-- **Contributor and standard tiers differ.** Meta's page marks its contributor tier as used to improve its products and the standard tier as not. The routes above are standard. The gateway you pick still receives the diff and the files the reviewer reads under its own policy, so read that policy before sending private code.
+- **Contributor and standard tiers differ.** Meta's page marks its contributor tier as used to improve its products and the standard tier as not. The OpenCode, Kilo and OpenRouter routes above are standard. Command Code is a CLI seat, and its own policy applies. Whichever you pick still receives the diff and the files the reviewer reads under its own policy, so read that policy before sending private code.
 - **Your runner stays in control.** The review session runs headless on your GitHub Actions runner with read-only repository access.
 - **The route determines the destination.** Each provider uses its corresponding account or authenticated CLI backend. J-Bot does not proxy the diff through a hosted reviewer service.
 - **A configured proxy is one more hop.** If you set `opencode-proxy-url`, OpenCode's traffic transits a host you chose. Point it at infrastructure inside your own trust boundary.

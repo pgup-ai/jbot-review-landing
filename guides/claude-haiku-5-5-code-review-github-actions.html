@@ -345,7 +345,7 @@
   <ol>
     <li><b>Create an Anthropic API key.</b> Save it as the repository secret <code>ANTHROPIC_API_KEY</code> (<em>Settings → Secrets and variables → Actions</em>).</li>
     <li><b>Commit the workflow.</b> Add the file below as <code>.github/workflows/jbot-review.yml</code>. J-Bot reviews with Haiku 5.5 at <code>high</code> unless you set <code>model-options</code>. It used <code>xhigh</code> when we ran this benchmark.</li>
-    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A second session checks blocking findings before they post.</li>
+    <li><b>Open a pull request.</b> J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session checks each finding before it posts.</li>
   </ol>
 
   <div class="code-card">
