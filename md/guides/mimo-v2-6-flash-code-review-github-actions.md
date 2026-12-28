@@ -1,8 +1,8 @@
 # MiMo V2.6 Flash code review in GitHub Actions
 
-Published September 26, 2026 · retested September 27, 2026 after Xiaomi’s repetition fix · routes and prices checked September 26, 2026 · applies to pgup-ai/jbot-review-action v0
+Published September 26, 2026 · retested September 27, 2026 after Xiaomi’s repetition fix · routes and prices checked December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
-**Xiaomi’s MiMo V2.6 Flash, released 2026-09-22, is free for code review on OpenCode Zen and in Cline’s free tier.** It’s an open-weight mixture-of-experts model with 309B total and 15B active parameters. In our first runs it kept repeating tool calls, and Xiaomi has since shipped a fix. We retested on September 27. The loops are gone, but it’s still the slowest free model we’ve run in J-Bot Review. Two reviews took 23 and 27 minutes. At high effort, Space Bunny’s main review of the same change took under 3 minutes. The time now goes into reasoning, and no setting turns that down. Use MiMo for small pull requests, or pick a faster model.
+**Xiaomi’s MiMo V2.6 Flash, released 2026-09-22, is free for code review on OpenCode Zen for a limited time.** It’s an open-weight mixture-of-experts model with 309B total and 15B active parameters. In our first runs it kept repeating tool calls, and Xiaomi has since shipped a fix. We retested on September 27. The loops are gone, but it’s still the slowest free model we’ve run in J-Bot Review. Two reviews took 23 and 27 minutes. The time now goes into reasoning, and no setting turns that down. Use MiMo for small pull requests, or pick a [faster free model](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 > **Free route · 200K context · 32K output**
 >
@@ -12,7 +12,7 @@ Published September 26, 2026 · retested September 27, 2026 after Xiaomi’s rep
 
 1. **Create an OpenCode API key.** Save it as the repository secret `OPENCODE_API_KEY` (_Settings → Secrets and variables → Actions_).
 2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. The workflow raises `time-budget-minutes` from its default of 30 to 45. With 30, the main review gets 24.5 minutes. MiMo ran out of that on 2 of our first 4 test pull requests, and one of the two retests needed 26.6.
-3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A second session checks blocking findings before they post.
+3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session tries to disprove each finding before it posts.
 
 `.github/workflows/jbot-review.yml`
 
@@ -46,19 +46,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-## Seven routes, seven exact model ids
+## Six routes, six exact model ids
 
-The first segment of each id selects the provider. Prices are per million input and output tokens from each live catalog on 2026-09-26.
+The first segment of each id selects the provider. Prices are per million input and output tokens from each live catalog on 2026-12-27.
 
 **OpenCode Zen** (Catalog · $0 / $0 · 200K)
 
 `model: opencode/mimo-v2.6-flash-free`
 `opencode-api-key`
-
-**Cline** (Free tier · daily cap)
-
-`model: cline/cline-free/mimo-v2.6-flash`
-`cline-auth`
 
 **OpenCode Go** (Go plan · $0.14 / $0.28)
 
@@ -124,20 +119,19 @@ The findings were worth reading. On the 4-file change, MiMo matched 3 of the 7 i
 - **A second opinion from a different lab.** A model pool can mix MiMo with a faster free model, and each rerun of the workflow moves to the next entry.
 - **Open weights, when that matters to you.** The weights are public, so you can run the model on your own servers and point J-Bot at it through the [OpenAI-compatible provider](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions).
 
-For a free model that finishes in minutes, see [Space Bunny](https://www.pgupai.com/guides/space-bunny-code-review-github-actions).
+For a free model that finishes in minutes, try Muse Ember 1.1. See [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 ## Where the diff goes
 
-- **The free routes are the gateways’ services.** Open weights don’t make a hosted route private. OpenCode and Cline apply their own data policies, and Cline says free-model usage may be used to improve models.
-- **Your runner stays in control.** On the OpenCode route the review session runs read-only on your GitHub Actions runner, and J-Bot sends the diff only to the provider you configure.
-- **On Cline, every tool is approved.** Cline works in the checkout in plan mode with its shell and write tools auto-approved, and a checkout’s `.cline/hooks` and `.clinerules` load. Its tools include web search, so the model can send search queries of its own. J-Bot documents this as an accepted risk on CI runners, so use the Cline route on repositories where you trust the people opening pull requests.
+- **The free route is OpenCode’s service.** Open weights don’t make a hosted route private. OpenCode says the MiMo team is using the free period to collect feedback, so read its current terms before you send private code.
+- **Your runner stays in control.** On the OpenCode route the review session runs read-only on your GitHub Actions runner, and J-Bot sends the diff and the files it reads only to the provider you configure.
 - **Fork pull requests can’t read the key.** GitHub doesn’t pass repository secrets to `pull_request` workflows from forks.
 
 ## FAQ
 
 ### Is MiMo V2.6 Flash free for code review?
 
-Yes, on two routes as of 2026-09-26. OpenCode Zen lists `mimo-v2.6-flash-free` at $0 with a 200,000-token context, and Cline offers `cline-free/mimo-v2.6-flash` in its free tier with a daily cap. OpenCode Go, OpenRouter and Kilo charge $0.14 per million input tokens and $0.28 per million output, with a 1,048,576-token context.
+Yes, on OpenCode Zen as of December 27, 2026, for a limited time. It lists `mimo-v2.6-flash-free` at $0 with a 200,000-token context. OpenCode Go, OpenRouter and Kilo charge $0.14 per million input tokens and $0.28 per million output, with a 1,048,576-token context. Cline’s free tier no longer includes it.
 
 ### Why is MiMo V2.6 Flash slow at code review?
 
@@ -157,8 +151,8 @@ Its weights are open. OpenRouter describes it as an open-source mixture-of-exper
 
 ## Related
 
-- **Guide** — [Which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review): MiMo against the other free models, with quotas.
-- **Guide** — [Space Bunny code review](https://www.pgupai.com/guides/space-bunny-code-review-github-actions): The fastest free model we’ve run.
+- **Guide** — [Which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review): MiMo against the faster free models.
+- **Guide** — [DeepSeek V4.1 Flash code review](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions): Also $0 on OpenCode, and the more thorough pick.
 - **Docs** — [Action reference](https://github.com/pgup-ai/jbot-review-action#readme): Every input, provider id and tuning knob.
 
 ---

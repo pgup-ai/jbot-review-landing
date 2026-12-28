@@ -23,7 +23,7 @@ Published October 7, 2026, the day Haiku 5.5 launched · prices checked October 
 ## Set up Claude Haiku 5.5 code review in three steps
 
 1. **Create an Anthropic API key.** Save it as the repository secret `ANTHROPIC_API_KEY` (_Settings → Secrets and variables → Actions_).
-2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. J-Bot reviews with Haiku 5.5 at `xhigh` unless you set `model-options`.
+2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. J-Bot reviews with Haiku 5.5 at `high` unless you set `model-options`. It used `xhigh` when we ran this benchmark.
 3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A second session checks blocking findings before they post.
 
 `.github/workflows/jbot-review.yml`
@@ -53,8 +53,8 @@ jobs:
       - uses: pgup-ai/jbot-review-action@v0
         with:
           model: anthropic/claude-haiku-5-5
-          # Default effort is xhigh. Uncomment for high; J-Bot sends it to Claude as effort:
-          # model-options: '{"reasoningEffort":"high"}'
+          # Default effort is high. Uncomment for xhigh; J-Bot sends it to Claude as effort:
+          # model-options: '{"reasoningEffort":"xhigh"}'
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -139,7 +139,7 @@ So those two runs used Anthropic’s default, which its effort documentation nam
 ## Which effort to choose for Claude Haiku 5.5
 
 - **High, when cost matters.** It found as many bugs as xhigh for about a seventh of the cost, and finished faster than DeepSeek V4.1 Flash. Set `model-options: '{"reasoningEffort":"high"}'`.
-- **Xhigh, the J-Bot default.** It made 32 tool calls to high’s 7, so it reads much more of the repository. On this pull request the extra reading found no extra bug. The verifier runs one step lower, at high, and the rule-compliance pass runs at low.
+- **Xhigh, the J-Bot default when we ran this.** The default is now high. It made 32 tool calls to high’s 7, so it reads much more of the repository. On this pull request the extra reading found no extra bug. The verifier runs one step lower, at high, and the rule-compliance pass runs at low.
 - **Max, for changes where a missed bug is expensive.** It was the only setting that found a known issue. At $1.25 and 12.5 minutes on 9 files, it is a release-branch setting, not an every-push one.
 - **Not low.** It saves cents and skips the investigation that code review needs. Anthropic positions Haiku for fast, high-volume tasks like classification and routing. Code review is not one of them unless the effort goes up.
 
@@ -169,7 +169,7 @@ In our runs, between $0.015 at low effort and $1.25 at max, on a 9-file pull req
 
 ### Which reasoning effort should I use for Claude Haiku 5.5?
 
-Use high if cost matters and xhigh or max for reviews where a missed bug is expensive. J-Bot Review defaults Haiku 5.5 to xhigh. In our test, high found the same two bugs as xhigh for about a seventh of the cost, and only max found a known issue.
+Use high if cost matters and xhigh or max for reviews where a missed bug is expensive. J-Bot Review now defaults Haiku 5.5 to high. In our test, high found the same two bugs as xhigh for about a seventh of the cost, and only max found a known issue.
 
 ### What is Claude Haiku 5.5’s default reasoning effort?
 

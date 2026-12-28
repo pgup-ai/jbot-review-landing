@@ -1,18 +1,18 @@
 # Ling 3.0 Flash code review in GitHub Actions
 
-Published July 23, 2026 · applies to pgup-ai/jbot-review-action v0
+Published July 23, 2026 · updated December 27, 2026 after the free routes ended · applies to pgup-ai/jbot-review-action v0
 
-**inclusionAI's Ling 3.0 Flash can review pull requests for free through OpenCode, Kilo, OpenRouter, or Command Code.** OpenCode is listed in the live model catalog; the other three routes were manually verified with J-Bot Review.
+**The four free Ling 3.0 Flash routes this page listed have ended.** On December 27, 2026, OpenCode, OpenRouter and Command Code no longer listed the model. Kilo still lists it at $0.021 per million input tokens and $0.063 per million output. For a model that is $0 today, see [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
 
-> **Four free routes · exact ids**
+> **Metered on Kilo · checked December 27, 2026**
 >
-> OpenCode now lists Ling 3.0 Flash alongside the verified Kilo, OpenRouter, and Command Code routes. The identifiers differ slightly, so copy the one that matches your backend.
+> We ran the free Kilo route with J-Bot Review in July. We haven't rerun the metered one. Newer Ling models exist, and we haven't tested those.
 
-## OpenRouter setup in three steps
+## Kilo setup in three steps
 
-1. **Create an OpenRouter API key.** Save it as the repository secret `OPENROUTER_API_KEY` (_Settings → Secrets and variables → Actions_).
-2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`. The `:free` suffix pins the zero-cost Ling route instead of leaving model selection implicit.
-3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. Blocking findings are checked by a second session before they post.
+1. **Save your Kilo login.** Run `kilo auth login`, then save the login file as the repository secret `KILO_AUTH_CONTENT`. The [Kilo guide](https://www.pgupai.com/guides/kilo-code-review-github-actions) covers the details.
+2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`.
+3. **Open a pull request.** J-Bot reads the base…head diff and posts diff-anchored findings with a verdict. A separate session tries to disprove each finding before it posts.
 
 `.github/workflows/jbot-review.yml`
 
@@ -40,71 +40,42 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: pgup-ai/jbot-review-action@v0
         with:
-          provider: openrouter
-          model: inclusionai/ling-3.0-flash:free
-          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+          model: kilo/inclusionai/ling-3.0-flash
+          kilo-auth: ${{ secrets.KILO_AUTH_CONTENT }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-## Four free routes, four exact model ids
-
-Pick the route where you already manage credentials. Free windows, quotas, and context limits still belong to each provider.
-
-**OpenCode** (Catalog verified)
-
-`provider: opencode`
-`model: ling-3.0-flash-free`
-`opencode-api-key`
-
-**Kilo** (Verified)
-
-`provider: kilo`
-`model: kilo/inclusionai/ling-3.0-flash:free`
-`kilo-auth`
-
-**OpenRouter** (Verified)
-
-`provider: openrouter`
-`model: inclusionai/ling-3.0-flash:free`
-`openrouter-api-key`
-
-**Command Code** (Verified)
-
-`provider: commandcode`
-`model: inclusionai/ling-3.0-flash-free`
-`commandcode-access-key`
-
-## Why Ling 3.0 Flash fits review work
+## What Ling 3.0 Flash offers
 
 - **It spends compute selectively.** [Kilo's launch note](https://blog.kilo.ai/p/announcing-ling-30-flash-free-on) describes a 124B-parameter mixture-of-experts model that activates about 5.1B parameters per token, aiming for useful agentic work without frontier-model latency.
-- **It has room for repository context.** The [hosted OpenRouter route](https://openrouter.ai/inclusionai/ling-3.0-flash%3Afree) exposes a 262,144-token context window, enough for the full diff plus surrounding files on many pull requests.
+- **Context.** Kilo lists a 256,000-token window.
 - **It supports agent workflows.** The launch description emphasizes coding, tool use, multi-turn execution, and token efficiency rather than chat-only benchmarks.
-- **J-Bot adds $0.** The Action is MIT-licensed, with no reviewer service and no per-seat fee. During the free launch window, your remaining cost is normal GitHub Actions minutes.
+- **J-Bot adds $0.** The Action is MIT-licensed, with no reviewer service and no per-seat fee. You pay Kilo and normal GitHub Actions minutes.
 
 ## Where the diff goes
 
 - **Your runner stays in control.** The review session runs headless on your GitHub Actions runner with read-only repository access.
 - **The route determines the destination.** Each provider uses its corresponding account or authenticated CLI backend. J-Bot does not proxy the diff through a hosted reviewer service.
 - **Fork PRs cannot read the key.** GitHub does not pass repository secrets to `pull_request` workflows from forks.
-- **Blocking findings are verified.** A second model session challenges each blocking finding before J-Bot posts it; nits are demoted.
+- **Findings are verified.** A separate session tries to disprove each finding before J-Bot posts it.
 
 ## FAQ
 
 ### Is Ling 3.0 Flash free for pull-request review?
 
-Yes. As of 2026-07-23, Ling 3.0 Flash is free through OpenCode, Kilo, OpenRouter, and Command Code. The OpenCode route was checked against its live model catalog; the other three were manually verified with J-Bot Review. Free windows, quotas, and model availability remain provider-controlled, and J-Bot adds no charge of its own.
+Not any more. On December 27, 2026 we found no $0 route. Kilo lists it at $0.021 per million input tokens and $0.063 per million output. J-Bot adds no charge of its own.
 
 ### What model id does Ling 3.0 Flash use on each provider?
 
-OpenCode uses `ling-3.0-flash-free`. Kilo uses `kilo/inclusionai/ling-3.0-flash:free`. OpenRouter uses `inclusionai/ling-3.0-flash:free`. Command Code uses `inclusionai/ling-3.0-flash-free`. The OpenCode spelling was checked against its live model catalog; the Kilo, OpenRouter, and Command Code spellings were manually verified in J-Bot Review.
+Kilo uses `kilo/inclusionai/ling-3.0-flash`. OpenCode, OpenRouter and Command Code no longer list the model as of December 27, 2026.
 
-### Should I use OpenCode, Kilo, OpenRouter, or Command Code for Ling 3.0 Flash?
+### Which free model should I use instead?
 
-Use OpenCode if you already have an OpenCode key, Kilo if you already carry Kilo auth into CI, OpenRouter for a standard API-key setup, or Command Code if you already authenticate that CLI with a user access key. The model is currently free on all four, so the practical difference is where you already manage credentials.
+Muse Ember 1.1 for speed or DeepSeek V4.1 Flash for depth. Both are $0 on OpenCode Zen for a limited time as of December 27, 2026.
 
-### Have all four Ling 3.0 Flash routes been tested with J-Bot?
+### Has Ling 3.0 Flash been tested with J-Bot?
 
-Kilo, OpenRouter, and Command Code were manually verified with J-Bot Review on 2026-07-23. OpenCode availability and its `ling-3.0-flash-free` model id were checked against the live OpenCode catalog; that route was not rerun end to end for this update.
+Yes, on the free Kilo, OpenRouter and Command Code routes on 2026-07-23. Those routes have ended, and we have not rerun the metered Kilo route.
 
 ## Related
 

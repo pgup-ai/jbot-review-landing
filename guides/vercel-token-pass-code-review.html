@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vercel Token Pass for AI Code Review: AI SDK vs OpenCode | J-Bot Review</title>
+<meta name="description" content="J-Bot Review now runs on Vercel&#x27;s $5-a-month Token Pass. We also tried replacing OpenCode with an engine on Vercel&#x27;s AI SDK. On one pull request it was a tie: 241 seconds against 277, and 1 against 2 of 7 known issues." />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0b0a" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="canonical" href="https://www.pgupai.com/guides/vercel-token-pass-code-review" />
+<link rel="alternate" type="text/markdown" href="/md/guides/vercel-token-pass-code-review.md" title="Markdown representation" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.pgupai.com/guides/vercel-token-pass-code-review" />
+<meta property="og:site_name" content="J-Bot Review" />
+<meta property="og:title" content="Vercel Token Pass for AI code review, and why we stayed on OpenCode" />
+<meta property="og:description" content="J-Bot Review now runs on Vercel&#x27;s $5-a-month Token Pass. We also tried replacing OpenCode with an engine on Vercel&#x27;s AI SDK. On one pull request it was a tie: 241 seconds against 277, and 1 against 2 of 7 known issues." />
+<meta property="og:image" content="https://www.pgupai.com/assets/og-vercel-token-pass-code-review-20261227.png" />
+<meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-vercel-token-pass-code-review-20261227.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Vercel Token Pass for AI code review, and why we stayed on OpenCode" />
+<meta property="article:published_time" content="2026-12-27" />
+<meta property="article:modified_time" content="2026-12-27" />
+<meta property="article:section" content="Engineering" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vercel Token Pass for AI code review, and why we stayed on OpenCode" />
+<meta name="twitter:description" content="J-Bot Review now runs on Vercel&#x27;s $5-a-month Token Pass. We also tried replacing OpenCode with an engine on Vercel&#x27;s AI SDK. On one pull request it was a tie: 241 seconds against 277, and 1 against 2 of 7 known issues." />
+<meta name="twitter:image" content="https://www.pgupai.com/assets/og-vercel-token-pass-code-review-20261227.png" />
+<meta name="twitter:image:alt" content="Vercel Token Pass for AI code review, and why we stayed on OpenCode" />
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://www.pgupai.com/guides/vercel-token-pass-code-review#article",
+      "headline": "Vercel Token Pass for AI code review, and why we stayed on OpenCode",
+      "description": "J-Bot Review now runs on Vercel's $5-a-month Token Pass. We also tried replacing OpenCode with an engine on Vercel's AI SDK. On one pull request it was a tie: 241 seconds against 277, and 1 against 2 of 7 known issues.",
+      "url": "https://www.pgupai.com/guides/vercel-token-pass-code-review",
+      "mainEntityOfPage": "https://www.pgupai.com/guides/vercel-token-pass-code-review",
+      "image": [
+        "https://www.pgupai.com/assets/og-vercel-token-pass-code-review-20261227.png"
+      ],
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Vercel AI Gateway",
+          "applicationCategory": "DeveloperApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "OpenCode",
+          "applicationCategory": "DeveloperApplication"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "AI SDK",
+          "applicationCategory": "DeveloperApplication"
+        },
+        {
+          "@type": "Thing",
+          "name": "DeepSeek V4.1 Flash"
+        }
+      ],
+      "keywords": "Vercel Token Pass, Vercel AI Gateway, Vercel AI SDK, OpenCode, AI SDK vs OpenCode, DeepSeek V4.1 Flash, AI code review, GitHub Actions",
+      "author": {
+        "@type": "Organization",
+        "name": "PGUP AI",
+        "url": "https://www.pgupai.com/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PGUP AI",
+        "url": "https://www.pgupai.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.pgupai.com/assets/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.pgupai.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://www.pgupai.com/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vercel Token Pass",
+          "item": "https://www.pgupai.com/guides/vercel-token-pass-code-review"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.pgupai.com/guides/vercel-token-pass-code-review#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use Vercel Token Pass for AI code review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Create an AI Gateway key that is limited to Token Pass, save it as the repository secret AI_GATEWAY_API_KEY, and set J-Bot Review’s model to vercel/deepseek/deepseek-v4.1-flash-1214. Vercel says Token Pass works with any agent or app connected to AI Gateway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does Vercel Token Pass cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Token Pass is $5 per team per month and Token Pass Plus is $20, as of December 27, 2026. Vercel says the $5 plan covers up to $100 of list-price usage depending on the model. For DeepSeek V4.1 Flash it lists $50 at the off-peak rate. J-Bot Review adds no charge of its own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the Token Pass allowance runs out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A key limited to Token Pass stops working until the allowance resets. A standard AI Gateway key switches to your paid credits and can use other hosts. In a J-Bot model pool, a used-up allowance moves the review to an entry from another provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Vercel’s AI SDK better than OpenCode for code review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our test doesn’t show that. On one pull request, OpenCode finished in 241 seconds and found 1 of 7 known issues. A test engine on the AI SDK took 277 seconds and found 2. One run each can’t separate them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Token Pass keep my code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vercel says no: Token Pass requests have zero data retention and aren’t used for training. If a standard key falls back to another host, that promise doesn’t carry over unless your team turns on zero data retention for the whole gateway."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0a0b0a; --surface: #0e100e; --surface-subtle: rgba(255,255,255,0.012);
+    --text: #e9ece8; --text-2: rgba(233,236,232,0.66); --text-3: rgba(233,236,232,0.5);
+    --text-4: rgba(233,236,232,0.55);
+    --accent: #5ee39a; --accent-hover: #7cebb0; --accent-ink: #07120b;
+    --blue: #7aa2ff;
+    --hairline: rgba(255,255,255,0.07); --border-card: rgba(255,255,255,0.08); --border-code: rgba(255,255,255,0.09); --code-text: #dbe5dd;
+    --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: 'Space Grotesk', var(--sans);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(10,11,10,0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); }
+  .nav-inner { max-width: 880px; margin-inline: auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 15px; }
+  .brand img { width: 22px; height: 22px; }
+  .brand span span { color: var(--text-3); font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; }
+  .nav-links a { color: var(--text-2); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links .btn { background: var(--accent); color: var(--accent-ink); font-weight: 600; border-radius: 8px; padding: 8px 14px; font-size: 13px; }
+  .nav-links .btn:hover { background: var(--accent-hover); }
+
+  main { max-width: 880px; margin-inline: auto; padding: 48px 24px 24px; }
+  article { max-width: 740px; overflow-wrap: anywhere; }
+  article a { text-decoration: underline; text-underline-offset: 3px; }
+  h2[id] { scroll-margin-top: 90px; }
+  .crumbs { font-family: var(--mono); font-size: 12px; color: var(--text-4); letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 18px; }
+  .crumbs a { color: var(--text-3); }
+  .crumbs a:hover { color: var(--accent); }
+  .topic { font-family: var(--mono); font-size: 11px; color: var(--blue); letter-spacing: 0.07em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 14px; }
+  .updated { font-family: var(--mono); font-size: 12px; color: var(--text-4); margin: 0 0 26px; }
+  .lede { font-size: 17.5px; color: var(--text-2); line-height: 1.6; }
+  article b { color: var(--text); font-weight: 600; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 23px; letter-spacing: -0.015em; line-height: 1.2; margin: 44px 0 14px; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; margin: 26px 0 8px; }
+  p, li { color: var(--text-2); font-size: 15px; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--text-4); }
+
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border-card); border-radius: 12px; }
+  .table-hint { display: none; }
+  table { border-collapse: collapse; width: 100%; min-width: 0; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--hairline); color: var(--text-2); vertical-align: top; overflow-wrap: break-word; }
+  th { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-4); background: var(--surface-subtle); }
+  tr:last-child td, tr:last-child th { border-bottom: none; }
+
+  footer { border-top: 1px solid var(--hairline); margin-top: 64px; }
+  .foot-inner { max-width: 880px; margin-inline: auto; padding: 26px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; color: var(--text-4); }
+  .foot-inner a { color: var(--text-3); }
+  .foot-inner a:hover { color: var(--text); }
+
+  @media (max-width: 560px) {
+    .nav-links a:not(.btn) { display: none; }
+    main { padding-inline: 20px; }
+    .tbl-wrap table { min-width: 600px; }
+    .table-hint { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  tbody th[scope="row"] { font-family: var(--sans); font-size: 13.5px; letter-spacing: normal; text-transform: none; color: var(--text); font-weight: 600; background: transparent; }
+  .contents { border-block: 1px solid var(--hairline); padding: 18px 0; margin: 28px 0; }
+  .contents b { font-size: 14px; }
+  .contents ul { margin-bottom: 0; }
+  .faq-item { border-bottom: 1px solid var(--hairline); }
+  .faq-item:first-of-type { border-top: 1px solid var(--hairline); }
+  .faq-item summary { display: flex; align-items: baseline; justify-content: space-between; gap: 22px; list-style: none; cursor: pointer; padding: 17px 2px; font-weight: 600; font-size: 15.5px; color: var(--text); line-height: 1.45; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-mark { font-family: var(--mono); font-size: 15px; color: var(--text-4); flex: none; transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .faq-item[open] .faq-mark { transform: rotate(45deg); color: var(--accent); }
+  .faq-a { padding: 0 2px 20px; font-size: 14.5px; color: var(--text-2); }
+  .faq-a p { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .faq-mark { transition: none; } }
+  code { font-family: var(--mono); font-size: 12.5px; color: var(--code-text); background: var(--surface); border: 1px solid var(--border-code); border-radius: 5px; padding: 1px 6px; }
+  .code-card { background: var(--surface); border: 1px solid var(--border-code); border-radius: 12px; overflow: hidden; margin: 18px 0; }
+  .code-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--hairline); }
+  .code-head .file { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+  pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--code-text); }
+  pre .k { color: var(--accent); }
+  pre .s { color: var(--blue); }
+</style>
+<link rel="stylesheet" href="/assets/analytics.css" />
+<script src="/assets/analytics.js" defer></script>
+</head><body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="22" height="22" /><span>J-Bot <span>Review</span></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/guides">Guides</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn" href="/#setup">Add to your repo</a>
+    </nav>
+  </div>
+</header>
+<main><article>
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / Vercel Token Pass</p>
+<p class="topic">Engineering notes · Experiment</p>
+<h1>Vercel Token Pass for AI code review, and why we stayed on OpenCode</h1>
+<p class="updated">By <a href="/about">PGUP AI</a> · Published December 27, 2026</p>
+
+<p class="lede">J-Bot Review can now review pull requests on Vercel Token Pass, a $5-a-month plan for open-weight models on Vercel’s AI Gateway. While adding it, we tested whether to build a second review engine on Vercel’s AI SDK. We ran both engines on the same pull request and got a tie, so we kept OpenCode.</p>
+
+<h2 id="key-results">Key results</h2>
+<ul>
+<li>OpenCode finished the review in 241 seconds. The AI SDK engine took 277.</li>
+<li>The AI SDK was faster on raw speed, 278 tokens a second against 247. It also made more model calls and wrote more tokens, so the review took longer.</li>
+<li>OpenCode found 1 of 7 known issues and the AI SDK engine found 2. With one run each, that isn’t a real difference.</li>
+<li>Token Pass works through OpenCode’s built-in Vercel provider. It didn’t need a new engine.</li>
+</ul>
+
+<nav class="contents" aria-label="Article contents">
+<b>In this article</b>
+<ul>
+<li><a href="#token-pass">What Token Pass is</a></li>
+<li><a href="#setup">Set it up</a></li>
+<li><a href="#test">Testing the AI SDK against OpenCode</a></li>
+<li><a href="#decision">Why we stayed on OpenCode</a></li>
+<li><a href="#shipping">What we shipped</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</nav>
+
+<h2 id="token-pass">What Token Pass is</h2>
+<p><a href="https://vercel.com/docs/ai-gateway/token-pass" target="_blank" rel="noopener noreferrer">Token Pass</a> is a prepaid monthly allowance for a short list of open-weight models. You use it with an AI Gateway API key, so in J-Bot it sits with the gateways, not with the CLI subscriptions. These are Vercel’s terms as of December 27, 2026:</p>
+<p class="table-hint">Scroll the table horizontally to see every column.</p>
+<div class="tbl-wrap" role="region" aria-label="Vercel Token Pass plans" tabindex="0"><table><thead><tr><th scope="col">Term</th><th scope="col">Token Pass</th><th scope="col">Token Pass Plus</th></tr></thead><tbody><tr><th scope="row">Price</th><td>$5 per team per month</td><td>$20 per team per month</td></tr><tr><th scope="row">List-price usage it covers</th><td>Up to $100, depending on the model</td><td>Up to $200, depending on the model</td></tr><tr><th scope="row">DeepSeek V4.1 Flash usage</th><td>$50 at the off-peak rate</td><td>$100 at the off-peak rate</td></tr><tr><th scope="row">5-hour limit</th><td>20% of the monthly allowance</td><td>None</td></tr><tr><th scope="row">Unused allowance</th><td>Doesn’t roll over</td><td>Doesn’t roll over</td></tr></tbody></table></div>
+<p>The covered models are DeepSeek V4.1 Flash and its 1017 and 1214 versions, GLM 5.3, GLM 5.3 Flash, GLM 5.4, Kimi K3, Kimi K3.1 Pro and Amazon Ergo 1.0. Vercel says these requests have zero data retention and aren’t used for training. Our test below covers only DeepSeek V4.1 Flash.</p>
+
+<h2 id="setup">Set it up</h2>
+<p>Subscribe on Vercel, then create a key that can only use Token Pass:</p>
+<div class="code-card">
+<div class="code-head"><span class="file">Terminal</span></div>
+<pre>vercel ai-gateway api-keys create --name jbot-review --token-pass</pre>
+</div>
+<p>Save the key as the repository secret <code>AI_GATEWAY_API_KEY</code>, and use this review step in your workflow:</p>
+<div class="code-card">
+<div class="code-head"><span class="file">.github/workflows/jbot-review.yml · review step</span></div>
+<pre>- <span class="k">uses</span>: <span class="s">pgup-ai/jbot-review-action@v0</span>
+  <span class="k">with</span>:
+    <span class="k">model</span>: vercel/deepseek/deepseek-v4.1-flash-1214
+    <span class="k">ai-gateway-api-key</span>: ${{ secrets.AI_GATEWAY_API_KEY }}
+    <span class="k">github-token</span>: ${{ secrets.GITHUB_TOKEN }}</pre>
+</div>
+<p>The <code>--token-pass</code> flag matters. When the allowance runs out, a Token Pass key returns an error. A standard key keeps going on your paid AI Gateway credits, and may use another host with different data terms. The full workflow file is on the <a href="/#setup">homepage</a>.</p>
+
+<h2 id="test">Testing the AI SDK against OpenCode</h2>
+<p>J-Bot runs its reviews on the <a href="https://opencode.ai">OpenCode</a> server. OpenCode runs the loop that lets the model read files, search and report findings. Vercel’s <a href="https://ai-sdk.dev">AI SDK</a> gives you the parts to write that loop yourself. We wrote a test engine on it to see if a direct path to the gateway would be faster or find more.</p>
+<p>On December 27, 2026 we ran both engines at the same time on one pull request from a private codebase. Both used <code>deepseek/deepseek-v4.1-flash-1214</code> at low effort. The pull request had 7 known issues.</p>
+<p class="table-hint">Scroll the table horizontally to see every column.</p>
+<div class="tbl-wrap" role="region" aria-label="OpenCode and the AI SDK engine on the same pull request" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">OpenCode 2.3.2</th><th scope="col">AI SDK 7.1.21 (test engine)</th></tr></thead><tbody><tr><th scope="row">Raw speed, median of 4 calls</th><td>247 tokens/s, 0.28 s to first token</td><td>278 tokens/s, 0.35 s to first token</td></tr><tr><th scope="row">Review time</th><td>241 s</td><td>277 s</td></tr><tr><th scope="row">Speed during the review</th><td>158 tokens/s</td><td>174 tokens/s</td></tr><tr><th scope="row">Output and reasoning tokens</th><td>80k</td><td>97k</td></tr><tr><th scope="row">Model calls</th><td>34</td><td>43</td></tr><tr><th scope="row">Input read from cache</th><td>73%</td><td>85%</td></tr><tr><th scope="row">Findings posted</th><td>5</td><td>3</td></tr><tr><th scope="row">Known issues found, of 7</th><td>1</td><td>2</td></tr></tbody></table></div>
+<p>The AI SDK engine generated tokens about 10% faster during the review. It also made 9 more model calls and wrote about 21% more tokens, so it finished 36 seconds later. It reused more cached input, and it posted fewer findings but matched one more known issue.</p>
+
+<h2 id="decision">Why we stayed on OpenCode</h2>
+<p>This is a tie. The same review can vary by more than these gaps from one run to the next. In our <a href="/guides/opencode-vs-deepseek-harness-code-review">DeepSeek Harness test</a>, repeat runs of one setup differed by about 30% in time and by a couple of issues.</p>
+<p>A second engine also has a standing cost. We would have to build and maintain our own tool loop, permissions, retries and usage tracking, and test every change twice. A tie doesn’t pay for that. OpenCode already has a Vercel provider, so we could add Token Pass without a new engine.</p>
+
+<h2 id="shipping">What we shipped</h2>
+<ul>
+<li><b>A <code>vercel</code> provider.</b> Set <code>model</code> to <code>vercel/&lt;vendor&gt;/&lt;model&gt;</code> and pass <code>ai-gateway-api-key</code>. It runs through OpenCode, and prompt caching is on.</li>
+<li><b>Model pools that move on.</b> If the allowance is used up, a pool moves to an entry from another provider. If a model isn’t in the plan, the pool tries the next model. The 5-hour limit gets the normal rate-limit handling.</li>
+<li><b>Effort set per model.</b> DeepSeek V4.1 Flash runs at low effort and GLM 5.3 at high, unless you change it with <code>model-options</code>.</li>
+</ul>
+<p>The AI SDK engine was a test. It isn’t in J-Bot Review.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>This is one pull request with one run per engine. It can’t show a small difference in speed or quality.</li>
+<li>The engines called different gateway endpoints. OpenCode used the OpenAI-compatible <code>/v1</code>, and the AI SDK used its own <code>/v4/ai</code>. Some of the speed gap may come from that.</li>
+<li>The test used OpenCode 2.3.2. J-Bot pinned 2.5.0 at the time, so the shipped version may behave differently.</li>
+<li>Known issues are problems already identified on the pull request. A real finding outside that list doesn’t count.</li>
+<li>We haven’t measured how many reviews a $5 allowance covers.</li>
+</ul>
+<p>For how we measure review quality, see <a href="/guides/evaluate-ai-code-review">how to evaluate AI code review</a>. For other ways to run this model, see the <a href="/guides/deepseek-v4-1-flash-code-review-github-actions">DeepSeek V4.1 Flash guide</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details class="faq-item" open>
+  <summary>Can I use Vercel Token Pass for AI code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
+  <div class="faq-a"><p>Yes. Create an AI Gateway key that is limited to Token Pass, save it as the repository secret <code>AI_GATEWAY_API_KEY</code>, and set J-Bot Review’s model to <code>vercel/deepseek/deepseek-v4.1-flash-1214</code>. Vercel says Token Pass works with any agent or app connected to AI Gateway.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How much does Vercel Token Pass cost?<span class="faq-mark" aria-hidden="true">+</span></summary>
+  <div class="faq-a"><p>Token Pass is $5 per team per month and Token Pass Plus is $20, as of December 27, 2026. Vercel says the $5 plan covers up to $100 of list-price usage depending on the model. For DeepSeek V4.1 Flash it lists $50 at the off-peak rate. J-Bot Review adds no charge of its own.</p></div>
+</details>
+<details class="faq-item">
+  <summary>What happens when the Token Pass allowance runs out?<span class="faq-mark" aria-hidden="true">+</span></summary>
+  <div class="faq-a"><p>A key limited to Token Pass stops working until the allowance resets. A standard AI Gateway key switches to your paid credits and can use other hosts. In a J-Bot model pool, a used-up allowance moves the review to an entry from another provider.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Is Vercel’s AI SDK better than OpenCode for code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
+  <div class="faq-a"><p>Our test doesn’t show that. On one pull request, OpenCode finished in 241 seconds and found 1 of 7 known issues. A test engine on the AI SDK took 277 seconds and found 2. One run each can’t separate them.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Does Token Pass keep my code?<span class="faq-mark" aria-hidden="true">+</span></summary>
+  <div class="faq-a"><p>Vercel says no: Token Pass requests have zero data retention and aren’t used for training. If a standard key falls back to another host, that promise doesn’t carry over unless your team turns on zero data retention for the whole gateway.</p></div>
+</details>
+
+</article></main>
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 PGUP AI · J-Bot Review · Open source</span>
+    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/pgup-ai/jbot-review" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </div>
+</footer>
+</body></html>

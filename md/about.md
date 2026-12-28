@@ -10,7 +10,7 @@ PGUP AI is a small independent software project based in Canada. It publishes it
 
 ## Why it exists
 
-Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on **your** runner, reading your checkout read-only. The only place your diff goes is the model provider whose key you configured, under your own account and its retention terms.
+Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on **your** runner, reading your checkout read-only. The only place your code goes is the model provider whose key you configured, under your own account and its retention terms.
 
 That has a practical consequence for cost. The action adds no charge of its own — you pay your model provider, or nothing at all if you use a provider's free model route or reuse a coding-agent subscription you already hold, plus your normal CI minutes.
 
@@ -18,7 +18,7 @@ That has a practical consequence for cost. The action adds no charge of its own 
 
 - **One workflow file, one secret.** The standard path is a single YAML file in `.github/workflows` plus one repository secret.
 - **Bring your own model.** More than 30 backends are supported: direct model APIs and gateways, coding-agent CLI subscriptions, or any OpenAI-compatible endpoint you run yourself. You switch with one repository variable.
-- **Findings are verified before they post.** A second model re-checks every blocking finding; refuted findings are dropped and uncertain ones are demoted, so what lands on the pull request is signal rather than a wall of nits.
+- **Findings are verified before they post.** A separate session tries to disprove each finding. Refuted findings are dropped and unconfirmed ones are listed apart, so what lands on the pull request is signal rather than a wall of nits.
 - **It reads your house rules.** The reviewer discovers `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, and Cursor rules, and reviews against them.
 - **Least-privilege by default.** `contents: read`, with write scopes only for pull-request comments and reactions.
 

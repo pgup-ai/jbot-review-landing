@@ -160,14 +160,14 @@
   <p>PGUP AI is a small independent software project based in Canada. It publishes its work under the <a href="https://github.com/pgup-ai" target="_blank" rel="noopener noreferrer">pgup-ai</a> organisation on GitHub. J-Bot Review is the project's main public release: the Action that users install lives at <a href="https://github.com/pgup-ai/jbot-review-action" target="_blank" rel="noopener noreferrer">pgup-ai/jbot-review-action</a> and is listed on the <a href="https://github.com/marketplace/actions/j-bot-code-review" target="_blank" rel="noopener noreferrer">GitHub Actions Marketplace</a>. The code is MIT licensed, so you can read it, fork it, and run it without asking anyone.</p>
 
   <h2>Why it exists</h2>
-  <p>Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on <b>your</b> runner, reading your checkout read-only. The only place your diff goes is the model provider whose key you configured, under your own account and its retention terms.</p>
+  <p>Most AI code reviewers are hosted services. You pay per seat, and your diff leaves your infrastructure for a vendor's. J-Bot Review takes the opposite position: the reviewer is a container action that GitHub runs on <b>your</b> runner, reading your checkout read-only. The only place your code goes is the model provider whose key you configured, under your own account and its retention terms.</p>
   <p>That has a practical consequence for cost. The action adds no charge of its own — you pay your model provider, or nothing at all if you use a provider's free model route or reuse a coding-agent subscription you already hold, plus your normal CI minutes.</p>
 
   <h2>How it works</h2>
   <ul>
     <li><b>One workflow file, one secret.</b> The standard path is a single YAML file in <code>.github/workflows</code> plus one repository secret.</li>
     <li><b>Bring your own model.</b> More than 30 backends are supported: direct model APIs and gateways, coding-agent CLI subscriptions, or any OpenAI-compatible endpoint you run yourself. You switch with one repository variable.</li>
-    <li><b>Findings are verified before they post.</b> A second model re-checks every blocking finding; refuted findings are dropped and uncertain ones are demoted, so what lands on the pull request is signal rather than a wall of nits.</li>
+    <li><b>Findings are verified before they post.</b> A separate session tries to disprove each finding. Refuted findings are dropped and unconfirmed ones are listed apart, so what lands on the pull request is signal rather than a wall of nits.</li>
     <li><b>It reads your house rules.</b> The reviewer discovers <code>AGENTS.md</code>, <code>REVIEW.md</code>, <code>.coderabbit.yaml</code>, <code>greptile.json</code>, and Cursor rules, and reviews against them.</li>
     <li><b>Least-privilege by default.</b> <code>contents: read</code>, with write scopes only for pull-request comments and reactions.</li>
   </ul>

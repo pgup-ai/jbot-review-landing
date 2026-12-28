@@ -1,8 +1,8 @@
 # Poolside Laguna S 2.1 code review in GitHub Actions
 
-Updated July 22, 2026 · applies to pgup-ai/jbot-review-action v0
+Published July 22, 2026 · updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
-**Laguna S 2.1 can review pull requests through Poolside's first-party API, free during its limited-time preview.** J-Bot Review now has a direct `poolside` backend—no CLI or generic compatibility adapter required. The same model also has free OpenCode and OpenRouter routes.
+**Laguna S 2.1 can review pull requests through Poolside's first-party API, and models.dev still lists that API at $0 as of December 27, 2026.** J-Bot Review has a direct `poolside` backend, so you don't need a CLI. The free OpenCode and OpenRouter routes this page used to list have ended. For other $0 models, see [which free model to use](https://www.pgupai.com/guides/free-ai-models-code-review).
 
 > **Verified end to end**
 >
@@ -46,55 +46,42 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-## Three free routes, three model ids
+## One route left
 
-Laguna S 2.1 is free through all three routes today. Pick based on where you already manage keys; free windows, quotas, and context limits remain provider-controlled.
+On December 27, 2026, neither OpenCode nor OpenRouter listed Laguna S 2.1. If your workflow uses `laguna-s-2.1-free` or `poolside/laguna-s-2.1:free`, switch to the direct route or to another model. Check Poolside's current price before you depend on it.
 
-**Poolside** (Direct · verified)
+**Poolside** (Direct · tested July 22, 2026)
 
-`provider: poolside`
 `model: poolside/laguna-s-2.1`
 `poolside-api-key`
-
-**OpenCode**
-
-`provider: opencode`
-`model: laguna-s-2.1-free`
-`opencode-api-key`
-
-**OpenRouter**
-
-`provider: openrouter`
-`model: poolside/laguna-s-2.1:free`
-`openrouter-api-key`
 
 ## Why Laguna S 2.1 fits review work
 
 - **It is built for long-horizon coding.** Poolside describes S 2.1 as a 118B-parameter mixture-of-experts model with 8B active parameters and up to a 1M-token context window.
 - **It emphasizes persistence and verification.** The [launch report](https://www.poolside.ai/blog/introducing-laguna-s-2-1) focuses on longer sessions, tool use, backtracking, and finishing work instead of declaring victory early—the same behaviors a useful reviewer needs.
-- **The model is open-weight.** Poolside released the weights on launch day; the hosted routes above are the convenient CI path, while self-hosting remains possible outside this guide.
-- **J-Bot adds $0.** The Action is MIT-licensed, with no reviewer service and no per-seat fee. During the free preview, your remaining cost is normal GitHub Actions minutes.
+- **The model is open-weight.** Poolside released the weights on launch day; self-hosting remains possible outside this guide.
+- **J-Bot adds $0.** The Action is MIT-licensed, with no reviewer service and no per-seat fee. You pay the provider, if it charges, and normal GitHub Actions minutes.
 
 ## Where the diff goes
 
 - **Your runner stays in control.** The review session runs headless on your GitHub Actions runner with read-only repository access.
 - **Direct means direct.** With `provider: poolside`, the diff goes to Poolside's API on your own key. There is no J-Bot server or generic OpenCode gateway in that path.
 - **Fork PRs cannot read the key.** GitHub does not pass repository secrets to `pull_request` workflows from forks.
-- **Blocking findings are verified.** A second model session challenges each blocking finding before J-Bot posts it; nits are demoted.
+- **Findings are verified.** A separate session tries to disprove each finding before J-Bot posts it.
 
 ## FAQ
 
 ### Is direct Poolside Laguna S 2.1 free for PR review?
 
-Yes. As of 2026-07-22, Poolside's direct Laguna S 2.1 API is free in preview for a limited time. OpenCode and OpenRouter also expose free Laguna S 2.1 routes. Free availability and provider quotas can change; J-Bot adds no charge of its own.
+models.dev lists Poolside's direct API at $0 as of December 27, 2026. Poolside launched it as a limited-time preview, so check its current price. The free OpenCode and OpenRouter routes have ended. J-Bot adds no charge of its own.
 
 ### What provider, model, and secret does direct Poolside use?
 
 Set `provider: poolside`, `model: poolside/laguna-s-2.1`, and `poolside-api-key: ${{ secrets.POOLSIDE_API_KEY }}`. Laguna S 2.1 is the Poolside backend's default model, but pinning the model makes the workflow explicit.
 
-### Should I use Poolside, OpenCode, or OpenRouter for the free model?
+### Which route should I use for Laguna S 2.1?
 
-Use direct Poolside for the first-party route with `provider: poolside`. Use OpenCode with model `laguna-s-2.1-free` if you already have an OpenCode key, or OpenRouter with model `poolside/laguna-s-2.1:free` if you already route models there. All three are currently free, but quotas and availability belong to each provider.
+Use the direct Poolside API. As of December 27, 2026, OpenCode and OpenRouter no longer list Laguna S 2.1.
 
 ### Has the direct Poolside route been tested end to end?
 

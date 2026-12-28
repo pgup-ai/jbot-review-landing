@@ -1,4 +1,4 @@
-Bring your own model — $0 per seat, not ~~$40/mo~~
+Bring your own model — $0 per seat, $0 per review
 
 # Code review that runs inside your own CI.
 
@@ -21,7 +21,12 @@ An open-source agentic PR reviewer as a single GitHub Action. It runs on your ru
 ```yaml
 name: J-Bot Code Review
 on:
-  pull_request: { types: [opened, synchronize, reopened] }
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+concurrency:
+  group: jbot-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -29,13 +34,14 @@ permissions:
 
 jobs:
   review:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - uses: pgup-ai/jbot-review-action@v0
         with:
-          provider: ${{ vars.JBOT_REVIEW_PROVIDER || 'opencode' }}
+          model: ${{ vars.JBOT_REVIEW_MODEL || 'opencode/deepseek-v4.1-flash' }}
           opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -44,29 +50,27 @@ jobs:
 
 ### Model APIs & gateways
 
-OpenCode Zen (free models) · OpenCode Go · Claude · OpenAI · Gemini · DeepSeek · Z.ai · Qwen · Kimi (K3 · day one) · MiniMax · MiMo · Grok · Nvidia · OpenRouter · Poolside (direct API) · Fireworks · Cohere · Together · Baseten · Cerebras · Vercel · GMI Cloud · + more
+OpenCode Zen (free models) · OpenCode Go · Claude · OpenAI · Gemini · DeepSeek · Z.ai · Qwen · Kimi · MiniMax · MiMo · Grok · Nvidia · OpenRouter · Poolside (direct API) · Fireworks · Mistral · [Vercel AI Gateway (Token Pass)](https://www.pgupai.com/guides/vercel-token-pass-code-review) · TokenRouter · + more
 
 ### CLI subscriptions
 
-Codex · Cursor · Devin · Cline · Kilo · Grok Build · Command Code · Qoder
+Codex · Cursor · Devin · Cline · Kilo · Grok Build · Command Code · Qoder · DimAgent · Mistral Vibe
 
-### Custom endpoints (new)
+### Custom endpoints
 
 LiteLLM · vLLM · Ollama · + any OpenAI-compatible
 
-### Or start at $0 — free models
+### Or start at $0 — free models we’ve tested
 
-Muse Spark 1.3 · MiMo V2.6 Flash · Space Bunny · DeepSeek V4.1 Flash
+Muse Ember 1.1 · DeepSeek V4.1 Flash · MiMo V2.6 Flash
 
-**Muse Spark 1.3:** $0 contributor routes on OpenCode (`muse-spark-1.3-contributor-free`) and in Cline’s free tier. The contributor tier lets Meta train on your prompts and completions, so keep private code on a standard route such as Kilo or OpenRouter. [Exact model ids →](https://www.pgupai.com/guides/muse-spark-code-review-github-actions)
+**Muse Ember 1.1:** the fast option, not the most thorough. Our reviews took about 1 to 3.5 minutes. It tied DeepSeek V4.1 Flash in one test (5 of 23 known issues each) and trailed it in another (4 against 7 of 24). $0 on OpenCode (`opencode/muse-ember-1.1-free`), in some regions only. OpenCode says prompts aren’t used for training but are kept for 30 days.
 
-**MiMo V2.6 Flash:** $0 on OpenCode (`mimo-v2.6-flash-free`, 200K context) and in Cline’s free tier as of 2026-09-26. Open weights, but slow. Xiaomi fixed its repeated tool calls, but reviews still take 23 to 27 minutes because it reasons at length. [Setup and timings →](https://www.pgupai.com/guides/mimo-v2-6-flash-code-review-github-actions)
+**DeepSeek V4.1 Flash:** the thorough option. $0 on OpenCode (`opencode/deepseek-v4.1-flash-free`). One review on the free route took 344 seconds. OpenCode says the provider keeps no data and doesn’t train on it. [Compare routes →](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions)
 
-**Space Bunny:** $0 on OpenCode Zen (`space-bunny-free`), Kilo and OpenRouter (`stealth/space-bunny-alpha`), and Cline’s free tier as of 2026-09-26, and included in OpenCode Go and Command Code plans. The lab is anonymous. OpenRouter says the provider retains prompts but doesn’t train on them. [Setup →](https://www.pgupai.com/guides/space-bunny-code-review-github-actions)
+**MiMo V2.6 Flash:** $0 on OpenCode (`opencode/mimo-v2.6-flash-free`), but slow. Our reviews took 23 to 27 minutes. [Setup and timings →](https://www.pgupai.com/guides/mimo-v2-6-flash-code-review-github-actions)
 
-**DeepSeek V4.1 Flash:** $0 in Cline’s free tier (`cline-free/deepseek-v4.1-flash`), metered from $0.14 per million input tokens elsewhere. Thorough, but a review can take 6 to 20 minutes. [Compare routes →](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions)
-
-Free routes have daily quotas and change often. [Which free model to pick, and the limits you’ll hit →](https://www.pgupai.com/guides/free-ai-models-code-review)
+Checked December 27, 2026. OpenCode offers all three for a limited time, and free routes change often. Command Code plans include some free models too. [Which free model to pick →](https://www.pgupai.com/guides/free-ai-models-code-review)
 
 ACP gateway · private beta
 
@@ -82,7 +86,7 @@ See a real review
 
 ## Diff-anchored findings. Verified before they post.
 
-A second model checks every blocking finding first — so what lands on your PR is signal, not a wall of nits.
+A separate session tries to disprove each finding first — so what lands on your PR is signal, not a wall of nits.
 
 jbot-review bot · reviewed 2 files · 40s ago
 
@@ -106,7 +110,7 @@ jwt.sign(payload, SECRET, { algorithm: 'HS256' })
 
 Needs changes before approval 1 blocking · 2 nits demoted
 
-Full base…head diff, sharded for speed · nits demoted, false positives dropped
+Full base…head diff · refuted findings dropped, unconfirmed ones listed apart
 
 [See a real J-Bot review on a live pull request →](https://github.com/pgup-ai/jbot-review/pull/78#pullrequestreview-4619619627)
 
@@ -122,7 +126,7 @@ How it works
 
 ## One file of setup. Zero servers to run.
 
-A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. The diff goes only to the model you bring — never a third-party reviewer.
+A Docker container action. GitHub runs it on your runner, reviews your checkout read-only, and posts back. Your code goes only to the model you bring — never a third-party reviewer.
 
 01
 
@@ -144,7 +148,7 @@ contents: read · pull-requests: write
 
 ### Verified reviews post
 
-A second model verifies each blocking finding, then diff-anchored comments and a verdict land on the PR.
+A separate session tries to confirm or refute each finding, then diff-anchored comments and a verdict land on the PR.
 
 good to go from jbot-review
 
@@ -154,7 +158,7 @@ Features
 
 ### Your key, your runner
 
-Bring the gateway key or CLI credential as a repo secret. The diff goes only to the model you chose, on your own account.
+Bring the gateway key or CLI credential as a repo secret. Your code goes only to the model you chose, on your own account.
 
 ### No added J-Bot bill
 
@@ -162,7 +166,7 @@ Use a provider's free model route, reuse a CLI seat, or pick a provider model on
 
 ### Native to GitHub CI
 
-A standard container action in your own CI. No SaaS account and no third-party reviewer in the loop.
+A standard container action in your own CI, with smaller images that start faster. No SaaS account and no third-party reviewer in the loop.
 
 ### Tune depth and cost
 
@@ -172,9 +176,9 @@ Start with the defaults, then adjust shards, review passes, and finding verifica
 
 Discovers AGENTS.md, REVIEW.md, .coderabbit.yaml, greptile.json and Cursor rules, then reviews against them.
 
-### Checks current docs
+### Runs before you push
 
-When a PR touches an external API or SDK, Context7 verifies the change against live documentation.
+Clone the reviewer and run the same review on your local branch. It posts nothing and needs no GitHub token.
 
 Ownership & cost
 
@@ -184,11 +188,11 @@ Ownership & cost
 
 rented
 
-~$40 / mo · per seat
+From $1 / review, or $40 / seat
 
 Your code is uploaded to the reviewer’s own servers and model.
 
-Per-seat pricing that scales with your team, not your usage.
+A reviewer bill that grows with your team or your pull requests.
 
 Locked to the models the vendor chose for you.
 
@@ -200,7 +204,7 @@ owned
 
 $0 / seat · any team size
 
-Runs in your runner. The diff goes only to the model you pick, on your own key.
+Runs in your runner. Your code goes only to the model you pick, on your own key.
 
 Can be free with your provider’s free models, or reuse a CLI seat you already pay for.
 
@@ -230,7 +234,7 @@ FAQ
 
 ### Can I use my Claude, Codex, or Cursor subscription for automated code review?
 
-Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder: J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review) for per-CLI setup.
+Yes for Codex (a ChatGPT Plus/Pro seat), Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental): J-Bot Review drives those coding-agent CLIs inside your own GitHub Actions, so a seat you already pay for reviews every pull request. Claude runs through your own Anthropic API key or an OpenCode gateway instead — a Claude Pro/Max seat is not a supported CI credential today. See the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review) for per-CLI setup.
 
 ### Can J-Bot review a pull request without storing my agent credential in GitHub Actions?
 
@@ -246,7 +250,7 @@ The action itself is MIT-licensed open source and adds no per-seat or per-review
 
 ### Is J-Bot Review production-ready? What does v0.2.0 mean?
 
-It is ready to run on real pull requests, with one caveat: it is still a pre-1.0 project. `v0.2.0` was the first public Marketplace release, and the `@v0` tag receives ongoing v0 updates. J-Bot posts comment reviews and merge guidance; it does not approve, merge, or replace your branch protections. Keep human review in the loop while you tune it for your repositories.
+It is ready to run on real pull requests, with one caveat: it is still a pre-1.0 project. `v0.2.0` was the first public Marketplace release, and the `@v0` tag receives ongoing v0 updates. By default J-Bot posts comment reviews and merge guidance. It approves clean pull requests only if you turn on `auto-approve`, and it never merges or replaces your branch protections. Keep human review in the loop while you tune it for your repositories.
 
 ### What does an average J-Bot Review cost?
 
@@ -254,7 +258,7 @@ J-Bot itself costs $0. The model cost depends on the provider, model, diff size,
 
 ### Does J-Bot Review support monorepos and very large diffs?
 
-Yes. J-Bot reads repository-level guidance plus directory-scoped files such as `AGENTS.md` and `REVIEW.md`, so packages in a monorepo can carry their own rules. For large diffs, set `review-shards: 0` to split changed files across up to four parallel review sessions. Results are merged, and a failed main shard aborts the review instead of posting partial coverage as complete. Provider context and concurrency limits still apply.
+Yes. J-Bot reads repository-level guidance plus directory-scoped files such as `AGENTS.md` and `REVIEW.md`, so packages in a monorepo can carry their own rules. Large diffs are split into several review pages automatically, and `review-shards: 0` also scales the parallel groups with diff size, up to four. Results are merged. If the main review runs out of time, J-Bot posts what it finished, lists what it did not cover, and fails the job by default. Provider context and concurrency limits still apply.
 
 ### Does J-Bot Review support GitLab or Bitbucket?
 
@@ -262,7 +266,7 @@ Not today. The packaged integration is GitHub-only because it runs in GitHub Act
 
 ### Does my code get uploaded to a third-party service?
 
-Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout never leaves your runner. What does leave is the diff, sent only to the model provider you configure, on your own key.
+Run as the Action, there is no J-Bot server and no hosted reviewer in the loop, and the checkout stays on your runner. What does leave is the diff and the files the reviewer reads, sent only to the model provider you configure, on your own key.
 
 ### Is there a hosted or GitHub App version of J-Bot Review?
 
@@ -270,11 +274,11 @@ Currently in private beta. The GitHub App runs the same reviewer from a dashboar
 
 ### How is J-Bot Review different from CodeRabbit or Greptile?
 
-Hosted reviewers run your code through their own servers and charge per seat (about $40 per month). J-Bot Review is an open-source GitHub Action that runs in your CI with any model you choose, at $0 per seat. It also reads existing `.coderabbit.yaml` and `greptile.json` rule files, so switching keeps your house rules. Full comparisons: [CodeRabbit](https://www.pgupai.com/compare/coderabbit-alternative) · [Greptile](https://www.pgupai.com/compare/greptile-alternative) · [Qodo](https://www.pgupai.com/compare/qodo-alternative) · [Cubic](https://www.pgupai.com/compare/cubic-alternative).
+Hosted reviewers run your code through their own servers and charge per review or per seat. In December 2026, CodeRabbit reviews start at $1 each and Cubic starts at $40 per developer per month. J-Bot Review is an open-source GitHub Action that runs in your CI with any model you choose, at $0 per seat. It also reads existing `.coderabbit.yaml` and `greptile.json` rule files, so switching keeps your house rules. Full comparisons: [CodeRabbit](https://www.pgupai.com/compare/coderabbit-alternative) · [Greptile](https://www.pgupai.com/compare/greptile-alternative) · [Qodo](https://www.pgupai.com/compare/qodo-alternative) · [Cubic](https://www.pgupai.com/compare/cubic-alternative).
 
 ### Which models and providers does J-Bot Review support?
 
-30+ backends. Direct model APIs and gateways cover Poolside, OpenCode Zen free models, OpenCode Go, Claude, OpenAI, Gemini, DeepSeek, Grok, Qwen, Kimi, MiniMax, OpenRouter, Fireworks, Cohere, Together, and more. Poolside is a first-class direct API backend: set `provider: poolside` with `poolside-api-key`; it defaults to `poolside/laguna-s-2.1`, [verified end to end on a real code review](https://www.pgupai.com/guides/poolside-code-review-github-actions). CLI subscription backends cover Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, and Qoder. If your provider isn't listed, set `provider: openai-compatible` for a [LiteLLM proxy, self-hosted vLLM or Ollama server, or internal AI gateway](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions), with a base URL, API key, and explicit model.
+30+ backends. Model APIs and gateways cover OpenCode Zen and Go, Claude, OpenAI, Gemini, DeepSeek, Grok, Kimi, Z.ai, Mistral, MiMo, NVIDIA, Fireworks, [Poolside](https://www.pgupai.com/guides/poolside-code-review-github-actions), OpenRouter, [Vercel AI Gateway](https://www.pgupai.com/guides/vercel-token-pass-code-review), and TokenRouter. CLI subscriptions cover Codex, Cursor, Devin, Cline, Kilo, Command Code, Grok Build, Qoder, DimAgent, and Mistral Vibe (experimental). Set `model` to `provider/model`, such as `anthropic/claude-sonnet-4-6`, and pass that provider's key. If your provider isn't listed, use `openai-compatible/<model>` for a [LiteLLM proxy, self-hosted vLLM or Ollama server, or internal AI gateway](https://www.pgupai.com/guides/openai-compatible-code-review-github-actions), with a base URL and API key.
 
 ### Does it work with private repositories?
 
