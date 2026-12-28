@@ -15,7 +15,7 @@ Updated December 27, 2026 · pricing and features checked against greptile.com o
 | model choice | Managed by the vendor; your own LLM provider on self-hosted Enterprise | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder). Codex, Cursor and Kilo are for trusted pull requests only |
 | review volume | Credit-metered ($1 per credit) | No J-Bot cap — bounded by your model plan/quota and CI |
 | config files | `greptile.json` or a `.greptile/` folder, plus custom rules in the product | Reads `greptile.json`, `.coderabbit.yaml`, `AGENTS.md`, `REVIEW.md`, Cursor rules |
-| programs | Free for qualifying non-commercial open source; pre-Series A startups get 500 free credits a month for 6 months | Free for everyone — the action itself never bills |
+| programs | Free for qualifying non-commercial open source; pre-Series A startups with up to 20 employees and under $2M in yearly revenue get 500 free credits a month for 6 months | Free for everyone — the action itself never bills |
 | self-host | Enterprise plan (custom pricing, SSO/SAML) | Default mode — always on your infrastructure; fork/pin/audit freely |
 | source | Proprietary | Open source (MIT), on the [GitHub Marketplace](https://github.com/marketplace/actions/j-bot-code-review) |
 
