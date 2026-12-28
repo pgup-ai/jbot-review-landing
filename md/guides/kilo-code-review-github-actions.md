@@ -1,18 +1,18 @@
 # Kilo code review in GitHub Actions
 
-Updated July 4, 2026 · applies to pgup-ai/jbot-review-action v0
+Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
 **Kilo is the cheapest way to trial agentic PR review end to end.** J-Bot Review is an MIT-licensed GitHub Action, and its Kilo backend **defaults to a free gateway model** (`kilo/kilo-auto/free`). So after one `kilo auth login`, one repo secret, and one workflow file, the only cost left is CI minutes.
 
-> **Trial cheap, upgrade in place**
+> **Free models may log prompts**
 >
-> Start on the free default, and when you want a stronger reviewer, switch the backend with one repo variable — the same workflow file drives **Codex (ChatGPT Plus/Pro), Cursor, Devin, Cline, Command Code, Grok Build, and Qoder** seats: [CLI subscription code review →](https://www.pgupai.com/guides/cli-subscription-code-review)
+> Kilo says the upstream providers behind its free models may log prompts and use them to improve their services. Don't use the free default on sensitive code. For a stronger reviewer, name a paid Kilo model or pick another seat from the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review).
 
 ## Setup in three steps
 
 1. **Copy the credential.** Run `kilo auth login` locally, then save the whole contents of `~/.local/share/kilo/auth.json` as the repository secret `KILO_AUTH_CONTENT` (_Settings → Secrets and variables → Actions_).
 2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml`.
-3. **Open a pull request.** Kilo reviews the full base…head diff on your runner and posts review comments with a verdict; blocking findings are adversarially verified first, nits demoted.
+3. **Open a pull request.** Kilo reviews the pull request on your runner and posts review comments with a verdict.
 
 `.github/workflows/jbot-review.yml`
 
@@ -40,30 +40,29 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: pgup-ai/jbot-review-action@v0
         with:
-          provider: kilo                # defaults to kilo/kilo-auto/free
+          model: kilo/kilo-auto/free   # Kilo's free gateway model
           kilo-auth: ${{ secrets.KILO_AUTH_CONTENT }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ## What you get for $0
 
-- The same review the paid backends run: full base…head diff, read-only checkout access for context.
-- The verification pass still happens — blocking findings get re-checked before posting, nits get demoted. Free model doesn't mean unfiltered output.
+- The same review the paid backends run, with access to your checkout for context.
+- A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
 - Repo rules files are honored: `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, Cursor rules.
-- Context7 doc checks fire when a PR touches an external API or SDK.
 
 ## Cost & privacy
 
 - On the free default model, a review run costs nothing beyond CI minutes. Pin something stronger from your Kilo account whenever the free tier stops being enough.
-- Diffs go to the Kilo gateway on your account, and that's it — no reviewer service sits in between.
+- The diff and any code the CLI reads go to the Kilo gateway on your account, and from there to the model's provider.
 - The `auth.json` secret is the whole credential file. Actions secrets only, and GitHub keeps secrets away from fork PRs.
-- Doc-only PRs skip the model call.
+- **Trusted PRs only.** Kilo runs in its own read-only mode, but it inherits the job's environment, including the GitHub token and provider keys. Don't use it on pull requests from people you don't trust.
 
 ## FAQ
 
 ### Can I run agentic PR review completely free with Kilo?
 
-Close to it. J-Bot Review is an MIT-licensed action that adds no charge, and the Kilo backend defaults to the free `kilo/kilo-auto/free` gateway model — so the only cost is normal CI minutes (free on public repos, plan-included on private ones). That makes Kilo the cheapest way to trial the whole pipeline before pointing it at a stronger model or seat.
+Close to it. J-Bot Review is an MIT-licensed action that adds no charge, and the Kilo backend defaults to the free `kilo/kilo-auto/free` gateway model — so the only cost is normal CI minutes (free on public repos, plan-included on private ones). Kilo warns that upstream providers may log prompts sent to its free models and use them to improve their services, so do not use the free default on sensitive code.
 
 ### Where does the KILO_AUTH_CONTENT secret come from?
 
@@ -71,11 +70,11 @@ Run `kilo auth login` on your machine, then copy the whole contents of `~/.local
 
 ### Which models does Kilo use for reviews?
 
-By default the free `kilo/kilo-auto/free` gateway model. You can pin a different model your Kilo account can access with the `model` input, or switch the whole backend later with one repo variable — the workflow file stays the same.
+By default the free `kilo/kilo-auto/free` gateway model. You can name another model your Kilo account can access as `kilo/<model>`.
 
 ## Related
 
-- **Guide** — [Review PRs with a CLI subscription](https://www.pgupai.com/guides/cli-subscription-code-review): Codex, Cursor, Devin, Cline, Command Code, Grok Build, Qoder — the full per-CLI setup table.
+- **Guide** — [Review PRs with a CLI subscription](https://www.pgupai.com/guides/cli-subscription-code-review): Codex, Cursor, Devin, Command Code, Grok Build, Qoder — the full per-CLI setup table.
 - **Guide** — [Codex code review in GitHub Actions](https://www.pgupai.com/guides/codex-code-review-github-actions): Your ChatGPT Plus/Pro seat, step by step.
 - **Docs** — [Action reference](https://github.com/pgup-ai/jbot-review-action#readme): Every input, provider id, and tuning knob.
 

@@ -1,18 +1,18 @@
 # Cline code review in GitHub Actions
 
-Updated July 4, 2026 · applies to pgup-ai/jbot-review-action v0
+Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
-J-Bot Review runs Cline in your GitHub Actions runner to review pull requests. Use `cline-pass` for a Cline subscription or `cline` for pay-as-you-go credits. Setup takes a credential file and a workflow. J-Bot is MIT-licensed and adds no fee; your Cline usage and CI minutes are billed as usual.
+J-Bot Review runs Cline in your GitHub Actions runner to review pull requests. Use a `cline-pass/…` model for a Cline subscription or a `cline/…` model for credits. Setup takes a credential file and a workflow. J-Bot is MIT-licensed and adds no fee; your Cline usage and CI minutes are billed as usual.
 
-> **Using another CLI?**
+> **Ends January 15, 2027**
 >
-> For Codex, Cursor, Devin, Kilo, Command Code, Grok Build, or Qoder, see the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review).
+> [Cline is joining Replit](https://docs.cline.bot/joining-replit). New account sign-ups are closed, and ClinePass and Cline credits stop working on January 15, 2027. This setup needs one of them. To start fresh, pick another CLI from the [CLI subscription guide](https://www.pgupai.com/guides/cli-subscription-code-review).
 
 ## Setup in three steps
 
 1. **Copy the credential.** Run `cline auth` locally, then save the entire contents of `~/.cline/data/settings/providers.json` as the repository secret `CLINE_AUTH_JSON` (_Settings → Secrets and variables → Actions_).
-2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml` — pick `cline-pass` (subscription) or `cline` (pay-as-you-go).
-3. **Open a pull request.** Cline reviews the full diff on your runner without editing files. J-Bot checks the findings before posting review comments and a verdict.
+2. **Commit the workflow.** Add the file below as `.github/workflows/jbot-review.yml` — pick `cline-pass/default` (subscription) or `cline/default` (credits).
+3. **Open a pull request.** Cline reviews the pull request on your runner. J-Bot checks the findings before posting review comments and a verdict.
 
 `.github/workflows/jbot-review.yml`
 
@@ -40,38 +40,37 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: pgup-ai/jbot-review-action@v0
         with:
-          provider: cline-pass          # subscription; use `cline` for pay-as-you-go
+          model: cline-pass/default     # subscription; use cline/default for credits
           cline-auth: ${{ secrets.CLINE_AUTH_JSON }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ## What lands on the PR
 
-- The review covers the full diff between the merge base and PR head. Comments point to the relevant changed lines. Cline runs with `--plan --auto-approve false` to keep the review read-only.
-- Verification is on by default. J-Bot checks each finding and drops those the verifier refutes. If the verifier is unsure, the finding stays in the run diagnostics and isn't posted as a PR comment.
+- Comments point to the relevant changed lines. A first review covers the full diff; after a later push, J-Bot may review only the affected files.
+- A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
 - J-Bot reads review guidelines from your repo: `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, Cursor rules.
-- Context7 pulls current docs whenever the PR touches an external API or SDK.
+- **Trusted PRs only.** Cline runs in plan mode, but it approves every tool, including shell and writes. It also loads `.cline/hooks` and `.clinerules` from the checkout. Don't use it on pull requests from people you don't trust.
 
 ## Cost & privacy
 
 - Cline charges your subscription (`cline-pass`) or credit balance (`cline`). GitHub Actions usage is billed separately.
-- To choose a model, set `model` to `cline-pass/glm-5.2` or `cline/deepseek/deepseek-v4-flash`. Leave it unset to use the default for your billing mode.
+- To choose a model, set `model` to `cline-pass/glm-5.3` or `cline/deepseek/deepseek-v4.1-flash`.
 - J-Bot reads the auth token from `providers.json`. Store the file in an Actions secret. GitHub doesn't pass that secret to fork PRs in this workflow. Check your plan's terms for CI use.
-- J-Bot skips model calls for PRs that only change documentation.
 
 ## FAQ
 
 ### Can I use my Cline subscription for automated code review?
 
-Yes. Set `provider: cline-pass` to bill reviews through your Cline subscription. For pay-as-you-go credits, use `provider: cline`. Both run in your GitHub Actions runner and use the same credential file.
+Yes, until January 15, 2027, when ClinePass and Cline credits end. New Cline account sign-ups are already closed. Set `model: cline-pass/default` to use a subscription or `model: cline/default` to use credits. Both run on your GitHub Actions runner and use the same credential file.
 
 ### Where does the CLINE_AUTH_JSON secret come from?
 
 Run `cline auth` on your machine, then copy the entire contents of `~/.cline/data/settings/providers.json` into an Actions repository secret named `CLINE_AUTH_JSON`. Treat this file like a password.
 
-### What is the difference between provider: cline and cline-pass?
+### What is the difference between cline and cline-pass models?
 
-`cline` uses pay-as-you-go credits; `cline-pass` uses your subscription. Model names also differ: use `cline/<type>/<model>` (for example `cline/deepseek/deepseek-v4-flash`) or `cline-pass/<model>` (for example `cline-pass/glm-5.2`), or omit `model` to use each mode's default.
+`cline` uses your credits; `cline-pass` uses your subscription. Model names also differ: use `cline/<type>/<model>` (for example `cline/deepseek/deepseek-v4.1-flash`) or `cline-pass/<model>` (for example `cline-pass/glm-5.3`). `cline/default` and `cline-pass/default` use the default for each.
 
 ## Related
 
