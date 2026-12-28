@@ -124,7 +124,7 @@ For a free model that finishes in minutes, try Muse Ember 1.1. See [which free m
 ## Where the diff goes
 
 - **The free route is OpenCode’s service.** Open weights don’t make a hosted route private. OpenCode says the MiMo team is using the free period to collect feedback, so read its current terms before you send private code.
-- **Your runner stays in control.** On the OpenCode route the review session runs read-only on your GitHub Actions runner, and by default J-Bot sends the diff and the files it reads only to the provider you configure. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+- **Your runner stays in control.** On the OpenCode route the review session runs on your GitHub Actions runner, and by default J-Bot sends the diff and the files it reads only to the provider you configure. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Fork pull requests can’t read the key.** GitHub doesn’t pass repository secrets to `pull_request` workflows from forks.
 
 ## FAQ
