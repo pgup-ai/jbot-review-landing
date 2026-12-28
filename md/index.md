@@ -127,7 +127,7 @@ How it works
 
 ## One file of setup. Zero servers to run.
 
-A Docker container action. GitHub runs it on your runner, reviews your checkout, and posts back. The default engine, OpenCode, can run shell commands but blocks common ones that change files. Cline and Mistral Vibe approve every shell command, and several CLI backends are for [trusted pull requests only](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security). By default, your code goes only to the model you bring.
+A Docker container action. GitHub runs it on your runner, reviews your checkout, and posts back. The default engine, OpenCode, can run shell commands but blocks common ones that change files. Cline and Mistral Vibe approve every shell command, and several CLI backends are for [trusted pull requests only](https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security). By default, J-Bot sends your code only to the model you bring.
 
 01
 
@@ -159,7 +159,7 @@ Features
 
 ### Your key, your runner
 
-Bring the gateway key or CLI credential as a repo secret. By default, your code goes only to the model you chose, on your own account.
+Bring the gateway key or CLI credential as a repo secret. By default, J-Bot sends your code only to the model you chose, on your own account.
 
 ### No added J-Bot bill
 
@@ -205,7 +205,7 @@ owned
 
 $0 / seat · any team size
 
-Runs in your runner. By default, your code goes only to the model you pick, on your own key.
+Runs in your runner. By default, J-Bot sends your code only to the model you pick, on your own key.
 
 Can be free with your provider’s free models, or reuse a CLI seat you already pay for.
 
@@ -283,7 +283,7 @@ Hosted reviewers run your code through their own servers and charge per review o
 
 ### Does it work with private repositories?
 
-Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — `contents: read`, `pull-requests: write` — and by default your code leaves the runner only for the model you configured.
+Yes. It is a standard container action: if your repository runs GitHub Actions, it can run J-Bot Review. Default permissions are least-privilege — `contents: read`, `pull-requests: write` — and by default J-Bot sends your code only to the model you configured.
 
 ## Put it on your next pull request.
 
