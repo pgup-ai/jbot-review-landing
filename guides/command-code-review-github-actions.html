@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/command-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Command Code review in GitHub Actions — use your seat" />
-<meta property="og:description" content="One COMMANDCODE_ACCESS_KEY secret + one workflow file — Command Code reviews every PR in your own CI. Open-source action, $0 per seat added." />
+<meta property="og:description" content="One COMMANDCODE_ACCESS_KEY secret + one workflow file — Command Code reviews your PRs in your own CI. Open-source action, $0 per seat added." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-commandcode-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-commandcode-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Command Code review in GitHub Actions — use your seat" />
-<meta name="twitter:description" content="One COMMANDCODE_ACCESS_KEY secret + one workflow file — Command Code reviews every PR in your own CI. Open-source action, $0 per seat added." />
+<meta name="twitter:description" content="One COMMANDCODE_ACCESS_KEY secret + one workflow file — Command Code reviews your PRs in your own CI. Open-source action, $0 per seat added." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-commandcode-20260704.png" />
 
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
         {
           "@type": "Question",
           "name": "Can I use my Command Code subscription for automated code review?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews every pull request. commandcode/default uses your account's default model, or name one as commandcode/<model>. J-Bot itself adds no charge." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews your pull requests. commandcode/default uses your account's default model, or name one as commandcode/<model>. J-Bot itself adds no charge." }
         },
         {
           "@type": "Question",
@@ -208,7 +208,7 @@
   <h1>Command Code review in GitHub Actions</h1>
   <p class="updated">Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0</p>
 
-  <p class="lede"><b>Command Code might be the fastest of the CLI seats to wire up:</b> the <code>user_…</code> access key you already have goes into one repo secret, one workflow file gets committed, and that's the install. From there, J-Bot Review — an MIT-licensed GitHub Action — has Command Code reviewing every PR on your runner, at <b>no cost beyond your existing plan</b>.</p>
+  <p class="lede"><b>Command Code might be the fastest of the CLI seats to wire up:</b> the <code>user_…</code> access key you already have goes into one repo secret, one workflow file gets committed, and that's the install. From there, J-Bot Review — an MIT-licensed GitHub Action — has Command Code reviewing your PRs on your runner, at <b>no cost beyond your existing plan</b>.</p>
 
   <div class="callout">
     <span class="tag">Other seats</span>
@@ -262,14 +262,14 @@
   <h2 id="cost-privacy">Cost &amp; privacy</h2>
   <ul>
     <li>Reviews run on the Command Code plan you already pay for, plus CI minutes. Nothing else.</li>
-    <li>Your diff and any code the CLI reads go to Command Code's backend on your account; there's no reviewer service in between.</li>
+    <li>By default, your diff and any code the CLI reads go only to Command Code's backend on your account; there's no reviewer service in between. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li>The secret is the key value, not the whole <code>auth.json</code> — and it's a password-equivalent, so Actions secrets only. GitHub locks fork PRs out of secrets automatically.</li>
   </ul>
 
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Can I use my Command Code subscription for automated code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews every pull request. <code>commandcode/default</code> uses your account's default model, or name one as <code>commandcode/&lt;model&gt;</code>. J-Bot itself adds no charge.</p></div>
+    <div class="faq-a"><p>Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews your pull requests. <code>commandcode/default</code> uses your account's default model, or name one as <code>commandcode/&lt;model&gt;</code>. J-Bot itself adds no charge.</p></div>
   </details>
   <details class="faq-item">
     <summary>Where does the COMMANDCODE_ACCESS_KEY secret come from?<span class="faq-mark" aria-hidden="true">+</span></summary>

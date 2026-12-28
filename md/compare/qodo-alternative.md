@@ -8,9 +8,9 @@ Updated December 27, 2026 · pricing and features checked against qodo.ai on thi
 
 |  | Qodo | J-Bot Review |
 | --- | --- | --- |
-| price | Pro Team: from $30/mo for 2,000 pooled credits, about 19 PR reviews; no seat fee; extra credits at the same $0.015. 14-day unlimited trial; no permanent free tier; free for qualified open-source projects; Enterprise pricing is custom | $0 per seat, MIT license, no credits — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for) plus CI minutes |
+| price | Pro Team: from $30/mo for 2,000 pooled credits, about 19 PR reviews; no seat fee; extra credits at the same $0.015. 14-day unlimited trial; no permanent free tier; free for qualified open-source projects; Enterprise pricing is custom | $0 per seat, MIT license, no credits — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for, if its terms allow CI use) plus CI minutes |
 | where it runs | Hosted platform with Git integrations; on-premises on Enterprise | Your GitHub Actions runner, as a container action |
-| code path | Your code is processed by their platform and the models it operates | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the model you configure, on your own key |
+| code path | Your code is processed by their platform and the models it operates | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host |
 | model choice | Vendor-managed; your own keys on Enterprise | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder) |
 | review volume | Credit-metered ($0.015 per credit, pooled) | No J-Bot cap — bounded by your model plan/quota and CI |
 | rules | Hosted review standards | Reads `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, Cursor rules from your repo |
@@ -31,7 +31,7 @@ Qodo started [PR-Agent](https://github.com/The-PR-Agent/pr-agent) and donated it
 
 ## When J-Bot Review is the better choice
 
-- **Your code can't go through a hosted platform.** The review runs on your runner. By default, the diff and any code the reviewer opens go only to the model you chose, on your own account. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+- **Your code can't go through a hosted platform.** The review runs on your runner. By default, the diff and any code the reviewer opens go only to the provider you chose, on your own account. A gateway passes them on to the model's host. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Credit metering doesn't fit.** No credits, no per-seat fee — cost is whatever your model plan costs, and can be $0 on free models or an existing CLI seat.
 - **You want to pick the model** and change it whenever you like.
 - **You want the product itself open.** The action you run is the MIT-licensed artifact — read, pin, fork.
@@ -44,7 +44,7 @@ Qodo started [PR-Agent](https://github.com/The-PR-Agent/pr-agent) and donated it
 
 ### How does J-Bot Review's pricing compare to Qodo's?
 
-Qodo's Pro Team plan sells pooled credits, from $30 a month for 2,000 credits. Qodo estimates that as about 19 PR reviews, or $1.55 each on average. There is no per-seat fee, extra credits cost the same $0.015 up to a cap you set, and there is a 14-day unlimited trial but no permanent free tier. Qualified open-source projects can apply for free access. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credits — you pay only the model you bring, which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for, plus normal CI minutes.
+Qodo's Pro Team plan sells pooled credits, from $30 a month for 2,000 credits. Qodo estimates that as about 19 PR reviews, or $1.55 each on average. There is no per-seat fee, extra credits cost the same $0.015 up to a cap you set, and there is a 14-day unlimited trial but no permanent free tier. Qualified open-source projects can apply for free access. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credits — you pay only the model you bring, which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for, if its terms allow CI use, plus normal CI minutes.
 
 ### Isn't PR-Agent already the open-source Qodo alternative?
 

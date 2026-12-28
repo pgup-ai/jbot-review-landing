@@ -54,7 +54,7 @@ jobs:
 ## Cost, privacy & what the session can't do
 
 - **$0 added by J-Bot** — MIT-licensed action, no reviewer SaaS, no per-seat bill. Reviews run against your Grok account (or your xAI key), plus normal CI minutes.
-- **No new data recipient by default:** the diff goes to xAI under your own account — the same vendor your Grok chats already reach. No reviewer service sits in between.
+- **No new data recipient by default:** the diff goes to xAI under your own account — the same vendor your Grok chats already reach. No reviewer service sits in between. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Headless, with no tools:** edits, shell, MCP, web access, memory, and subagents are all disabled for the review session.
 - **Hermetic workspace:** Grok Build receives the review prompt in an empty temporary directory, so repository Grok config, plugins, and hooks never run.
 - **No checkout access:** the diff is embedded in the prompt, so Grok Build can't open other files in your repo. J-Bot splits a large diff into pages.

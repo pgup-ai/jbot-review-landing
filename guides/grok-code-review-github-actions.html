@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/grok-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Grok Build code review in GitHub Actions" />
-<meta property="og:description" content="grok login --device-auth once, one secret, one workflow file — Grok Build reviews every PR in your own CI, on the Grok account you already have." />
+<meta property="og:description" content="grok login --device-auth once, one secret, one workflow file — Grok Build reviews your PRs in your own CI, on the Grok account you already have." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-grok-20260710.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-grok-20260710.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Grok Build code review in GitHub Actions" />
-<meta name="twitter:description" content="grok login --device-auth once, one secret, one workflow file — Grok Build reviews every PR in your own CI, on the Grok account you already have." />
+<meta name="twitter:description" content="grok login --device-auth once, one secret, one workflow file — Grok Build reviews your PRs in your own CI, on the Grok account you already have." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-grok-20260710.png" />
 
 <script type="application/ld+json">
@@ -262,7 +262,7 @@
   <h2 id="isolation">Cost, privacy &amp; what the session can't do</h2>
   <ul>
     <li><b>$0 added by J-Bot</b> — MIT-licensed action, no reviewer SaaS, no per-seat bill. Reviews run against your Grok account (or your xAI key), plus normal CI minutes.</li>
-    <li><b>No new data recipient by default:</b> the diff goes to xAI under your own account — the same vendor your Grok chats already reach. No reviewer service sits in between.</li>
+    <li><b>No new data recipient by default:</b> the diff goes to xAI under your own account — the same vendor your Grok chats already reach. No reviewer service sits in between. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Headless, with no tools:</b> edits, shell, MCP, web access, memory, and subagents are all disabled for the review session.</li>
     <li><b>Hermetic workspace:</b> Grok Build receives the review prompt in an empty temporary directory, so repository Grok config, plugins, and hooks never run.</li>
     <li><b>No checkout access:</b> the diff is embedded in the prompt, so Grok Build can't open other files in your repo. J-Bot splits a large diff into pages.</li>

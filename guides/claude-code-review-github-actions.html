@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Claude code review in GitHub Actions — your key, your runner | J-Bot Review</title>
-<meta name="description" content="Set up Claude-powered pull-request review inside your own GitHub Actions: one workflow file, your ANTHROPIC_API_KEY, diff-anchored verified findings. Open-source action, $0 per seat added." />
+<meta name="description" content="Set up Claude-powered pull-request review inside your own GitHub Actions: one workflow file, your ANTHROPIC_API_KEY, findings checked before they post. Open-source action, $0 per seat added." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0a" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/claude-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Claude code review in GitHub Actions — your key, your runner" />
-<meta property="og:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews every PR in your own CI with diff-anchored, verified findings. Open-source action, $0 per seat added." />
+<meta property="og:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews your PRs in your own CI and checks findings before they post. Open-source action, $0 per seat added." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-claude-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-claude-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Claude code review in GitHub Actions — your key, your runner" />
-<meta name="twitter:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews every PR in your own CI with diff-anchored, verified findings. Open-source action, $0 per seat added." />
+<meta name="twitter:description" content="One workflow file + your ANTHROPIC_API_KEY: Claude reviews your PRs in your own CI and checks findings before they post. Open-source action, $0 per seat added." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-claude-20260704.png" />
 
 <script type="application/ld+json">
@@ -36,7 +36,7 @@
       "@type": "TechArticle",
       "@id": "https://www.pgupai.com/guides/claude-code-review-github-actions#article",
       "headline": "Claude code review in GitHub Actions — your key, your runner",
-      "description": "How to run Claude-powered pull-request review inside your own GitHub Actions with J-Bot Review: one workflow file, an ANTHROPIC_API_KEY secret, diff-anchored verified findings.",
+      "description": "How to run Claude-powered pull-request review inside your own GitHub Actions with J-Bot Review: one workflow file, an ANTHROPIC_API_KEY secret, findings checked before they post.",
       "url": "https://www.pgupai.com/guides/claude-code-review-github-actions",
       "image": "https://www.pgupai.com/assets/og-guide-claude-20260704.png",
       "datePublished": "2026-07-04",
@@ -268,7 +268,7 @@
   <ul>
     <li><b>You pay Anthropic only.</b> J-Bot adds no per-seat or per-review charge. The defaults are one review pass with prompt caching on.</li>
     <li><b>Effort is the biggest lever.</b> On Claude Haiku 5.5 one review cost $0.015 at low effort and $1.25 at max; <a href="/guides/claude-haiku-5-5-code-review-github-actions">the Haiku 5.5 benchmark</a> shows what each level found.</li>
-    <li><b>Data path:</b> only the diff and the context the agent requests reach the Anthropic API, under your own account and its retention terms. By default, no other service sees your code.</li>
+    <li><b>Data path:</b> only the diff and the context the agent requests reach the Anthropic API, under your own account and its retention terms. If you route Claude through an OpenCode gateway, that gateway sees them too. By default, no other service does. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Fork PRs:</b> on <code>pull_request</code> events GitHub strips secrets from fork PRs, so outside contributors can't spend your key.</li>
   </ul>
 

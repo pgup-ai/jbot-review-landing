@@ -54,7 +54,7 @@ jobs:
 ## Cost & privacy
 
 - On the free default model, a review run costs nothing beyond CI minutes. Pin something stronger from your Kilo account whenever the free tier stops being enough.
-- The diff and any code the CLI reads go to the Kilo gateway on your account, and from there to the model's provider.
+- By default, the diff and any code the CLI reads go to the Kilo gateway on your account, and from there to the model's provider. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - The `auth.json` secret is the whole credential file. Actions secrets only, and GitHub keeps secrets away from fork PRs.
 - **Trusted PRs only.** Kilo runs in its own read-only mode, but it inherits the job's environment, including the GitHub token and provider keys. Don't use it on pull requests from people you don't trust.
 

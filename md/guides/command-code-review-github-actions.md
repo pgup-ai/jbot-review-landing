@@ -2,7 +2,7 @@
 
 Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
-**Command Code might be the fastest of the CLI seats to wire up:** the `user_…` access key you already have goes into one repo secret, one workflow file gets committed, and that's the install. From there, J-Bot Review — an MIT-licensed GitHub Action — has Command Code reviewing every PR on your runner, at **no cost beyond your existing plan**.
+**Command Code might be the fastest of the CLI seats to wire up:** the `user_…` access key you already have goes into one repo secret, one workflow file gets committed, and that's the install. From there, J-Bot Review — an MIT-licensed GitHub Action — has Command Code reviewing your PRs on your runner, at **no cost beyond your existing plan**.
 
 > **Other seats**
 >
@@ -54,14 +54,14 @@ jobs:
 ## Cost & privacy
 
 - Reviews run on the Command Code plan you already pay for, plus CI minutes. Nothing else.
-- Your diff and any code the CLI reads go to Command Code's backend on your account; there's no reviewer service in between.
+- By default, your diff and any code the CLI reads go only to Command Code's backend on your account; there's no reviewer service in between. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - The secret is the key value, not the whole `auth.json` — and it's a password-equivalent, so Actions secrets only. GitHub locks fork PRs out of secrets automatically.
 
 ## FAQ
 
 ### Can I use my Command Code subscription for automated code review?
 
-Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews every pull request. `commandcode/default` uses your account's default model, or name one as `commandcode/<model>`. J-Bot itself adds no charge.
+Yes. J-Bot Review drives the Command Code CLI backend inside your own GitHub Actions, authenticated with your access key — so the seat you already pay for reviews your pull requests. `commandcode/default` uses your account's default model, or name one as `commandcode/<model>`. J-Bot itself adds no charge.
 
 ### Where does the COMMANDCODE_ACCESS_KEY secret come from?
 

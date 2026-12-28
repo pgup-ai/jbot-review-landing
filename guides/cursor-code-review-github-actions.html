@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/cursor-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Cursor code review in GitHub Actions — use your Cursor seat" />
-<meta property="og:description" content="One workflow file + a CURSOR_API_KEY secret: the Cursor CLI reviews every PR in your own CI. Open-source action, $0 per seat added." />
+<meta property="og:description" content="One workflow file + a CURSOR_API_KEY secret: the Cursor CLI reviews your PRs in your own CI. Open-source action, $0 per seat added." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-cursor-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-cursor-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Cursor code review in GitHub Actions — use your Cursor seat" />
-<meta name="twitter:description" content="One workflow file + a CURSOR_API_KEY secret: the Cursor CLI reviews every PR in your own CI. Open-source action, $0 per seat added." />
+<meta name="twitter:description" content="One workflow file + a CURSOR_API_KEY secret: the Cursor CLI reviews your PRs in your own CI. Open-source action, $0 per seat added." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-cursor-20260704.png" />
 
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
         {
           "@type": "Question",
           "name": "Can I use my Cursor subscription for automated code review?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. J-Bot Review drives the Cursor CLI (cursor-agent) inside your own GitHub Actions, authenticated with your personal API key — so the seat you already pay for reviews every pull request. cursor/default uses your account's default model, or name one as cursor/<model>. J-Bot itself adds no charge." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. J-Bot Review drives the Cursor CLI (cursor-agent) inside your own GitHub Actions, authenticated with your personal API key — so the seat you already pay for reviews your pull requests. cursor/default uses your account's default model, or name one as cursor/<model>. J-Bot itself adds no charge." }
         },
         {
           "@type": "Question",
@@ -81,7 +81,7 @@
         {
           "@type": "Question",
           "name": "Can Cursor modify my code from CI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. J-Bot runs the Cursor CLI in plan mode, and the workflow's only write scopes are PR comments and reactions (contents stays read-only). The CLI still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On pull_request events GitHub strips secrets from fork PRs." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. J-Bot runs the Cursor CLI in plan mode, and the workflow grants write access only to pull requests and issues, for comments and reactions; contents stays read-only. The CLI still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On pull_request events GitHub strips secrets from fork PRs." }
         }
       ]
     }
@@ -208,7 +208,7 @@
   <h1>Cursor code review in GitHub Actions</h1>
   <p class="updated">Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0</p>
 
-  <p class="lede"><b>Your Cursor subscription can double as a PR reviewer.</b> J-Bot Review is an MIT-licensed GitHub Action that runs the Cursor CLI inside your own CI. Setup is one personal API key and one workflow file; after that, every pull request gets checked findings on the changed lines. J-Bot adds <b>nothing to the bill</b>.</p>
+  <p class="lede"><b>Your Cursor subscription can double as a PR reviewer.</b> J-Bot Review is an MIT-licensed GitHub Action that runs the Cursor CLI inside your own CI. Setup is one personal API key and one workflow file; after that, every non-draft pull request gets checked findings on the changed lines. J-Bot adds <b>nothing to the bill</b>.</p>
 
   <div class="callout">
     <span class="tag">Cursor is now Grok Build</span>
@@ -262,7 +262,7 @@
   <h2 id="cost-privacy">Cost &amp; privacy</h2>
   <ul>
     <li>Reviews bill to the Cursor plan you already have. J-Bot charges nothing; CI minutes are the only extra.</li>
-    <li>The diff and any code the CLI reads go to Cursor's backend, the vendor your editor already uses. There's no reviewer service in the middle.</li>
+    <li>By default, the diff and any code the CLI reads go only to Cursor's backend, the vendor your editor already uses. There's no reviewer service in the middle. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><code>CURSOR_API_KEY</code> belongs in Actions secrets, not variables. GitHub strips secrets from fork PRs, so outside contributors can't spend your seat. Worth a skim of your plan's terms on CI use, too.</li>
     <li><b>Trusted PRs only.</b> The Cursor CLI runs in its own plan mode, but it inherits the job's environment, including the GitHub token and provider keys. Don't use it on pull requests from people you don't trust.</li>
   </ul>
@@ -270,7 +270,7 @@
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Can I use my Cursor subscription for automated code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Yes. J-Bot Review drives the Cursor CLI (<code>cursor-agent</code>) inside your own GitHub Actions, authenticated with your personal API key — so the seat you already pay for reviews every pull request. <code>cursor/default</code> uses your account's default model, or name one as <code>cursor/&lt;model&gt;</code>. J-Bot itself adds no charge.</p></div>
+    <div class="faq-a"><p>Yes. J-Bot Review drives the Cursor CLI (<code>cursor-agent</code>) inside your own GitHub Actions, authenticated with your personal API key — so the seat you already pay for reviews your pull requests. <code>cursor/default</code> uses your account's default model, or name one as <code>cursor/&lt;model&gt;</code>. J-Bot itself adds no charge.</p></div>
   </details>
   <details class="faq-item">
     <summary>Where does the CURSOR_API_KEY secret come from?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -278,7 +278,7 @@
   </details>
   <details class="faq-item">
     <summary>Can Cursor modify my code from CI?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>No. J-Bot runs the Cursor CLI in plan mode, and the workflow's only write scopes are PR comments and reactions (<code>contents</code> stays read-only). The CLI still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On <code>pull_request</code> events GitHub strips secrets from fork PRs.</p></div>
+    <div class="faq-a"><p>No. J-Bot runs the Cursor CLI in plan mode, and the workflow grants write access only to pull requests and issues, for comments and reactions; <code>contents</code> stays read-only. The CLI still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On <code>pull_request</code> events GitHub strips secrets from fork PRs.</p></div>
   </details>
 
   <h2>Related</h2>

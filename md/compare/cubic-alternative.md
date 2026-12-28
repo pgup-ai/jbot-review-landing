@@ -2,16 +2,16 @@
 
 Updated December 27, 2026 · pricing and features checked against cubic.dev on this date
 
-**J-Bot Review is an open-source (MIT) alternative to Cubic that runs inside your own GitHub Actions instead of a hosted service.** It reviews with a model you already pay for, comments on the changed lines after a separate session checks each finding, and adds **$0 per seat with no reviewed-line metering**. Cubic is a hosted reviewer that costs $40 to $200 per developer per month, with usage measured in reviewed lines.
+**J-Bot Review is an open-source (MIT) alternative to Cubic that runs inside your own GitHub Actions instead of a hosted service.** It reviews with a model you already pay for, comments on the changed lines after a separate session checks each finding, and adds **$0 per seat with no reviewed-line metering**. Cubic is a hosted reviewer with a small free plan and paid plans from $40 to $200 per developer per month, with usage measured in reviewed lines.
 
 ## Side by side
 
 |  | Cubic | J-Bot Review |
 | --- | --- | --- |
-| price | Team $40, Pro $99, Max $200 per developer/mo; 20% off billed annually. Free plan with 20 AI reviews per organization per month; 7-day trial | $0 per seat, MIT license — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for) plus CI minutes |
+| price | Team $40, Pro $99, Max $200 per developer/mo; 20% off billed annually. Free plan with 20 AI reviews per organization per month; 7-day trial | $0 per seat, MIT license — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for, if its terms allow CI use) plus CI minutes |
 | metering | 40,000, 80,000, or 160,000 reviewed lines per seat per month, pooled; Ultrareviews count 3×; $20 per 10,000 extra lines | None; the limits are your model plan and CI minutes |
 | where it runs | Cubic's hosted service | Your GitHub Actions runner, as a container action |
-| code path | Your code is processed by their service and the models it operates | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the model you configure, on your own key |
+| code path | Your code is processed by their service and the models it operates | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host |
 | model choice | Managed by the vendor | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder) |
 | beyond review | Analytics, issue-tracker integrations, auto-fix, codebase scans, AI wiki, PR inbox | PR review only: checked findings, your repo's own rules, and a `/jbot` re-review command |
 | config files | `cubic.yaml` and settings in the product | Reads `AGENTS.md`, `REVIEW.md`, `.coderabbit.yaml`, `greptile.json`, Cursor rules from your repo |
@@ -27,7 +27,7 @@ Numbers from [cubic.dev/pricing](https://www.cubic.dev/pricing) and [docs.cubic.
 
 ## When J-Bot Review is the better choice
 
-- **Your code can't go through a hosted service.** The review runs on your runner. By default, the diff and any code the reviewer opens go only to the model you chose, on your own account. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+- **Your code can't go through a hosted service.** The review runs on your runner. By default, the diff and any code the reviewer opens go only to the provider you chose, on your own account. A gateway passes them on to the model's host. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Line metering doesn't fit your PR volume.** No reviewed-line counters, no 3× surcharges for complex PRs — a big refactor costs whatever your model plan says it costs, which can be $0 on free models or an existing CLI seat.
 - **You want to pick the model** and change it whenever you like.
 - **You want to audit your reviewer.** MIT-licensed action you can read, pin, and fork.
@@ -40,7 +40,7 @@ Numbers from [cubic.dev/pricing](https://www.cubic.dev/pricing) and [docs.cubic.
 
 ### What does Cubic cost compared to J-Bot Review?
 
-Cubic charges per developer: Team is $40, Pro $99, and Max $200 a month, with 20% off for annual billing. Each seat includes 40,000, 80,000, or 160,000 reviewed lines a month, pooled across the team. Extra lines cost $20 per 10,000, and Ultrareviews count at 3× the standard rate. The free plan has 20 AI reviews per organization per month, and there is a 7-day trial. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no seats and no line metering: you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for) plus normal CI minutes.
+Cubic charges per developer: Team is $40, Pro $99, and Max $200 a month, with 20% off for annual billing. Each seat includes 40,000, 80,000, or 160,000 reviewed lines a month, pooled across the team. Extra lines cost $20 per 10,000, and Ultrareviews count at 3× the standard rate. The free plan has 20 AI reviews per organization per month, and there is a 7-day trial. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no seats and no line metering: you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for, if its terms allow CI use) plus normal CI minutes.
 
 ### Does J-Bot Review meter reviews or reviewed lines?
 

@@ -275,7 +275,7 @@
   <h2 id="privacy">Where the diff goes</h2>
   <ul>
     <li><b>Your runner.</b> The review session runs headless on your GitHub Actions runner with <code>contents: read</code>; write scopes exist only to post comments and reactions.</li>
-    <li><b>One recipient by default.</b> The diff and any code the reviewer reads go to the gateway you configured, here OpenCode, on your own key. The gateway can pass them on to the company hosting the model. There is no reviewer service in the loop.</li>
+    <li><b>One recipient by default.</b> The diff and any code the reviewer reads go to the gateway you configured, here OpenCode, on your own key. The gateway can pass them on to the company hosting the model. There is no reviewer service in the loop. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Fork PRs can't leak the key.</b> GitHub strips secrets from <code>pull_request</code> events on fork PRs, so outside contributors never see <code>OPENCODE_API_KEY</code>.</li>
     <li><b>Findings are checked before they post.</b> A separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.</li>
   </ul>

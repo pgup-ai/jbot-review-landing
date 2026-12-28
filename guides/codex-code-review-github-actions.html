@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/codex-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Codex code review in GitHub Actions — use your ChatGPT seat" />
-<meta property="og:description" content="The ChatGPT Plus/Pro seat you already pay for can review every PR in your own CI: codex login, one secret, one workflow file. Open source, $0 added." />
+<meta property="og:description" content="The ChatGPT Plus/Pro seat you already pay for can review your PRs in your own CI: codex login, one secret, one workflow file. Open source, $0 added." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-codex-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-codex-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Codex code review in GitHub Actions — use your ChatGPT seat" />
-<meta name="twitter:description" content="The ChatGPT Plus/Pro seat you already pay for can review every PR in your own CI: codex login, one secret, one workflow file. Open source, $0 added." />
+<meta name="twitter:description" content="The ChatGPT Plus/Pro seat you already pay for can review your PRs in your own CI: codex login, one secret, one workflow file. Open source, $0 added." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-codex-20260704.png" />
 
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
         {
           "@type": "Question",
           "name": "Can I use my ChatGPT Plus or Pro subscription for automated code review?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Codex authenticates with the credential your local codex login creates from a ChatGPT Plus/Pro account, and J-Bot Review drives that CLI inside your own GitHub Actions — so the seat you already pay for reviews every pull request. No API key and no per-token bill; J-Bot itself adds no charge." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Codex authenticates with the credential your local codex login creates from a ChatGPT Plus/Pro account, and J-Bot Review drives that CLI inside your own GitHub Actions — so the seat you already pay for reviews your pull requests. No API key and no per-token bill; J-Bot itself adds no charge." }
         },
         {
           "@type": "Question",
@@ -81,7 +81,7 @@
         {
           "@type": "Question",
           "name": "Can Codex modify my code from CI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. J-Bot runs Codex in its read-only mode, and the workflow's only write scopes are PR comments and reactions (contents stays read-only). Codex still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On pull_request events GitHub strips secrets from fork PRs." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. J-Bot runs Codex in its read-only mode, and the workflow grants write access only to pull requests and issues, for comments and reactions; contents stays read-only. Codex still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On pull_request events GitHub strips secrets from fork PRs." }
         },
         {
           "@type": "Question",
@@ -213,7 +213,7 @@
   <h1>Codex code review in GitHub Actions</h1>
   <p class="updated">Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0</p>
 
-  <p class="lede"><b>The ChatGPT Plus or Pro seat you already pay for can review your pull requests.</b> J-Bot Review — an open-source (MIT) GitHub Action — drives the Codex CLI inside your own GitHub Actions: run <code>codex login</code> once locally, save the credential as one repo secret, commit one workflow file. Every PR gets checked findings on the changed lines, with <b>no API key, no per-token bill, and $0 added</b> by J-Bot.</p>
+  <p class="lede"><b>The ChatGPT Plus or Pro seat you already pay for can review your pull requests.</b> J-Bot Review — an open-source (MIT) GitHub Action — drives the Codex CLI inside your own GitHub Actions: run <code>codex login</code> once locally, save the credential as one repo secret, commit one workflow file. Every non-draft PR gets checked findings on the changed lines, with <b>no API key, no per-token bill, and $0 added</b> by J-Bot.</p>
 
   <div class="callout">
     <span class="tag">This is the seat-reuse path</span>
@@ -267,7 +267,7 @@
   <h2 id="cost-privacy">Cost &amp; privacy</h2>
   <ul>
     <li><b>$0 beyond the seat.</b> Reviews consume your ChatGPT plan's Codex usage allowance — the same budget as your local Codex sessions — plus normal CI minutes. J-Bot adds no charge.</li>
-    <li><b>No new data recipient by default:</b> the diff and any code Codex reads go to OpenAI under your own account — the vendor your editor sessions already talk to. There is no third-party reviewer service in between.</li>
+    <li><b>No new data recipient by default:</b> the diff and any code Codex reads go to OpenAI under your own account — the vendor your editor sessions already talk to. There is no third-party reviewer service in between. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li><b>Credential hygiene:</b> <code>auth.json</code> is a password-equivalent. Keep it in GitHub Actions <b>secrets</b> (never variables), and check your plan's terms for CI/automation use. On <code>pull_request</code> events GitHub strips secrets from fork PRs.</li>
     <li><b>Trusted PRs only.</b> Codex runs in its own read-only mode, but it inherits the job's environment, including the GitHub token and provider keys. Don't use it on pull requests from people you don't trust.</li>
   </ul>
@@ -275,7 +275,7 @@
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Can I use my ChatGPT Plus or Pro subscription for automated code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Yes. Codex authenticates with the credential your local <code>codex login</code> creates from a ChatGPT Plus/Pro account, and J-Bot Review drives that CLI inside your own GitHub Actions — so the seat you already pay for reviews every pull request. No API key and no per-token bill; J-Bot itself adds no charge.</p></div>
+    <div class="faq-a"><p>Yes. Codex authenticates with the credential your local <code>codex login</code> creates from a ChatGPT Plus/Pro account, and J-Bot Review drives that CLI inside your own GitHub Actions — so the seat you already pay for reviews your pull requests. No API key and no per-token bill; J-Bot itself adds no charge.</p></div>
   </details>
   <details class="faq-item">
     <summary>Where does the CODEX_AUTH_JSON secret come from?<span class="faq-mark" aria-hidden="true">+</span></summary>
@@ -283,7 +283,7 @@
   </details>
   <details class="faq-item">
     <summary>Can Codex modify my code from CI?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>No. J-Bot runs Codex in its read-only mode, and the workflow's only write scopes are PR comments and reactions (<code>contents</code> stays read-only). Codex still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On <code>pull_request</code> events GitHub strips secrets from fork PRs.</p></div>
+    <div class="faq-a"><p>No. J-Bot runs Codex in its read-only mode, and the workflow grants write access only to pull requests and issues, for comments and reactions; <code>contents</code> stays read-only. Codex still inherits the job's environment, including its tokens, so use it only on pull requests from people you trust. On <code>pull_request</code> events GitHub strips secrets from fork PRs.</p></div>
   </details>
   <details class="faq-item">
     <summary>What does Codex code review cost per PR?<span class="faq-mark" aria-hidden="true">+</span></summary>

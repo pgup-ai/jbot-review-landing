@@ -103,7 +103,7 @@ If your provider is one J-Bot already knows natively — OpenRouter, Fireworks, 
 
 ### Do I need a CLI for the provider I want to use?
 
-No — that is the point of this path. J-Bot's CLI backends exist to reuse coding-agent subscriptions ([Codex, Cursor, Devin and friends](https://www.pgupai.com/guides/cli-subscription-code-review)). An `openai-compatible` model covers everything else: if the service publishes an OpenAI-compatible base URL and an API key, it can review pull requests with no CLI installed anywhere.
+No — that is the point of this path. J-Bot's CLI backends exist to reuse coding-agent subscriptions ([Codex, Cursor, Devin and friends](https://www.pgupai.com/guides/cli-subscription-code-review)). An `openai-compatible` model covers everything else: give J-Bot the service's OpenAI-compatible base URL, an API key, and the id of a model that supports tool calling. No CLI is installed anywhere.
 
 ### Why does the model need tool calling?
 

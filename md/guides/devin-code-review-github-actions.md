@@ -54,14 +54,14 @@ jobs:
 ## Cost & privacy
 
 - Reviews draw on the Devin plan you already pay for, plus CI minutes. You can also run a cheaper default reviewer and comment `/jbot --model=devin/glm-5.2` for a one-off Devin review. That needs the [full example workflow](https://github.com/pgup-ai/jbot-review-action#readme), which listens for comments.
-- The diff and any code Devin reads go to Devin's backend on your account.
+- By default, the diff and any code Devin reads go only to Devin's backend on your account. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - The `windsurf_api_key` is a password-equivalent, so Actions secrets only. Fork PRs never receive it, and your plan's terms on CI use are worth a look.
 
 ## FAQ
 
 ### Can I use my Devin subscription for automated code review?
 
-Yes. J-Bot Review drives the Devin CLI backend inside your own GitHub Actions, authenticated with the `windsurf_api_key` from your Devin account — so the seat you already pay for reviews every pull request. `devin/default` uses your account's default model, or name one as `devin/<model>`. J-Bot itself adds no charge.
+Yes. J-Bot Review drives the Devin CLI backend inside your own GitHub Actions, authenticated with the `windsurf_api_key` from your Devin account — so the seat you already pay for reviews your pull requests. `devin/default` uses your account's default model, or name one as `devin/<model>`. J-Bot itself adds no charge.
 
 ### Where does the DEVIN_WINDSURF_API_KEY secret come from?
 

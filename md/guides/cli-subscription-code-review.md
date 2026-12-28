@@ -2,7 +2,7 @@
 
 Updated December 27, 2026 · applies to pgup-ai/jbot-review-action v0
 
-**Yes — the coding-agent seat you already pay for can review your pull requests.** If you subscribe to **Codex (ChatGPT Plus/Pro), Cursor, Devin, Kilo, Command Code, Grok Build, or Qoder**, J-Bot Review — an open-source (MIT) GitHub Action — runs that CLI inside your own GitHub Actions and posts checked review comments on the changed lines of every PR. One workflow file, one repo secret, **$0 added** by J-Bot.
+**Yes — the coding-agent seat you already pay for can review your pull requests.** If you subscribe to **Codex (ChatGPT Plus/Pro), Cursor, Devin, Kilo, Command Code, Grok Build, or Qoder**, J-Bot Review — an open-source (MIT) GitHub Action — runs that CLI inside your own GitHub Actions and posts checked review comments on the changed lines of your PRs. One workflow file, one repo secret, **$0 added** by J-Bot. Existing Cline subscriptions and credits work until January 15, 2027.
 
 ## The base workflow (one file)
 
@@ -72,7 +72,7 @@ Each subscription maps to a `model` value plus one action input, fed from a repo
 >
 > Claude models are fully supported — through your own **Anthropic API key** (`model: anthropic/…`) or an OpenCode gateway. A Claude Pro/Max _subscription seat_ is not a supported CI credential today. Setup: [Claude code review in GitHub Actions →](https://www.pgupai.com/guides/claude-code-review-github-actions)
 
-## What you get on every PR
+## What you get on your PRs
 
 - **Comments on the changed lines,** posted as a normal review with a verdict.
 - **Checked before posting:** a separate session tries to confirm or refute each finding. Refuted findings are dropped, and unconfirmed ones are listed apart in the review summary.
@@ -82,7 +82,7 @@ Each subscription maps to a `model` value plus one action input, fed from a repo
 ## Cost & privacy
 
 - **$0 added by J-Bot** — MIT-licensed action, no reviewer SaaS account, no per-seat bill. You pay normal CI minutes.
-- **No new data recipient by default:** the diff and any code the CLI reads go only to its own backend under your account — the same vendor your editor already sends code to.
+- **No new data recipient by default:** the diff and any code the CLI reads go to its own backend under your account — the same vendor your editor already sends code to. Kilo's gateway also passes them to the model's provider.
 - **Tunable spend:** defaults are one review pass with verification on; raise `review-passes` for recall or set `min-severity` to trim output.
 
 ## FAQ
@@ -97,7 +97,7 @@ No. The action is MIT-licensed open source and adds no per-seat or per-review ch
 
 ### Is my code sent anywhere new?
 
-Not by default. The CLI runs on your runner, and the diff and any code the CLI reads go only to its own backend under your account — the same vendor your editor already sends code to. There is no third-party reviewer service in the loop. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+Not by default. The CLI runs on your runner, and the diff and any code the CLI reads go to its own backend under your account — the same vendor your editor already sends code to. Kilo's gateway also passes them to the model's provider. There is no third-party reviewer service in the loop. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 
 ### Can J-Bot use more than one backend on a pull request?
 

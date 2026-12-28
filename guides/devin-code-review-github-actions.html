@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/devin-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Devin code review in GitHub Actions — use your Devin seat" />
-<meta property="og:description" content="devin auth login once, one DEVIN_WINDSURF_API_KEY secret, one workflow file — Devin reviews every PR in your own CI. Open-source action, $0 per seat added." />
+<meta property="og:description" content="devin auth login once, one DEVIN_WINDSURF_API_KEY secret, one workflow file — Devin reviews your PRs in your own CI. Open-source action, $0 per seat added." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-devin-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-devin-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Devin code review in GitHub Actions — use your Devin seat" />
-<meta name="twitter:description" content="devin auth login once, one DEVIN_WINDSURF_API_KEY secret, one workflow file — Devin reviews every PR in your own CI. Open-source action, $0 per seat added." />
+<meta name="twitter:description" content="devin auth login once, one DEVIN_WINDSURF_API_KEY secret, one workflow file — Devin reviews your PRs in your own CI. Open-source action, $0 per seat added." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-devin-20260704.png" />
 
 <script type="application/ld+json">
@@ -71,7 +71,7 @@
         {
           "@type": "Question",
           "name": "Can I use my Devin subscription for automated code review?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. J-Bot Review drives the Devin CLI backend inside your own GitHub Actions, authenticated with the windsurf_api_key from your Devin account — so the seat you already pay for reviews every pull request. devin/default uses your account's default model, or name one as devin/<model>. J-Bot itself adds no charge." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. J-Bot Review drives the Devin CLI backend inside your own GitHub Actions, authenticated with the windsurf_api_key from your Devin account — so the seat you already pay for reviews your pull requests. devin/default uses your account's default model, or name one as devin/<model>. J-Bot itself adds no charge." }
         },
         {
           "@type": "Question",
@@ -262,14 +262,14 @@
   <h2 id="cost-privacy">Cost &amp; privacy</h2>
   <ul>
     <li>Reviews draw on the Devin plan you already pay for, plus CI minutes. You can also run a cheaper default reviewer and comment <code>/jbot --model=devin/glm-5.2</code> for a one-off Devin review. That needs the <a href="https://github.com/pgup-ai/jbot-review-action#readme" target="_blank" rel="noopener noreferrer">full example workflow</a>, which listens for comments.</li>
-    <li>The diff and any code Devin reads go to Devin's backend on your account.</li>
+    <li>By default, the diff and any code Devin reads go only to Devin's backend on your account. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li>The <code>windsurf_api_key</code> is a password-equivalent, so Actions secrets only. Fork PRs never receive it, and your plan's terms on CI use are worth a look.</li>
   </ul>
 
   <h2 id="faq">FAQ</h2>
   <details class="faq-item" open>
     <summary>Can I use my Devin subscription for automated code review?<span class="faq-mark" aria-hidden="true">+</span></summary>
-    <div class="faq-a"><p>Yes. J-Bot Review drives the Devin CLI backend inside your own GitHub Actions, authenticated with the <code>windsurf_api_key</code> from your Devin account — so the seat you already pay for reviews every pull request. <code>devin/default</code> uses your account's default model, or name one as <code>devin/&lt;model&gt;</code>. J-Bot itself adds no charge.</p></div>
+    <div class="faq-a"><p>Yes. J-Bot Review drives the Devin CLI backend inside your own GitHub Actions, authenticated with the <code>windsurf_api_key</code> from your Devin account — so the seat you already pay for reviews your pull requests. <code>devin/default</code> uses your account's default model, or name one as <code>devin/&lt;model&gt;</code>. J-Bot itself adds no charge.</p></div>
   </details>
   <details class="faq-item">
     <summary>Where does the DEVIN_WINDSURF_API_KEY secret come from?<span class="faq-mark" aria-hidden="true">+</span></summary>

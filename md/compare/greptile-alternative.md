@@ -6,11 +6,11 @@ Updated December 27, 2026 · pricing and features checked against greptile.com o
 
 ## Side by side
 
-|  | Greptile (Pro) | J-Bot Review |
+|  | Greptile | J-Bot Review |
 | --- | --- | --- |
-| price | Pro: $1 per credit, unlimited developers, no seat fee. Base review 1 credit, Plus 3, Apex 10; TREX adds 3. New accounts get 100 free credits for two weeks. Core: $100/mo for one developer with unlimited Lite reviews. Signing in with ChatGPT cuts eligible credit costs by 80% | $0 per seat, MIT license, no credits — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for) plus CI minutes |
+| price | Pro: $1 per credit, unlimited developers, no seat fee. Base review 1 credit, Plus 3, Apex 10; TREX adds 3. New accounts get 100 free credits for two weeks. Core: $100/mo for one developer with unlimited Lite reviews. Signing in with ChatGPT cuts eligible credit costs by 80% | $0 per seat, MIT license, no credits — you pay only your model provider (or $0 with OpenCode Zen free models / a CLI seat you already pay for, if its terms allow CI use) plus CI minutes |
 | where it runs | Greptile's cloud (self-host on Enterprise) | Your GitHub Actions runner, as a container action |
-| code path | Your repositories are indexed and processed on their servers | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the model you configure, on your own key |
+| code path | Your repositories are indexed and processed on their servers | Checkout on your own runner; by default, the diff and any code the reviewer opens go only to the provider you configure, under your own account. A gateway passes them on to the model's host |
 | codebase context | Precomputed full-repo index brought into each review | The reviewer reads the checkout at review time, plus your house rules |
 | model choice | Managed by the vendor; your own LLM provider on self-hosted Enterprise | 30+ backends: APIs and gateways (Claude, OpenAI, Gemini, DeepSeek…) or CLI seats (Codex, Cursor, Devin, Kilo, Command Code, Grok Build, Qoder) |
 | review volume | Credit-metered ($1 per credit) | No J-Bot cap — bounded by your model plan/quota and CI |
@@ -29,7 +29,7 @@ Numbers from [greptile.com/pricing](https://www.greptile.com/pricing), checked D
 
 ## When J-Bot Review is the better choice
 
-- **Your code can't be indexed on someone else's servers.** The review runs on your runner. By default, the diff and any code the reviewer opens go only to the model you chose, on your own account. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
+- **Your code can't be indexed on someone else's servers.** The review runs on your runner. By default, the diff and any code the reviewer opens go only to the provider you chose, on your own account. A gateway passes them on to the model's host. The opt-in `jev` preset also sends diffs and code excerpts to TypeSafe for ranking.
 - **Credit pricing doesn't fit.** Heavy PR volume costs whatever your model plan costs, and can be $0 on free models or an existing CLI seat.
 - **You want to pick the model** and change it whenever you like.
 - **You want to audit your reviewer.** MIT-licensed action you can read, pin, and fork.
@@ -42,7 +42,7 @@ Numbers from [greptile.com/pricing](https://www.greptile.com/pricing), checked D
 
 ### How does J-Bot Review's pricing compare to Greptile's credits?
 
-Greptile Pro has no seat fee and costs $1 per credit. A Base review uses 1 credit, Plus 3, and Apex 10; a TREX run adds 3. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credit system — you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for) plus normal CI minutes.
+Greptile Pro has no seat fee and costs $1 per credit. A Base review uses 1 credit, Plus 3, and Apex 10; a TREX run adds 3. Prices checked December 27, 2026. J-Bot Review is an MIT-licensed action with no per-seat fee and no credit system — you pay only the model you bring (which can be $0 with OpenCode Zen free models or a coding-CLI seat you already pay for, if its terms allow CI use) plus normal CI minutes.
 
 ### Does J-Bot Review understand my codebase like Greptile's index does?
 

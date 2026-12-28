@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://www.pgupai.com/guides/kilo-code-review-github-actions" />
 <meta property="og:site_name" content="J-Bot Review" />
 <meta property="og:title" content="Kilo code review in GitHub Actions — free gateway default" />
-<meta property="og:description" content="kilo auth login once, one secret, one workflow file — Kilo reviews every PR in your own CI, defaulting to its free gateway model. A $0 way to trial agentic PR review." />
+<meta property="og:description" content="kilo auth login once, one secret, one workflow file — Kilo reviews your PRs in your own CI, defaulting to its free gateway model. A $0 way to trial agentic PR review." />
 <meta property="og:image" content="https://www.pgupai.com/assets/og-guide-kilo-20260704.png" />
 <meta property="og:image:secure_url" content="https://www.pgupai.com/assets/og-guide-kilo-20260704.png" />
 <meta property="og:image:type" content="image/png" />
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Kilo code review in GitHub Actions — free gateway default" />
-<meta name="twitter:description" content="kilo auth login once, one secret, one workflow file — Kilo reviews every PR in your own CI, defaulting to its free gateway model. A $0 way to trial agentic PR review." />
+<meta name="twitter:description" content="kilo auth login once, one secret, one workflow file — Kilo reviews your PRs in your own CI, defaulting to its free gateway model. A $0 way to trial agentic PR review." />
 <meta name="twitter:image" content="https://www.pgupai.com/assets/og-guide-kilo-20260704.png" />
 
 <script type="application/ld+json">
@@ -262,7 +262,7 @@
   <h2 id="cost-privacy">Cost &amp; privacy</h2>
   <ul>
     <li>On the free default model, a review run costs nothing beyond CI minutes. Pin something stronger from your Kilo account whenever the free tier stops being enough.</li>
-    <li>The diff and any code the CLI reads go to the Kilo gateway on your account, and from there to the model's provider.</li>
+    <li>By default, the diff and any code the CLI reads go to the Kilo gateway on your account, and from there to the model's provider. The opt-in <code>jev</code> preset also sends diffs and code excerpts to TypeSafe for ranking.</li>
     <li>The <code>auth.json</code> secret is the whole credential file. Actions secrets only, and GitHub keeps secrets away from fork PRs.</li>
     <li><b>Trusted PRs only.</b> Kilo runs in its own read-only mode, but it inherits the job's environment, including the GitHub token and provider keys. Don't use it on pull requests from people you don't trust.</li>
   </ul>
