@@ -44,7 +44,7 @@
       "isPartOf": {
         "@id": "https://www.pgupai.com/#website"
       },
-      "dateModified": "2026-09-18"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "BreadcrumbList",
@@ -152,7 +152,7 @@
 <p class="crumbs"><a href="/">Home</a> / Privacy</p>
   <h1>Privacy</h1>
   <p class="lede">This page covers two separate things that are easy to confuse: <b>what this website does with your data</b>, and <b>where your code goes when you run J-Bot Review</b>. Website analytics are optional. On the standard GitHub Action path, your code never reaches PGUP AI.</p>
-  <p class="updated">Last updated September 26, 2026</p>
+  <p class="updated">Last updated December 27, 2026</p>
 
   <h2>What this website collects</h2>
   <p>We use <b>PostHog US Cloud</b> to understand which pages and links are useful. We use cookieless analytics by default. You can turn it off through <b>Analytics preferences</b> in the footer. A previously saved decline still keeps analytics off.</p>
@@ -180,7 +180,7 @@
 
   <h2>Where your code goes when you run J-Bot Review</h2>
   <p>This is the part that matters most, and it is a property of the software rather than of this website.</p>
-  <p>On the standard Action path, <b>PGUP AI never receives your code</b>. The reviewer is a container action that GitHub runs on your own runner. The default engine, OpenCode, can run shell commands but blocks common ones that change files. That stops accidents, not a deliberate prompt injection. Cline and Mistral Vibe approve every shell command, and several CLI backends are for <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security" target="_blank" rel="noopener noreferrer">trusted pull requests only</a>. The pull-request diff and the context the agent requests go to <b>the model provider whose key you configured</b>, under your own account and that provider's data-retention terms. There is no third-party reviewer service in the loop, and no J-Bot server that your diff passes through.</p>
+  <p>On the standard Action path, <b>PGUP AI never receives your code</b>. The reviewer is a container action that GitHub runs on your own runner. The default engine, OpenCode, can run shell commands but blocks common ones that change files. That stops accidents, not a deliberate prompt injection. Cline and Mistral Vibe approve every shell command, and several CLI backends are for <a href="https://github.com/pgup-ai/jbot-review/blob/main/docs/providers.md#security" target="_blank" rel="noopener noreferrer">trusted pull requests only</a>. The pull-request diff and the context the agent requests go to <b>the model provider whose key you configured</b>, under your own account and that provider's data-retention terms. A gateway can pass them on to the company hosting the model, and CLI backends with web or shell tools can make network requests of their own. There is no third-party reviewer service in the loop, and no J-Bot server that your diff passes through.</p>
   <p>One opt-in setting adds a second recipient. The experimental <code>jev</code> preset sends the diffs around changed functions and up to 24 candidate excerpts to TypeSafe, which ranks them by relevance, with at most 30,000 bytes per request. It stays off unless you turn it on, and the <a href="/guides/jev-relevance-ranking-code-review">Jev guide</a> explains what it does.</p>
   <p>Two consequences follow from that:</p>
   <ul>
