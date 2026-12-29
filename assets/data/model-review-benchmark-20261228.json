@@ -1,0 +1,409 @@
+{
+  "title": "Which AI model is best for code review? We tested seven",
+  "date": "2026-12-28",
+  "article": "https://www.pgupai.com/guides/ai-code-review-model-comparison",
+  "method": "One full J-Bot review per model per pull request, two reviews at a time. J-Bot commit 4bd142e.",
+  "notes": [
+    "Costs are list prices in USD, not invoices. GPT-6.2 Sol excludes cache-write charges and any long-prompt rate.",
+    "modelSeverity is the rating each model gave a P0 bug, as shown in Figure 3. referenceSeverity comes from earlier reviews.",
+    "Input tokens include cached tokens. Output tokens include reasoning.",
+    "A bug counts once per model. It must be confirmed in source, in the merged fix or by a reproduction.",
+    "Claude checked the comments with model names visible. Nobody graded them a second time."
+  ],
+  "pullRequests": [
+    {
+      "id": 1,
+      "files": 4
+    },
+    {
+      "id": 2,
+      "files": 4
+    }
+  ],
+  "models": [
+    {
+      "name": "GPT-6.2 Sol",
+      "effort": "high",
+      "route": "Codex CLI",
+      "confirmedBugs": 13,
+      "comments": {
+        "newBugs": 13,
+        "repeats": 6,
+        "other": 18
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 420,
+          "costUsd": 5.038,
+          "inputTokens": 14250446,
+          "outputTokens": 91238
+        },
+        {
+          "id": 2,
+          "seconds": 467,
+          "costUsd": 3.748,
+          "inputTokens": 11583607,
+          "outputTokens": 66365
+        }
+      ],
+      "cachedInputTokens": 23399436,
+      "costPartsUsd": {
+        "newInput": 4.869,
+        "cachedInput": 2.34,
+        "output": 1.576
+      }
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "effort": "low",
+      "route": "OpenCode, Vercel",
+      "confirmedBugs": 5,
+      "comments": {
+        "newBugs": 5,
+        "repeats": 0,
+        "other": 4
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 387,
+          "costUsd": 0.204,
+          "inputTokens": 2903421,
+          "outputTokens": 98751
+        },
+        {
+          "id": 2,
+          "seconds": 170,
+          "costUsd": 0.074,
+          "inputTokens": 1165377,
+          "outputTokens": 33441
+        }
+      ],
+      "cachedInputTokens": 3556864,
+      "costPartsUsd": {
+        "newInput": 0.128,
+        "cachedInput": 0.018,
+        "output": 0.132
+      }
+    },
+    {
+      "name": "Amazon Ergo 1.0",
+      "effort": "high",
+      "route": "OpenCode, Vercel",
+      "confirmedBugs": 5,
+      "comments": {
+        "newBugs": 5,
+        "repeats": 1,
+        "other": 4
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 389,
+          "costUsd": 1.355,
+          "inputTokens": 6039299,
+          "outputTokens": 213696
+        },
+        {
+          "id": 2,
+          "seconds": 778,
+          "costUsd": 1.356,
+          "inputTokens": 10550268,
+          "outputTokens": 201008
+        }
+      ],
+      "cachedInputTokens": 15590464,
+      "costPartsUsd": {
+        "newInput": 0.999,
+        "cachedInput": 0.468,
+        "output": 1.244
+      }
+    },
+    {
+      "name": "GLM 5.4",
+      "effort": "high",
+      "route": "OpenCode, Vercel",
+      "confirmedBugs": 3,
+      "comments": {
+        "newBugs": 3,
+        "repeats": 0,
+        "other": 0
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 231,
+          "costUsd": 0.527,
+          "inputTokens": 575179,
+          "outputTokens": 36705
+        },
+        {
+          "id": 2,
+          "seconds": 116,
+          "costUsd": 0.433,
+          "inputTokens": 732403,
+          "outputTokens": 27331
+        }
+      ],
+      "cachedInputTokens": 944000,
+      "costPartsUsd": {
+        "newInput": 0.509,
+        "cachedInput": 0.17,
+        "output": 0.282
+      }
+    },
+    {
+      "name": "Kimi K3.2 Flash",
+      "effort": "high",
+      "route": "OpenCode, Go",
+      "confirmedBugs": 2,
+      "comments": {
+        "newBugs": 2,
+        "repeats": 1,
+        "other": 0
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 259,
+          "costUsd": 0.157,
+          "inputTokens": 911654,
+          "outputTokens": 60557
+        },
+        {
+          "id": 2,
+          "seconds": 71,
+          "costUsd": 0.039,
+          "inputTokens": 291060,
+          "outputTokens": 10413
+        }
+      ],
+      "cachedInputTokens": 851200,
+      "costPartsUsd": {
+        "newInput": 0.105,
+        "cachedInput": 0.005,
+        "output": 0.085
+      }
+    },
+    {
+      "name": "GLM 5.3",
+      "effort": "high",
+      "route": "Mistral Vibe",
+      "confirmedBugs": 2,
+      "comments": {
+        "newBugs": 2,
+        "repeats": 0,
+        "other": 1
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 313,
+          "costUsd": 0.711,
+          "inputTokens": 930079,
+          "outputTokens": 77911
+        },
+        {
+          "id": 2,
+          "seconds": 107,
+          "costUsd": 0.227,
+          "inputTokens": 407551,
+          "outputTokens": 17376
+        }
+      ],
+      "cachedInputTokens": 1075200,
+      "costPartsUsd": {
+        "newInput": 0.367,
+        "cachedInput": 0.151,
+        "output": 0.419
+      }
+    },
+    {
+      "name": "GLM 5.3 Flash",
+      "effort": "high",
+      "route": "Mistral Vibe",
+      "confirmedBugs": 1,
+      "comments": {
+        "newBugs": 1,
+        "repeats": 0,
+        "other": 1
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 263,
+          "costUsd": 0.104,
+          "inputTokens": 1206327,
+          "outputTokens": 62164
+        },
+        {
+          "id": 2,
+          "seconds": 179,
+          "costUsd": 0.048,
+          "inputTokens": 618698,
+          "outputTokens": 26971
+        }
+      ],
+      "cachedInputTokens": 1388160,
+      "costPartsUsd": {
+        "newInput": 0.066,
+        "cachedInput": 0.042,
+        "output": 0.045
+      }
+    }
+  ],
+  "bugs": [
+    {
+      "pullRequest": 1,
+      "description": "Record discards itself when only its source changes",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Old record not linked once its history stops matching",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol",
+        "DeepSeek V4.1 Flash",
+        "Amazon Ergo 1.0",
+        "Kimi K3.2 Flash",
+        "GLM 5.3"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Older IDs dropped during the move",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol",
+        "DeepSeek V4.1 Flash",
+        "Amazon Ergo 1.0",
+        "GLM 5.4"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Changed payment memo creates a duplicate",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol",
+        "Kimi K3.2 Flash",
+        "GLM 5.3",
+        "GLM 5.3 Flash"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Old and new records both exist and stay duplicated",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol",
+        "Amazon Ergo 1.0",
+        "GLM 5.4"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Second provider switch breaks the chain",
+      "referenceSeverity": null,
+      "foundBy": [
+        "DeepSeek V4.1 Flash"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Two plans moving to one card collide",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Ambiguous match picked instead of rejected",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Re-running an older date range creates a duplicate",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Unrelated plan blocks a valid match",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ]
+    },
+    {
+      "pullRequest": 1,
+      "description": "Two vendors with the same name get merged",
+      "referenceSeverity": null,
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ]
+    },
+    {
+      "pullRequest": 2,
+      "description": "Voided replacement never checked",
+      "referenceSeverity": "P0",
+      "foundBy": [
+        "GPT-6.2 Sol",
+        "DeepSeek V4.1 Flash",
+        "Amazon Ergo 1.0"
+      ],
+      "modelSeverity": {
+        "GPT-6.2 Sol": "P0",
+        "DeepSeek V4.1 Flash": "P3",
+        "Amazon Ergo 1.0": "P3"
+      }
+    },
+    {
+      "pullRequest": 2,
+      "description": "Replacement filtered out before the check",
+      "referenceSeverity": "P0",
+      "foundBy": [
+        "GPT-6.2 Sol"
+      ],
+      "modelSeverity": {
+        "GPT-6.2 Sol": "P0"
+      }
+    },
+    {
+      "pullRequest": 2,
+      "description": "User edits lost with the old record",
+      "referenceSeverity": "P0",
+      "foundBy": [],
+      "modelSeverity": {}
+    },
+    {
+      "pullRequest": 2,
+      "description": "Failed removal leads to a double count",
+      "referenceSeverity": "P0",
+      "foundBy": [],
+      "modelSeverity": {}
+    },
+    {
+      "pullRequest": 2,
+      "description": "Long loop has no heartbeat or cancellation check",
+      "referenceSeverity": "P3",
+      "foundBy": [
+        "GPT-6.2 Sol",
+        "DeepSeek V4.1 Flash",
+        "Amazon Ergo 1.0",
+        "GLM 5.4"
+      ]
+    }
+  ]
+}

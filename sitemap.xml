@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.pgupai.com/guides</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.pgupai.com/guides/cli-subscription-code-review</loc>
@@ -176,6 +176,10 @@
   <url>
     <loc>https://www.pgupai.com/guides/deepseek-v4-1-flash-experiment-results</loc>
     <lastmod>2026-10-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pgupai.com/guides/ai-code-review-model-comparison</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.pgupai.com/guides/vercel-token-pass-code-review</loc>
