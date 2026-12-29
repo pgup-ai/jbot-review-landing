@@ -139,9 +139,28 @@ Kimi K3.2 Flash was the fastest at 5.5 minutes for both reviews, with GLM 5.4 cl
 
 Pick a measure. Bars split by pull request.
 
-Bar chart of review time for both pull requests. GPT-6.2 Sol: 14.8 min, $8.79, 25.8M input tokens, 158k output tokens; DeepSeek V4.1 Flash: 9.3 min, $0.28, 4.1M input tokens, 132k output tokens; Amazon Ergo 1.0: 19.4 min, $2.71, 16.6M input tokens, 415k output tokens; GLM 5.4: 5.8 min, $0.96, 1.3M input tokens, 64k output tokens; Kimi K3.2 Flash: 5.5 min, $0.20, 1.2M input tokens, 71k output tokens; GLM 5.3: 7.0 min, $0.94, 1.3M input tokens, 95k output tokens; GLM 5.3 Flash: 7.4 min, $0.15, 1.8M input tokens, 89k output tokens.
+Bar chart of time by pull request. Amazon Ergo 1.0: 6.5 min and 13.0 min, 19.4 min in total; GPT-6.2 Sol: 7.0 min and 7.8 min, 14.8 min in total; DeepSeek V4.1 Flash: 6.5 min and 2.8 min, 9.3 min in total; GLM 5.3 Flash: 4.4 min and 3.0 min, 7.4 min in total; GLM 5.3: 5.2 min and 1.8 min, 7.0 min in total; GLM 5.4: 3.9 min and 1.9 min, 5.8 min in total; Kimi K3.2 Flash: 4.3 min and 1.2 min, 5.5 min in total.
 
-Input counts include tokens read from cache.
+### See the numbers for each pull request
+
+| Model | Pull request | Time | Cost | Input tokens | Output tokens |
+| --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Sol | 1 | 7.0 min | $5.04 | 14.3M | 91k |
+| GPT-6.2 Sol | 2 | 7.8 min | $3.75 | 11.6M | 66k |
+| DeepSeek V4.1 Flash | 1 | 6.5 min | $0.20 | 2.9M | 99k |
+| DeepSeek V4.1 Flash | 2 | 2.8 min | $0.07 | 1.2M | 33k |
+| Amazon Ergo 1.0 | 1 | 6.5 min | $1.35 | 6.0M | 214k |
+| Amazon Ergo 1.0 | 2 | 13.0 min | $1.36 | 10.6M | 201k |
+| GLM 5.4 | 1 | 3.9 min | $0.53 | 575k | 37k |
+| GLM 5.4 | 2 | 1.9 min | $0.43 | 732k | 27k |
+| Kimi K3.2 Flash | 1 | 4.3 min | $0.16 | 912k | 61k |
+| Kimi K3.2 Flash | 2 | 1.2 min | $0.04 | 291k | 10k |
+| GLM 5.3 | 1 | 5.2 min | $0.71 | 930k | 78k |
+| GLM 5.3 | 2 | 1.8 min | $0.23 | 408k | 17k |
+| GLM 5.3 Flash | 1 | 4.4 min | $0.10 | 1.2M | 62k |
+| GLM 5.3 Flash | 2 | 3.0 min | $0.05 | 619k | 27k |
+
+Input counts include tokens read from cache. Rounded values may not add up exactly.
 
 Sol read 25.8 million input tokens over the two reviews, about 20 times as many as GLM 5.4. We think that's where many of its extra bugs came from, since it went back to the repository far more often than the others. But Ergo read 16.6 million tokens and found 5 bugs, so the amount of reading doesn't explain everything.
 

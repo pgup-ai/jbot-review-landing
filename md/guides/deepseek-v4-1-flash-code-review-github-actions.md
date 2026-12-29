@@ -166,7 +166,7 @@ OpenCode Zen’s free route costs nothing while it lasts. Among metered routes o
 
 In October, Step 5 Preview found the same number of known issues as DeepSeek V4.1 Flash on two production pull requests. It was slower on one and faster on the other. Read the [Step 5 Preview vs DeepSeek V4.1 Flash comparison](https://www.pgupai.com/guides/step-5-preview-code-review-github-actions).
 
-In December, it found 5 bugs for $0.28 on two pull requests. GPT-6.2 Sol found 13 for $8.79. The [seven-model code review benchmark](https://www.pgupai.com/guides/ai-code-review-model-comparison) has the full results.
+In December, DeepSeek V4.1 Flash found 5 bugs for $0.28 on two pull requests. GPT-6.2 Sol found 13 for $8.79. The [seven-model code review benchmark](https://www.pgupai.com/guides/ai-code-review-model-comparison) has the full results.
 
 We later tested whether extra search context and slimmer compliance could improve this baseline. Read the [DeepSeek V4.1 Flash optimization results](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-optimization).
 

@@ -5,6 +5,7 @@
   "method": "One full J-Bot review per model per pull request, two reviews at a time. J-Bot commit 4bd142e.",
   "notes": [
     "Costs are list prices in USD, not invoices. GPT-6.2 Sol excludes cache-write charges and any long-prompt rate.",
+    "modelSeverity is the rating each model gave a P0 bug, as shown in Figure 3. referenceSeverity comes from earlier reviews.",
     "Input tokens include cached tokens. Output tokens include reasoning.",
     "A bug counts once per model. It must be confirmed in source, in the merged fix or by a reproduction.",
     "Claude checked the comments with model names visible. Nobody graded them a second time."
@@ -361,7 +362,12 @@
         "GPT-6.2 Sol",
         "DeepSeek V4.1 Flash",
         "Amazon Ergo 1.0"
-      ]
+      ],
+      "modelSeverity": {
+        "GPT-6.2 Sol": "P0",
+        "DeepSeek V4.1 Flash": "P3",
+        "Amazon Ergo 1.0": "P3"
+      }
     },
     {
       "pullRequest": 2,
@@ -369,19 +375,24 @@
       "referenceSeverity": "P0",
       "foundBy": [
         "GPT-6.2 Sol"
-      ]
+      ],
+      "modelSeverity": {
+        "GPT-6.2 Sol": "P0"
+      }
     },
     {
       "pullRequest": 2,
       "description": "User edits lost with the old record",
       "referenceSeverity": "P0",
-      "foundBy": []
+      "foundBy": [],
+      "modelSeverity": {}
     },
     {
       "pullRequest": 2,
       "description": "Failed removal leads to a double count",
       "referenceSeverity": "P0",
-      "foundBy": []
+      "foundBy": [],
+      "modelSeverity": {}
     },
     {
       "pullRequest": 2,
