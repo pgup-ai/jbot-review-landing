@@ -88,7 +88,7 @@ Write the adoption rule before you run the comparison. Ours was the same useful 
 5. Compare concern coverage and unsupported publications first, then full-review time, cost and diagnostic metrics.
 6. Try the surviving change on fresh PRs before changing the default.
 
-The [worked results appendix](https://www.pgupai.com/guides/deepseek-v4-1-flash-experiment-results) shows where our own study meets this method and where it falls short. For a smaller example, see our [benchmark of seven AI models for code review](https://www.pgupai.com/guides/ai-code-review-model-comparison). To run J-Bot on your repository, start with the [setup instructions](https://www.pgupai.com/#setup) or the [Action reference](https://github.com/pgup-ai/jbot-review-action#readme). Judge J-Bot by the same standard.
+The [worked results appendix](https://www.pgupai.com/guides/deepseek-v4-1-flash-experiment-results) shows where our own study meets this method and where it falls short. For a smaller example, see our [benchmark of eight AI models for code review](https://www.pgupai.com/guides/ai-code-review-model-comparison). To run J-Bot on your repository, start with the [setup instructions](https://www.pgupai.com/#setup) or the [Action reference](https://github.com/pgup-ai/jbot-review-action#readme). Judge J-Bot by the same standard.
 
 ---
 

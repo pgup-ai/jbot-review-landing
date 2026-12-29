@@ -1,5 +1,5 @@
 {
-  "title": "Which AI model is best for code review? We tested seven",
+  "title": "Which AI model is best for code review? We tested eight",
   "date": "2026-12-28",
   "article": "https://www.pgupai.com/guides/ai-code-review-model-comparison",
   "method": "One full J-Bot review per model per pull request, two reviews at a time. J-Bot commit 4bd142e.",
@@ -8,6 +8,7 @@
     "modelSeverity is the rating each model gave a P0 bug, as shown in Figure 3. referenceSeverity comes from earlier reviews.",
     "Input tokens include cached tokens. Output tokens include reasoning.",
     "A bug counts once per model. It must be confirmed in source, in the merged fix or by a reproduction.",
+    "Muse Ember 1.1 ran later the same day, after the other seven were scored, on the same J-Bot commit and settings.",
     "Claude checked the comments with model names visible. Nobody graded them a second time."
   ],
   "pullRequests": [
@@ -118,6 +119,39 @@
         "newInput": 0.999,
         "cachedInput": 0.468,
         "output": 1.244
+      }
+    },
+    {
+      "name": "Muse Ember 1.1",
+      "effort": "high",
+      "route": "OpenCode, Go",
+      "confirmedBugs": 4,
+      "comments": {
+        "newBugs": 4,
+        "repeats": 0,
+        "other": 1
+      },
+      "perPullRequest": [
+        {
+          "id": 1,
+          "seconds": 108,
+          "costUsd": 0.037,
+          "inputTokens": 1508213,
+          "outputTokens": 40226
+        },
+        {
+          "id": 2,
+          "seconds": 84,
+          "costUsd": 0.019,
+          "inputTokens": 1298791,
+          "outputTokens": 16837
+        }
+      ],
+      "cachedInputTokens": 2347652,
+      "costPartsUsd": {
+        "newInput": 0.032,
+        "cachedInput": 0.005,
+        "output": 0.02
       }
     },
     {
@@ -270,6 +304,7 @@
         "GPT-6.2 Sol",
         "DeepSeek V4.1 Flash",
         "Amazon Ergo 1.0",
+        "Muse Ember 1.1",
         "Kimi K3.2 Flash",
         "GLM 5.3"
       ]
@@ -291,6 +326,7 @@
       "referenceSeverity": null,
       "foundBy": [
         "GPT-6.2 Sol",
+        "Muse Ember 1.1",
         "Kimi K3.2 Flash",
         "GLM 5.3",
         "GLM 5.3 Flash"
@@ -303,6 +339,7 @@
       "foundBy": [
         "GPT-6.2 Sol",
         "Amazon Ergo 1.0",
+        "Muse Ember 1.1",
         "GLM 5.4"
       ]
     },
@@ -402,6 +439,7 @@
         "GPT-6.2 Sol",
         "DeepSeek V4.1 Flash",
         "Amazon Ergo 1.0",
+        "Muse Ember 1.1",
         "GLM 5.4"
       ]
     }

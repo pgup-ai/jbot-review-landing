@@ -93,7 +93,7 @@ Scroll the table horizontally to see every column.
 
 The allowance only covers DeepSeek V4.1 Flash (including the 1017 and 1214 versions), GLM 5.3, GLM 5.3 Flash, GLM 5.4, Kimi K3, Kimi K3.1 Pro and Amazon Ergo 1.0. We haven't measured how many reviews $5 buys.
 
-For prices on other gateways, see the [DeepSeek V4.1 Flash guide](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions). For how we score findings, see [how to evaluate AI code review](https://www.pgupai.com/guides/evaluate-ai-code-review). We also [compared DeepSeek V4.1 Flash, GLM 5.4 and Amazon Ergo 1.0 with four other models](https://www.pgupai.com/guides/ai-code-review-model-comparison).
+For prices on other gateways, see the [DeepSeek V4.1 Flash guide](https://www.pgupai.com/guides/deepseek-v4-1-flash-code-review-github-actions). For how we score findings, see [how to evaluate AI code review](https://www.pgupai.com/guides/evaluate-ai-code-review). We also [compared DeepSeek V4.1 Flash, GLM 5.4 and Amazon Ergo 1.0 with five other models](https://www.pgupai.com/guides/ai-code-review-model-comparison).
 
 ## FAQ
 
